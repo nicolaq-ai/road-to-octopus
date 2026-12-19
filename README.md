@@ -5,12 +5,11 @@ App di allenamento verso l'Octopus Gravel (Andermatt, 26 giugno 2027), con la No
 - **Oggi**: prontezza del giorno (HRV e FC a riposo rispetto alla mediana dei 7 giorni prima, più forma e crescita del CTL) e la seduta del calendario, adattata se serve.
 - **Settimana**: programmato e fatto, aderenza dal 23 novembre e serie di settimane all'85% o più.
 - **Piano**: fasi e lunghi, da `piano.json`.
-- **Rulli**: player che guida il workout del calendario in ERG via Bluetooth (FTMS), con fascia cardio. Serve Chrome o Edge su computer o Android.
 - **Obiettivi**: CTL, W/kg, peso e ore di bici del mese.
 
 ## Come si usa
 
-1. Apri la pagina in Chrome e installala (icona di installazione nella barra degli indirizzi, oppure menu ⋮ → Trasmetti, salva e condividi → Installa pagina come app).
+1. Apri la pagina e installala: su computer con Chrome (icona di installazione nella barra degli indirizzi), su iPhone e iPad con Condividi → Aggiungi alla schermata Home.
 2. Tocca ⚙ e incolla la API key di Intervals.icu (Settings → Developer Settings). La chiave resta solo nel browser e viene mandata soltanto a intervals.icu.
 
 ## Dati

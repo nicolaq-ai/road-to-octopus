@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Road to Octopus</title>
-<meta name="description" content="App di allenamento verso l'Octopus Gravel: prontezza del giorno, settimana, piano, obiettivi e player ERG per i rulli.">
+<meta name="description" content="App di allenamento verso l'Octopus Gravel: prontezza del giorno, settimana, piano e obiettivi.">
 <meta name="theme-color" content="#0f3b4a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -78,20 +78,10 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
 .tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
 .tab[aria-current=page]{color:var(--ink);font-weight:600}.tab[aria-current=page] svg{stroke:var(--acc)}
 .msg{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--warn) 15%,transparent);font-size:15px;margin:14px 0 0}
-.sel{width:100%;min-height:44px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0 10px}
-.prof{height:90px;margin:4px 0;color:var(--ink)}.prof svg{display:block}
-.tgt{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
-.huge{font:700 clamp(56px,16vw,96px)/1 var(--hd)}
-#pTgt{color:var(--acc)}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:14px 0;padding:10px 0;border-block:1px solid var(--line)}
-.trio b{font:700 30px/1 var(--hd);display:block}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.go{min-height:40px;margin:8px 0 4px;display:block}
 .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{width:20px;height:20px}
-body.rulli .hero{display:none}
 .nota{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}.nt{font-style:italic}
 .hbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .gear{min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--onDeep);cursor:pointer;font-size:20px}
@@ -169,45 +159,6 @@ body.rulli .hero{display:none}
   <div class="card" id="o-ore"></div>
 </section>
 
-<section class="view" id="v-rulli">
-  <div class="card">
-    <label class="lab" for="wSel">Workout</label>
-    <select id="wSel" class="sel"></select>
-    <div class="prof" id="prof" aria-label="Profilo del workout"></div>
-    <div class="lab" id="wInfo"></div>
-  </div>
-  <div class="card pl">
-    <div class="tgt"><div><div class="lab">Obiettivo</div><div class="huge" id="pTgt">—</div><div class="lab">watt</div></div>
-      <div><div class="lab">Potenza</div><div class="huge" id="pPow">—</div><div class="lab" id="pPowAvg">media 3": —</div></div></div>
-    <div class="trio">
-      <div><b id="pCad">—</b><span class="lab">rpm</span></div>
-      <div><b id="pHr">—</b><span class="lab">bpm</span></div>
-      <div><b id="pStepLeft">—</b><span class="lab">nel passo</span></div>
-    </div>
-    <div class="lab" id="pStep">Passo —</div>
-    <div class="meter"><i id="pBar" style="width:0%"></i></div>
-    <div class="gl"><span id="pEl">0:00</span><span id="pNext"></span><span id="pRem">—</span></div>
-    <div class="ctrl">
-      <button class="btn pri" id="bGo">Avvia</button>
-      <button class="btn" id="bSkip">Salta passo</button>
-      <button class="btn" id="bMinus" aria-label="Intensità meno 5%">−5%</button>
-      <span class="lab" id="pInt">100%</span>
-      <button class="btn" id="bPlus" aria-label="Intensità più 5%">+5%</button>
-      <button class="btn" id="bStop">Termina</button>
-    </div>
-  </div>
-  <div class="card">
-    <h2>Dispositivi</h2>
-    <div class="ctrl">
-      <button class="btn" id="bTr">Collega rulli</button>
-      <button class="btn" id="bHr">Collega fascia cardio</button>
-      <label class="chk"><input type="checkbox" id="erg" checked> Modalità ERG</label>
-    </div>
-    <div class="lab" id="devSt">Nessun dispositivo collegato.</div>
-    <p class="msg" id="btMsg" hidden></p>
-  </div>
-  <div class="card" id="sum" hidden></div>
-</section>
 
 <section class="view" id="v-impostazioni">
   <div class="card">
@@ -229,7 +180,6 @@ body.rulli .hero{display:none}
   <button class="tab" data-v="oggi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Oggi</button>
   <button class="tab" data-v="settimana"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Settimana</button>
   <button class="tab" data-v="piano"><svg viewBox="0 0 24 24"><path d="M3 20l6-12 4 7 3-5 5 10z"/></svg>Piano</button>
-  <button class="tab" data-v="rulli"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9l-1-3H7M14 9l2-3h2"/></svg>Rulli</button>
   <button class="tab" data-v="obiettivi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Obiettivi</button>
 </nav>
 
@@ -388,22 +338,11 @@ function renderOggi() {
   if (!oggi.length && !(D.note || []).some((n) => n.data === OGGI)) h = '<b>Nessuna seduta in calendario</b><div class="desc">Giorno libero o di riposo.</div>';
   oggi.forEach((e) => {
     const x = adatta(e, liv), done = fatte.find((a) => fam(a.tipo) === fam(e.tipo) || (fam(e.tipo) === 'bici' && fam(a.tipo) === 'neve'));
-    h += `<div style="margin-bottom:8px">${x.was ? `<div class="was">${esc(x.was)}</div>` : ''}<b>${esc(x.nome)}</b> ${done ? '<span class="pill ok">fatta</span>' : ''}${fam(e.tipo) === 'bici' && liv < 2 ? `<button class="btn pri go" data-go="${esc(e.data)}|${esc(e.nome)}">Avvia sui rulli</button>` : ''}<div class="lab">${esc(x.nota)}${e.min ? ` · ${Math.round(e.min)}'` : ''}${e.tss ? ` · ${Math.round(e.tss)} TSS` : ''}</div>${x.descr ? `<div class="desc">${esc(x.descr)}</div>` : ''}</div>`;
+    h += `<div style="margin-bottom:8px">${x.was ? `<div class="was">${esc(x.was)}</div>` : ''}<b>${esc(x.nome)}</b> ${done ? '<span class="pill ok">fatta</span>' : ''}<div class="lab">${esc(x.nota)}${e.min ? ` · ${Math.round(e.min)}'` : ''}${e.tss ? ` · ${Math.round(e.tss)} TSS` : ''}</div>${x.descr ? `<div class="desc">${esc(x.descr)}</div>` : ''}</div>`;
   });
   const nt = (D.note || []).filter((n) => n.data === OGGI);
   h += nt.map((n) => `<div class="nota"><b>${esc(n.nome)}</b>${n.descr ? `<div class="desc">${esc(n.descr)}</div>` : ''}</div>`).join('');
   $('seduta').innerHTML = h;
-  $('seduta').querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
-    const [d, n] = b.dataset.go.split('|'); location.hash = 'rulli';
-    const k = (PL.list || []).findIndex((e) => e.data === d && e.nome === n);
-    const ev = (PL.list || [])[k];
-    if (!PL.run && ev) {
-      const easy = liv === 1 && QUAL.test(ev.nome + ' ' + ev.descr);
-      PL.z2min = easy ? Math.round(ev.min || 60) : null;
-      PL.userSel = true; plList(); $('wSel').value = easy ? 'z2' : String(k); PL.started = false; plLoad();
-    }
-    scrollTo(0, 0);
-  }));
   const dom = D.eventi.filter((e) => e.data === add(OGGI, 1)).concat((D.note || []).filter((n) => n.data === add(OGGI, 1)));
   $('domani').innerHTML = dom.length ? dom.map((e) => `<b>${esc(e.nome)}</b><span class="lab"> · ${e.min ? Math.round(e.min) + "'" : ''}</span>`).join('<br>') : 'Niente in calendario.';
 }
@@ -466,14 +405,13 @@ function renderObiettivi() {
     $('o-ore').innerHTML = meter(`Ore di bici · ${MESI[+mk.slice(5) - 1]}`, ore, 'h', tgt ? [['obiettivo', tgt]] : [], 0, Math.max(tgt || 10, ore) * 1.15, `A questo ritmo ${n1(ore / gp * gm)} h a fine mese.`);
   }
 }
-function renderAll() { if (!RT) return; try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } try { plList(); } catch (e) { console.error(e); } }
+function renderAll() { if (!RT) return; try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } }
 
 /* ---------- navigazione ---------- */
-const VIEWS = ['oggi', 'settimana', 'piano', 'rulli', 'obiettivi', 'impostazioni'];
+const VIEWS = ['oggi', 'settimana', 'piano', 'obiettivi', 'impostazioni'];
 function show() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'oggi';
   VIEWS.forEach((k) => $('v-' + k).classList.toggle('on', k === v));
-  document.body.classList.toggle('rulli', v === 'rulli');
   document.querySelectorAll('.tab').forEach((b) => { if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.v; scrollTo(0, 0); }));
@@ -482,210 +420,6 @@ $('prev').addEventListener('click', () => { wkOff--; renderSett(); });
 $('next').addEventListener('click', () => { wkOff++; renderSett(); });
 new ResizeObserver(drawRoad).observe($('road'));
 show(); drawRoad(); renderPiano();
-/* ---------- player per i rulli ---------- */
-const PL = { w: null, steps: [], tot: 0, t: 0, run: false, timer: null, int: 1, sent: null, pow: null, cad: null, hr: null, buf: [], rec: [], tr: null, cp: null, hrDev: null, started: false, skip: 0 };
-const ZMID = (z, zones) => { const lo = z <= 1 ? 0 : zones[z - 2], hi = zones[z - 1] ?? lo + 20; return z <= 1 ? 45 : (lo + hi) / 2; };
-function durSec(s) {
-  let m, t = 0;
-  if ((m = s.match(/(\d+(?:\.\d+)?)\s*h(?![a-z])/i))) t += m[1] * 3600;
-  if ((m = s.match(/(\d+(?:\.\d+)?)\s*m(?![a-z])/i))) t += m[1] * 60;
-  if ((m = s.match(/(\d+)\s*s(?![a-z])/i))) t += +m[1];
-  if (!t && (m = s.match(/(\d+)\s*'/))) t += m[1] * 60;
-  if (!t && (m = s.match(/(\d+)\s*"/))) t += +m[1];
-  return Math.round(t);
-}
-function parseWorkout(text, ftp, zones) {
-  const out = []; let block = null, label = '';
-  const flush = () => { if (block) { for (let i = 0; i < block.n; i++) block.s.forEach((s, j) => out.push({ ...s, rep: `${i + 1}/${block.n}`, j })); block = null; } };
-  for (const raw of String(text || '').split('\n')) {
-    const line = raw.trim();
-    if (!line) { flush(); continue; }
-    if (!line.startsWith('-')) {
-      flush();
-      const m = line.match(/(\d+)\s*x\s*$/i) || line.match(/^(\d+)\s*x\b/i);
-      label = line.replace(/\s*\d+\s*x\s*$/i, '').trim();
-      if (m && +m[1] > 1) block = { n: +m[1], s: [] };
-      continue;
-    }
-    const s = line.slice(1).trim(), d = durSec(s);
-    if (!d) continue;
-    let a = null, b = null, m;
-    if ((m = s.match(/(\d+(?:\.\d+)?)\s*(?:-\s*(\d+(?:\.\d+)?))?\s*%/))) { a = m[1] * ftp / 100; b = m[2] ? m[2] * ftp / 100 : a; }
-    else if ((m = s.match(/(\d+)\s*(?:-\s*(\d+))?\s*w\b/i))) { a = +m[1]; b = m[2] ? +m[2] : a; }
-    else if ((m = s.match(/\bZ(\d)\b/i))) { a = b = ZMID(+m[1], zones) * ftp / 100; }
-    if (a == null) continue;
-    const ramp = /ramp/i.test(s) || a !== b;
-    const st = { d, a: Math.round(a), b: Math.round(b), ramp: ramp && /ramp/i.test(s), lab: label || 'Passo', txt: s.replace(/intensity=\w+/i, '').trim() };
-    if (!st.ramp && a !== b) st.a = st.b = Math.round((a + b) / 2);
-    if (block) block.s.push(st); else out.push(st);
-  }
-  flush();
-  return out;
-}
-const mmss = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
-function stepAt(t) { let acc = 0; for (let i = 0; i < PL.steps.length; i++) { const s = PL.steps[i]; if (t < acc + s.d) return { i, s, into: t - acc, left: acc + s.d - t }; acc += s.d; } return null; }
-const tgtAt = (t) => { const x = stepAt(t); if (!x) return null; const { s, into } = x; return Math.round((s.ramp ? s.a + (s.b - s.a) * into / s.d : s.a) * PL.int); };
-
-function plList() {
-  const ev = (D.eventi || []).filter((e) => fam(e.tipo) === 'bici' && e.data >= add(OGGI, -1) && e.data <= add(OGGI, 10));
-  const sel = $('wSel'), cur = sel.value;
-  const opts = ev.map((e, i) => `<option value="${i}">${e.data === OGGI ? 'Oggi' : GG[pu(e.data).getUTCDay()] + ' ' + dIt(e.data)} · ${esc(e.nome)}</option>`);
-  sel.innerHTML = opts.join('') + `<option value="z2">Z2 ${PL.z2min ? PL.z2min + "' al posto della qualità" : "libera 60'"} (65%)</option>`;
-  PL.list = ev;
-  if (PL.userSel && cur && [...sel.options].some((o) => o.value === cur)) sel.value = cur;
-  else { const k = ev.findIndex((e) => e.data === OGGI); sel.value = k >= 0 ? String(k) : (ev.length ? '0' : 'z2'); }
-  if (!PL.started) plLoad();
-}
-function plLoad() {
-  const v = $('wSel').value, ftp = D.prof?.ftpIn || D.prof?.ftp || 240, zones = D.prof?.zones || [55, 75, 90, 105, 120, 150];
-  if (v === 'z2') { const m = Math.max(20, PL.z2min || 60); PL.w = { nome: 'Z2', descr: `- 5m 55%\n- ${m - 10}m 65%\n- 5m 50%` }; }
-  else PL.w = PL.list?.[+v] || null;
-  PL.steps = PL.w ? parseWorkout(PL.w.descr, ftp, zones) : [];
-  PL.tot = PL.steps.reduce((s, x) => s + x.d, 0);
-  PL.t = 0; PL.rec = []; $('sum').hidden = true;
-  $('wInfo').textContent = PL.steps.length ? `${PL.steps.length} passi · ${mmss(PL.tot)} · FTP ${ftp} W` : 'Questo workout non ha passi con potenza da seguire: scegline un altro o la Z2 libera.';
-  drawProf(); plTick(true);
-}
-function drawProf() {
-  const el = $('prof'), W = el.clientWidth || 300, H = 90;
-  if (!PL.tot) { el.innerHTML = ''; return; }
-  const mx = Math.max(...PL.steps.map((s) => Math.max(s.a, s.b))) * 1.1, ftp = D.prof?.ftpIn || D.prof?.ftp || 240;
-  let x = 0, h = '';
-  const col = (w) => { const p = w / ftp; return p < .6 ? '#7fb7c9' : p < .76 ? '#4f9bb3' : p < .9 ? '#e8b84a' : p < 1.05 ? '#e58a3a' : p < 1.2 ? '#d9662f' : '#c0392b'; };
-  PL.steps.forEach((s) => { const w = W * s.d / PL.tot, ya = H - H * s.a / mx, yb = H - H * s.b / mx; h += `<path d="M${x},${H}L${x},${ya}L${x + w},${yb}L${x + w},${H}Z" fill="${col((s.a + s.b) / 2)}"/>`; x += w; });
-  h += `<line x1="0" x2="${W}" y1="${H - H * ftp / mx}" y2="${H - H * ftp / mx}" stroke="currentColor" stroke-dasharray="3 3" opacity=".5"/><rect id="pCur" x="0" y="0" width="2" height="${H}" fill="#ff5a1f"/>`;
-  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${h}</svg>`;
-}
-function plTick(quiet) {
-  const x = stepAt(PL.t), tgt = tgtAt(PL.t);
-  $('pTgt').textContent = tgt ?? '—';
-  $('pEl').textContent = mmss(PL.t); $('pRem').textContent = '−' + mmss(PL.tot - PL.t);
-  $('pBar').style.width = (PL.tot ? 100 * PL.t / PL.tot : 0) + '%';
-  const cur = document.getElementById('pCur'); if (cur) cur.setAttribute('x', (($('prof').clientWidth || 300) * PL.t / (PL.tot || 1)).toFixed(1));
-  if (x) {
-    $('pStep').textContent = `${x.s.lab}${x.s.rep ? ' · ' + x.s.rep : ''} · ${x.s.txt}`;
-    $('pStepLeft').textContent = mmss(x.left);
-    const n = PL.steps[x.i + 1]; $('pNext').textContent = n ? `poi ${mmss(n.d)} a ${Math.round(n.a * PL.int)} W` : 'ultimo passo';
-  } else if (PL.tot) { $('pStep').textContent = 'Workout finito'; $('pStepLeft').textContent = '0:00'; $('pNext').textContent = ''; }
-  if (!quiet && tgt != null && $('erg').checked && (PL.sent == null || Math.abs(PL.sent - tgt) >= 2)) setPower(tgt);
-  $('pInt').textContent = Math.round(PL.int * 100) + '%';
-}
-function plSecond() {
-  if (!PL.run) return;
-  const tgt = tgtAt(PL.t);
-  PL.rec.push({ t: PL.t, tgt, p: PL.pow, c: PL.cad, hr: PL.hr });
-  PL.t++;
-  if (PL.t >= PL.tot) { plFinish(); return; }
-  plTick();
-  const x = stepAt(PL.t); if (x && x.left <= 3 && x.left > 0) beep(x.left === 1 ? 880 : 660);
-}
-function plFinish() {
-  PL.run = false; clearInterval(PL.timer); $('bGo').textContent = 'Riprendi';
-  const p = PL.rec.map((r) => r.p).filter((v) => v != null), hr = PL.rec.map((r) => r.hr).filter((v) => v != null);
-  let np = null;
-  if (p.length >= 30) { const r = []; for (let i = 29; i < p.length; i++) r.push((p.slice(i - 29, i + 1).reduce((a, b) => a + b, 0) / 30) ** 4); np = Math.round((r.reduce((a, b) => a + b, 0) / r.length) ** .25); }
-  const avg = (a) => (a.length ? Math.round(a.reduce((s, v) => s + v, 0) / a.length) : null);
-  const ftp = D.prof?.ftpIn || D.prof?.ftp || 240, ifc = np ? np / ftp : null;
-  $('sum').hidden = false;
-  $('sum').innerHTML = `<h2>Riepilogo</h2><div class="kv"><span>Tempo</span><span>${mmss(PL.rec.length)}</span></div><div class="kv"><span>Potenza media</span><span>${avg(p) ?? '—'} W</span></div><div class="kv"><span>Normalized Power</span><span>${np ?? '—'} W</span></div><div class="kv"><span>TSS stimato</span><span>${ifc ? Math.round(PL.rec.length * np * ifc / (ftp * 36)) : '—'}</span></div><div class="kv"><span>FC media</span><span>${avg(hr) ?? '—'} bpm</span></div><p class="tip">L'app non salva l'attività: registrala con il Garmin come sempre, così arriva su Intervals.icu.</p>`;
-}
-let actx = null;
-function beep(f) { try { actx = actx || new AudioContext(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; g.gain.value = .08; o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + .12); } catch {} }
-
-/* ---------- Bluetooth: FTMS e fascia cardio ---------- */
-const btSay = (t) => { $('btMsg').textContent = t; $('btMsg').hidden = !t; };
-function devSt() {
-  const a = [];
-  if (PL.tr) a.push(`Rulli: ${PL.tr.name || 'collegati'}${PL.cp ? ' (ERG)' : ' (solo lettura)'}`);
-  if (PL.hrDev) a.push(`Cardio: ${PL.hrDev.name || 'collegata'}`);
-  $('devSt').textContent = a.join(' · ') || 'Nessun dispositivo collegato.';
-}
-async function btOk() {
-  if (!navigator.bluetooth) { btSay('Questo browser non ha il Bluetooth web. Serve Chrome o Edge su computer o Android (su iPhone e Safari non c\'è). Puoi comunque seguire il workout a timer e impostare i watt a mano.'); return false; }
-  if (document.featurePolicy && !document.featurePolicy.allowsFeature('bluetooth')) { btSay('La pagina qui dentro non ha il permesso di usare il Bluetooth. Puoi seguire il workout a timer e impostare i watt sul rullo a mano.'); return false; }
-  return true;
-}
-function parseBike(dv) {
-  const f = dv.getUint16(0, true); let o = 2; const r = {};
-  if (!(f & 1)) { r.speed = dv.getUint16(o, true) / 100; o += 2; }
-  if (f & 2) o += 2;
-  if (f & 4) { r.cad = dv.getUint16(o, true) / 2; o += 2; }
-  if (f & 8) o += 2;
-  if (f & 16) o += 3;
-  if (f & 32) o += 2;
-  if (f & 64) { r.pow = dv.getInt16(o, true); o += 2; }
-  if (f & 128) o += 2;
-  if (f & 256) o += 5;
-  if (f & 512) { r.hr = dv.getUint8(o); o += 1; }
-  return r;
-}
-const p3 = [];
-function onPow(w) { PL.pow = w; p3.push(w); if (p3.length > 3) p3.shift(); $('pPow').textContent = w; $('pPowAvg').textContent = 'media 3": ' + Math.round(p3.reduce((a, b) => a + b, 0) / p3.length); }
-async function cpWrite(bytes) { if (!PL.cp) return; try { await PL.cp.writeValueWithResponse(new Uint8Array(bytes)); } catch (e) { console.error(e); } }
-async function setPower(w) { PL.sent = w; await cpWrite([0x05, w & 255, (w >> 8) & 255]); }
-async function setFree() { PL.sent = null; await cpWrite([0x11, 0, 0, 0, 0, 40, 51]); }
-async function connectTrainer() {
-  if (!(await btOk())) return;
-  try {
-    const dev = await navigator.bluetooth.requestDevice({ filters: [{ services: [0x1826] }, { services: [0x1818] }], optionalServices: [0x1826, 0x1818, 0x180d] });
-    const gatt = await dev.gatt.connect();
-    PL.tr = dev; PL.cp = null;
-    dev.addEventListener('gattserverdisconnected', () => { PL.tr = null; PL.cp = null; devSt(); btSay('I rulli si sono scollegati: premi di nuovo Collega rulli.'); });
-    let ftms = null; try { ftms = await gatt.getPrimaryService(0x1826); } catch {}
-    if (ftms) {
-      const data = await ftms.getCharacteristic(0x2ad2);
-      data.addEventListener('characteristicvaluechanged', (e) => { const r = parseBike(e.target.value); if (r.pow != null) onPow(r.pow); if (r.cad != null) { PL.cad = Math.round(r.cad); $('pCad').textContent = PL.cad; } if (r.hr && !PL.hrDev) { PL.hr = r.hr; $('pHr').textContent = r.hr; } });
-      await data.startNotifications();
-      const cp = await ftms.getCharacteristic(0x2ad9);
-      await cp.startNotifications().catch(() => {});
-      PL.cp = cp;
-      await cpWrite([0x00]); await cpWrite([0x07]);
-      PL.sent = null; plTick();
-      if (!$('erg').checked) setFree();
-      btSay('');
-    } else {
-      const cps = await gatt.getPrimaryService(0x1818), m = await cps.getCharacteristic(0x2a63);
-      m.addEventListener('characteristicvaluechanged', (e) => onPow(e.target.value.getInt16(2, true)));
-      await m.startNotifications();
-      btSay('I rulli mandano la potenza ma non accettano comandi FTMS: imposta i watt a mano. Sui Tacx serve un firmware recente per l\'ERG via Bluetooth.');
-    }
-    devSt();
-  } catch (e) {
-    if (e.name === 'NotFoundError' && /cancel/i.test(e.message)) return;
-    btSay(e.name === 'SecurityError' || e.name === 'NotAllowedError' ? 'Il Bluetooth non è permesso in questa finestra. Segui il workout a timer e imposta i watt sul rullo a mano.' : 'Collegamento non riuscito: ' + e.message);
-  }
-}
-async function connectHr() {
-  if (!(await btOk())) return;
-  try {
-    const dev = await navigator.bluetooth.requestDevice({ filters: [{ services: [0x180d] }] });
-    const ch = await (await (await dev.gatt.connect()).getPrimaryService(0x180d)).getCharacteristic(0x2a37);
-    ch.addEventListener('characteristicvaluechanged', (e) => { const v = e.target.value, hr = v.getUint8(0) & 1 ? v.getUint16(1, true) : v.getUint8(1); PL.hr = hr; $('pHr').textContent = hr; });
-    await ch.startNotifications();
-    PL.hrDev = dev; dev.addEventListener('gattserverdisconnected', () => { PL.hrDev = null; devSt(); });
-    devSt(); btSay('');
-  } catch (e) { if (!(e.name === 'NotFoundError' && /cancel/i.test(e.message))) btSay('Fascia non collegata: ' + e.message); }
-}
-
-$('wSel').addEventListener('change', () => { PL.userSel = true; if (!PL.run) { PL.started = false; plLoad(); } });
-$('bGo').addEventListener('click', () => {
-  if (!PL.tot) return;
-  beep(0); PL.started = true;
-  if (PL.run) { PL.run = false; clearInterval(PL.timer); $('bGo').textContent = 'Riprendi'; return; }
-  if (PL.t >= PL.tot) { PL.t = 0; PL.rec = []; }
-  try { navigator.wakeLock?.request('screen').then((l) => { PL.lock = l; }).catch(() => {}); } catch {}
-  PL.run = true; $('bGo').textContent = 'Pausa'; $('sum').hidden = true; PL.sent = null; plTick();
-  PL.timer = setInterval(plSecond, 1000);
-});
-$('bSkip').addEventListener('click', () => { const x = stepAt(PL.t); if (x) { PL.t = Math.min(PL.tot - 1, PL.t + Math.ceil(x.left)); PL.sent = null; plTick(); } });
-$('bStop').addEventListener('click', () => { if (PL.rec.length) plFinish(); });
-$('bMinus').addEventListener('click', () => { PL.int = Math.max(.5, Math.round((PL.int - .05) * 100) / 100); PL.sent = null; plTick(); });
-$('bPlus').addEventListener('click', () => { PL.int = Math.min(1.5, Math.round((PL.int + .05) * 100) / 100); PL.sent = null; plTick(); });
-$('erg').addEventListener('change', () => { if ($('erg').checked) { PL.sent = null; plTick(); } else setFree(); });
-$('bTr').addEventListener('click', connectTrainer);
-$('bHr').addEventListener('click', connectHr);
-new ResizeObserver(() => { drawProf(); plTick(true); }).observe($('prof'));
-plList();
 
 
 /* ---------- dati da Intervals.icu ---------- */
@@ -726,7 +460,7 @@ $('setSt').textContent = LS.get('rto.key') ? 'Chiave salvata in questo browser.'
 $('fSet').addEventListener('submit', (e) => { e.preventDefault(); const k = $('sKey').value.trim(); if (k) LS.set('rto.key', k); LS.set('rto.athlete', $('sId').value.trim() || '0'); $('sKey').value = ''; $('setSt').textContent = LS.get('rto.key') ? 'Chiave salvata in questo browser.' : 'Nessuna chiave salvata.'; location.hash = 'oggi'; load(); });
 $('bClear').addEventListener('click', () => { LS.set('rto.key', null); $('setSt').textContent = 'Chiave cancellata da questo browser.'; });
 $('bReload').addEventListener('click', () => { location.hash = 'oggi'; load(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - lastLoad > 10 * 60 * 1000 && !PL.run) load(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - lastLoad > 10 * 60 * 1000) load(); });
 fetch('piano.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { RT = j; FASI = j.fasi; drawRoad(); renderPiano(); renderAll(); load(); }).catch((e) => { console.error(e); say('Non riesco a leggere piano.json.'); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
