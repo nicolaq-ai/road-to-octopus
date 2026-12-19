@@ -1,0 +1,349 @@
+{
+ "nota": "Piano di allenamento verso l'Octopus Gravel 2027. Modificabile: l'app legge questo file.",
+ "inizio": "2026-11-23",
+ "fine": "2027-06-26",
+ "gare": [
+  {
+   "nome": "Nova Eroica",
+   "luogo": "Prosecco Hills",
+   "data": "2027-05-02",
+   "ctl": 55,
+   "peso": 77,
+   "wkg": 3.3
+  },
+  {
+   "nome": "Octopus",
+   "luogo": "Andermatt",
+   "data": "2027-06-26",
+   "ctl": 65,
+   "peso": 76,
+   "wkg": 3.4
+  }
+ ],
+ "ftpPiano": [
+  [
+   "2026-11-23",
+   240
+  ],
+  [
+   "2027-01-15",
+   248
+  ],
+  [
+   "2027-03-19",
+   255
+  ],
+  [
+   "2027-05-02",
+   255
+  ],
+  [
+   "2027-06-26",
+   260
+  ]
+ ],
+ "pesoPercorso": [
+  [
+   "2026-11-23",
+   80.5
+  ],
+  [
+   "2026-12-08",
+   80.0
+  ],
+  [
+   "2027-02-28",
+   78.8
+  ],
+  [
+   "2027-03-21",
+   77.8
+  ],
+  [
+   "2027-04-11",
+   77.8
+  ],
+  [
+   "2027-05-02",
+   77
+  ],
+  [
+   "2027-05-30",
+   76.2
+  ],
+  [
+   "2027-06-26",
+   76
+  ]
+ ],
+ "oreTarget": {
+  "2026-12": 18,
+  "2027-01": 30,
+  "2027-02": 32,
+  "2027-03": 36,
+  "2027-04": 38,
+  "2027-05": 42,
+  "2027-06": 38
+ },
+ "lunghi": [
+  [
+   "2026-11-28",
+   2.5,
+   "bici",
+   "tetto post-malattia"
+  ],
+  [
+   "2026-12-26",
+   3.5,
+   "scialp",
+   "scialpinismo in montagna"
+  ],
+  [
+   "2027-01-09",
+   3.0,
+   "bici",
+   "Z2"
+  ],
+  [
+   "2027-01-23",
+   3.0,
+   "bici",
+   "Z2"
+  ],
+  [
+   "2027-02-06",
+   3.5,
+   "bici",
+   "Z2"
+  ],
+  [
+   "2027-02-20",
+   3.5,
+   "bici",
+   "Z2"
+  ],
+  [
+   "2027-03-06",
+   3.5,
+   "bici",
+   "Z2"
+  ],
+  [
+   "2027-03-20",
+   4.0,
+   "bici",
+   "Z2"
+  ],
+  [
+   "2027-04-03",
+   4.0,
+   "bici",
+   "Z2 tranquilla, blocco VO2"
+  ],
+  [
+   "2027-04-17",
+   4.5,
+   "bici",
+   "ultimo lungo prima della Nova Eroica"
+  ],
+  [
+   "2027-05-02",
+   5.0,
+   "gara",
+   "Nova Eroica"
+  ],
+  [
+   "2027-05-15",
+   5.0,
+   "bici",
+   "sweet spot nella seconda metà"
+  ],
+  [
+   "2027-05-29",
+   6.5,
+   "bici",
+   "da casa alle Dolomiti"
+  ],
+  [
+   "2027-06-12",
+   7.0,
+   "bici",
+   "simulazione Octopus"
+  ],
+  [
+   "2027-06-26",
+   9.0,
+   "gara",
+   "Octopus Andermatt"
+  ]
+ ],
+ "fasi": [
+  {
+   "nome": "Rientro",
+   "da": "2026-11-23",
+   "a": "2026-12-07",
+   "testo": "Settimane normali dopo la malattia. Venerdì tempo contenuto (3×8' all'85%) se la prontezza è in via libera, lungo al massimo 2h30–3h, CTL +3–4 a settimana.",
+   "extra": [
+    "Lunghi: 2h30 il 28 novembre, poi weekend in famiglia."
+   ],
+   "sedute": [
+    "Lunedì sera: Forza A (squat o goblet, bulgari, stacco rumeno, tirata e spinta), anche a casa.",
+    "Martedì: Z2 60–90' (loop dopo il lavoro o rulli), 5' di riscaldamento e poi subito Z2.",
+    "Mercoledì a pranzo: Forza B (pressa, hip thrust, ROW, lento, core).",
+    "Giovedì: riposo.",
+    "Venerdì: rulli Z2 con 3×8' di tempo all'85%, solo con prontezza in via libera.",
+    "Weekend: lungo fino a 2h30 in Z2, oppure sci in famiglia o 2 ore di Z2 sui rulli."
+   ]
+  },
+  {
+   "nome": "Base",
+   "da": "2026-12-08",
+   "a": "2027-01-10",
+   "testo": "Fermo per febbre dall'8 dicembre. Dal 14 al 20 dicembre settimana di rientro: solo Z2 (45', 60', 75') e una forza leggera, nessuna intensità. Poi Z2 tutta la settimana e il venerdì un blocco di tempo all'80–85%, solo con prontezza in via libera. Sci in famiglia, scialpinismo nei weekend liberi, palestra sempre. Dal 25 dicembre al 7 gennaio in montagna.",
+   "extra": [
+    "Lunghi: scialpinismo da 3h30 il 26 dicembre (quello del 12 è saltato per la malattia), poi 3h in bici il 9 gennaio."
+   ],
+   "sedute": [
+    "Ogni settimana, da gennaio anche in fase di base: 6–8 sprint da 10\" (recupero 2–3') dentro una Z2, solo con prontezza in via libera. Costano poco e tengono viva la potenza alta.",
+    "14–20 dicembre: martedì Z2 45', mercoledì full body leggero, venerdì Z2 60', domenica Z2 75'. Sabato sci facile in famiglia solo se ti senti bene.",
+    "Venerdì: il tempo all'80–85% riparte solo dopo una settimana piena senza sintomi, con HRV e FC a riposo nella norma: 3×10', poi 2×15'. Sweet spot basso (88–90%) solo se nei blocchi la FC resta sotto 150 con deriva di 3–4 battiti al massimo.",
+    "Il lunedì dipende dal weekend. Dopo un weekend in bici: niente bici, Forza A completa la sera; martedì Z2 dopo il lavoro. Dopo un weekend di sci: Z2 sui rulli (90' dopo lo sci alpino) con gli sprint, e la sera Forza A solo parte alta e core.",
+    "Forza sempre due volte a settimana fino a marzo: Forza A il lunedì, Forza B (sempre con le gambe) il mercoledì.",
+    "Z2 lunga sui rulli fino a 2 ore: oltre le 2 ore si mangia (30–40 g di zucchero dalla prima ora).",
+    "In montagna, 25 dicembre – 7 gennaio: sci in famiglia, scialpinismo nei giorni liberi, scheda kettlebell al posto della palestra."
+   ]
+  },
+  {
+   "nome": "Sweet spot",
+   "da": "2027-01-11",
+   "a": "2027-02-07",
+   "testo": "Due sedute di qualità con ruoli fissi: martedì DURATA (sweet spot che si allunga), venerdì INTENSITÀ (soglia, dopo il giorno di riposo).",
+   "extra": [
+    "Lunghi: 3h → 3h30.",
+    "Test FTP: venerdì 15 gennaio, 20' sul Tacx."
+   ],
+   "sedute": [
+    "Martedì, durata (sweet spot all'88%): 3×10' il 19, 2×15' il 26, 3×12' il 2 febbraio. Il tempo sotto soglia sale da 30 a 36', con blocchi che si allungano.",
+    "Venerdì, intensità: test FTP il 15, poi 4×8' al 95% il 22 e 3×10' al 98% il 29. 3×10' al 100% il 5 febbraio.",
+    "Lunghi liberi in Z2, senza lavoro strutturato: nel primo trimestre la qualità sta tutta dentro la settimana.",
+    "Due sedute di qualità a settimana dal 18 gennaio (la settimana del test ha solo il test), mai il lunedì dopo un weekend di sci. Il lunedì resta Z2 con gli sprint: con i weekend sugli sci è l'unico fondo in bici della settimana. Salta solo se la prontezza del mattino o il carico lo dicono. Mai tre sedute di qualità in questa fase.",
+    "Lunedì: dopo un weekend in bici niente bici e Forza A completa la sera; dopo un weekend di sci Z2 sui rulli con gli sprint e la sera Forza A solo parte alta e core.",
+    "Martedì: dal 18 gennaio è la seconda seduta di qualità, sul loop dopo il lavoro usando la salita da 20' per i blocchi, oppure sui rulli. Prima del 18, loop in Z2.",
+    "Weekend in famiglia senza sci: Z2 sui rulli fino a 2h30, con 60 g di carboidrati l'ora.",
+    "Forza A (lunedì) e B (mercoledì, sempre con le gambe): progressione verso i target, sempre con 2 ripetizioni in riserva.",
+    "Ogni 3–4 settimane un controllo del decoupling: 2 ore sui rulli a circa 165 W, obiettivo sotto il 5% entro fine gennaio."
+   ]
+  },
+  {
+   "nome": "Soglia",
+   "da": "2027-02-08",
+   "a": "2027-03-07",
+   "testo": "Il venerdì passa alla soglia: intervalli lunghi e over-under. Due sedute di qualità a settimana, il resto Z2; ogni quarta settimana di scarico.",
+   "extra": [
+    "Lunghi: stabili a 3h30."
+   ],
+   "sedute": [
+    "Settimana 8–14 febbraio di scarico: martedì Z2, venerdì 2×10' al 100%.",
+    "Martedì, durata: 2×18' all'88% il 16, 2×20' al 90% il 23. Tetto a 40': il martedì costruisce senza rubare freschezza al venerdì.",
+    "Venerdì, intensità: 3×12' al 98% il 19, over-under 3×9' (1' al 105% e 2' al 92%) il 26, 3×12' al 100% il 5 marzo.",
+    "Lunghi liberi in Z2. Il lavoro in fatica dentro i lunghi arriva da maggio, nella fase di resistenza alla fatica.",
+    "Rifornimento: da marzo 80–90 g di carboidrati l'ora in ogni uscita oltre le 3 ore.",
+    "Z2 lunga sui rulli fino a 3 ore nei weekend in famiglia.",
+    "Palestra di mantenimento, non di progressione: niente cedimento prima della soglia del venerdì."
+   ]
+  },
+  {
+   "nome": "Soglia + lunghi",
+   "da": "2027-03-08",
+   "a": "2027-03-21",
+   "testo": "Parte la progressione dei lunghi (3 → 4 h) e il martedì diventa MTB serale.",
+   "extra": [
+    "Lunghi: 4h il 20 marzo.",
+    "Test FTP: venerdì 19 marzo, prima del blocco VO2."
+   ],
+   "sedute": [
+    "Martedì: MTB serale di 90', senza struttura: fondo in Z2 e salite in Z3 a frequenza cardiaca (147–154 bpm). Settimana del test: MTB tutta in Z2. Se arriva il misuratore sulla MTB, Z3 = 76–90% FTP.",
+    "Venerdì, intensità: 2×15' al 100% il 12, poi il test FTP il 19.",
+    "Lunghi in crescita da 3h30 a 4h, con 60–80 g di carboidrati l'ora.",
+    "Palestra: Forza A e B di mantenimento."
+   ]
+  },
+  {
+   "nome": "Blocco VO2",
+   "da": "2027-03-22",
+   "a": "2027-04-11",
+   "testo": "Tre settimane senza gare per alzare il tetto: intervalli da 3–5' al VO2. È l'unico periodo con tre stimoli a settimana, per 2–3 settimane e poi scarico.",
+   "extra": [
+    "Lunghi: 4h in Z2 tranquilla, per non togliere freschezza ai lavori."
+   ],
+   "sedute": [
+    "Venerdì: VO2 al 110–120%: 5×4', poi 5×5' o 6×3', con recuperi pari al lavoro.",
+    "Seconda seduta: la MTB del martedì con le salite in Z3. Terzo stimolo corto, solo con prontezza in via libera: 30/30 o 40/20 per 40' in tutto.",
+    "Il resto della settimana in Z2, compresa la MTB del martedì.",
+    "Lungo da 4 ore in Z2 tranquilla.",
+    "Palestra: una sola seduta full body di mantenimento; il lunedì liberato va alla bici."
+   ]
+  },
+  {
+   "nome": "Verso la Nova Eroica",
+   "da": "2027-04-12",
+   "a": "2027-05-02",
+   "testo": "Soglia di mantenimento, lungo da 4 h, ultima settimana di scarico breve. Gara il 2 maggio.",
+   "extra": [
+    "Lunghi: 4h30 il 17 aprile, poi la gara (circa 5h)."
+   ],
+   "sedute": [
+    "Venerdì: soglia di mantenimento, 2×15' al 95–100%.",
+    "Lungo da 4h30 il 17 aprile, con la gestione dei settori cronometrati e il rifornimento della gara.",
+    "Ultima settimana di scarico: volume ridotto, giovedì 3×1' di attivazione, sabato 30' facili.",
+    "Palestra: una seduta leggera nella settimana prima, nessuna in quella della gara."
+   ]
+  },
+  {
+   "nome": "Resistenza alla fatica",
+   "da": "2027-05-03",
+   "a": "2027-06-06",
+   "testo": "La qualità entra nei lunghi da 4–5 h: sweet spot e soglia nella seconda metà. Lungo in bici da casa fino alle Dolomiti.",
+   "extra": [
+    "Lunghi: 5h il 15 maggio, 6h30 il 29 maggio (da casa alle Dolomiti)."
+   ],
+   "sedute": [
+    "Qualità dentro i lunghi: dopo 3 ore, 3×15' di sweet spot o 2×12' di soglia sulle salite.",
+    "Prova di tenuta il 15 maggio: nell'ultima ora del lungo da 5h, 20' al massimo su una salita. Si confronta con i 20' da fresco: se perdi meno del 5–7% sei pronto, altrimenti giugno è dedicato alla tenuta.",
+    "Alla Nova Eroica prova il ritmo dell'Octopus: non oltre l'80% della FTP sulle prime due salite.",
+    "SFR e cadenza bassa (60–70 rpm) sulle salite ripide, come all'Octopus.",
+    "Giovedì: group ride serale nelle settimane senza impegni di famiglia. Conta come seduta di qualità: nessun'altra intensità in quella settimana oltre al venerdì o al lungo.",
+    "Rifornimento da gara: 80–90 g di carboidrati l'ora nei lunghi, per allenare lo stomaco.",
+    "Da casa alle Dolomiti il 29 maggio: decoupling sotto il 6–7%, ultimi 90' a potenza piena."
+   ]
+  },
+  {
+   "nome": "Rifinitura alpina",
+   "da": "2027-06-07",
+   "a": "2027-06-19",
+   "testo": "Salite lunghe su sterrato in quota e l'ultimo grande lungo, simulando i ristori dell'Octopus.",
+   "extra": [
+    "Lunghi: 7h il 12 giugno, la simulazione della gara."
+   ],
+   "sedute": [
+    "Salite lunghe su sterrato in quota a ritmo gara (85–90%), da 30–45'.",
+    "Simulazione di 7 ore il 12 giugno, con i ristori e il cibo della gara.",
+    "Palestra solo di mantenimento leggero."
+   ]
+  },
+  {
+   "nome": "Scarico e gara",
+   "da": "2027-06-20",
+   "a": "2027-06-26",
+   "testo": "Volume dimezzato, due richiami brevi di intensità, poi Andermatt.",
+   "extra": [
+    "Lunghi: niente sopra le 2h, poi la gara (8–9h)."
+   ],
+   "sedute": [
+    "Volume dimezzato.",
+    "Due richiami: 3×3' a soglia a inizio settimana, 3×1' di attivazione due giorni prima.",
+    "Niente palestra. Gara il 26 giugno."
+   ]
+  }
+ ]
+}
