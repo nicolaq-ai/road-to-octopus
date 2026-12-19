@@ -84,25 +84,34 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
 .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .nota{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}.nt{font-style:italic}
 .stk{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);margin:10px 0 6px}.stk i{display:block;height:100%}.stk .d{background:var(--acc)}.stk .p{background:color-mix(in srgb,var(--acc) 35%,transparent)}
-.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px}
-.mg .h{font-size:12px;color:var(--mut);text-align:center;padding:2px 0}
-.mc{position:relative;min-height:54px;border:0;border-radius:8px;background:var(--bg);padding:4px 3px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 14px Barlow;color:var(--ink)}
-.mc.out{opacity:.35}.mc.today{outline:2px solid var(--acc);outline-offset:-2px}.mc:disabled{cursor:default}
+body.mese .wrap{max-width:1180px}
+.cal{overflow-x:auto;margin:10px -6px 0;padding:0 6px 4px}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr)) minmax(78px,.8fr);gap:3px;min-width:720px}
+.mg .h{font-size:12px;color:var(--mut);text-align:center;padding:2px 0;text-transform:uppercase;letter-spacing:.04em}
+.mc{position:relative;min-height:96px;border:0;border-radius:8px;background:var(--bg);padding:5px 4px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:start;font:400 12px/1.25 Barlow;color:var(--ink)}
+.mc.out{opacity:.4}.mc.today{outline:2px solid var(--acc);outline-offset:-2px}.mc.sel{box-shadow:inset 0 0 0 2px var(--deep)}
 .mc:focus-visible{outline:3px solid var(--acc)}
-.mc .pb{position:absolute;left:3px;right:3px;bottom:3px;height:4px;border-radius:2px}
-.mc .ds{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
-.mc .fl{position:absolute;top:2px;right:3px;font-size:11px}
-.md{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);border:2px solid transparent;box-sizing:border-box}
-.md.bici{background:var(--acc);border-color:var(--acc)}.md.palestra{background:var(--deep);border-color:var(--deep)}.md.neve{background:#2e86ab;border-color:#2e86ab}
-.md.fut{background:transparent}.md.miss{background:var(--bad);border-color:var(--bad)}
+.mc .n{font:600 14px Barlow;display:flex;justify-content:space-between}
+.mc .pb{position:absolute;left:4px;right:4px;bottom:3px;height:4px;border-radius:2px}
+.wo{border-left:3px solid var(--mut);background:var(--card);border-radius:4px;padding:2px 4px}
+.wo b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+.wo span{color:var(--mut);white-space:nowrap}
+.wo.bici{border-color:var(--acc)}.wo.palestra{border-color:var(--deep)}.wo.neve{border-color:#2e86ab}
+.wo.st-ok{background:color-mix(in srgb,var(--ok) 16%,var(--card))}.wo.st-warn{background:color-mix(in srgb,var(--warn) 18%,var(--card))}.wo.st-bad{background:color-mix(in srgb,var(--bad) 14%,var(--card))}.wo.st-bad b{text-decoration:line-through}
+.wo.ex{border-style:dashed;border-width:1px 1px 1px 3px}
+.mc .nt{font-style:italic;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wsum{border-radius:8px;background:color-mix(in srgb,var(--deep) 7%,var(--bg));padding:6px;font-size:12px;display:flex;flex-direction:column;gap:2px}
+.wsum b{font:700 16px var(--hd)}
+.fr{grid-column:1/-1;border-left:5px solid;border-radius:8px;background:var(--bg);padding:6px 10px;margin-top:6px;font-size:14px}
+.fr summary{cursor:pointer;min-height:30px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fr .k{color:var(--mut)}.fr .nm{font:700 17px var(--hd)}.fr p{margin:6px 0 0}.fr ul{margin:4px 0 4px;padding-left:18px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px;border-left:3px solid var(--mut);background:var(--card)}
+.sw.bici{border-color:var(--acc)}.sw.palestra{border-color:var(--deep)}.sw.neve{border-color:#2e86ab}
+.sw.st-ok{background:color-mix(in srgb,var(--ok) 30%,var(--card))}.sw.st-warn{background:color-mix(in srgb,var(--warn) 35%,var(--card))}.sw.st-bad{background:color-mix(in srgb,var(--bad) 30%,var(--card))}
 .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin:10px 0 2px}.leg span{display:inline-flex;align-items:center;gap:5px}
-.fb{border-left:5px solid;border-radius:10px;background:var(--bg);padding:10px 12px;margin:14px 0 4px}
-.fb .k{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.fb .nm{font:700 21px/1.15 var(--hd)}.fb p{margin:6px 0 0;font-size:15px}
-.fb details{margin-top:6px;font-size:15px}.fb summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}.fb ul{margin:4px 0 0;padding-left:18px}.fb li{margin:3px 0}
-.ws{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);border-top:2px solid var(--line);padding-top:8px;margin-top:10px}
-.days li.gara{background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:10px;padding-inline:8px;margin-inline:-8px}
 .mf{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:6px}.mf i{flex:none;width:18px;height:6px;border-radius:3px}
+#mDet .ses{margin-top:12px}
+.chk{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.chk td{padding:3px 0;border-top:1px solid var(--line)}.chk td:last-child{text-align:end;font-weight:600}
 .hbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .gear{min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--onDeep);cursor:pointer;font-size:20px}
 .fld{display:block;margin:10px 0}.fld input{display:block;width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}
@@ -151,7 +160,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
   <div class="row2">
     <div class="card" id="c-sett"><h2>TSS della settimana</h2><div class="big" id="tsSum">—</div><div class="lab" id="tsSub"></div>
       <div class="stk" id="tsBar"></div><div class="lab" id="tsPrev"></div></div>
-    <div class="card" id="c-lungo"><h2>Lungo del weekend</h2><div class="big" id="lgMax">—</div><div class="lab" id="lgSub">TSS al massimo</div>
+    <div class="card" id="c-lungo"><h2>Lungo del weekend</h2><div class="big" id="lgMax">—</div><div class="lab" id="lgSub">durata massima</div>
       <div class="lab" id="lgCal"></div><p class="tip" id="lgWhy"></p></div>
   </div>
   <div class="card"><h2>Domani</h2><div id="domani" class="it">—</div></div>
@@ -176,12 +185,12 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
 <section class="view" id="v-piano">
   <div class="card">
     <div class="wk"><button class="nb" id="mPrev" aria-label="Mese precedente">‹</button><h2 id="mTit" style="margin:0"></h2><button class="nb" id="mNext" aria-label="Mese successivo">›</button></div>
-    <div class="mg" id="mGrid"></div>
-    <div class="leg"><span><i class="md bici"></i>bici</span><span><i class="md palestra"></i>palestra</span><span><i class="md neve"></i>sci</span><span><i class="md bici fut"></i>da fare</span><span><i class="md miss"></i>saltata</span></div>
     <div id="mFasi"></div>
+    <div class="cal"><div class="mg" id="mGrid"></div></div>
+    <div class="leg"><span><i class="sw bici"></i>bici</span><span><i class="sw palestra"></i>palestra</span><span><i class="sw neve"></i>sci</span><span><i class="sw st-ok"></i>fatta</span><span><i class="sw st-warn"></i>spostata</span><span><i class="sw st-bad"></i>saltata</span></div>
     <p class="lab" id="mSum"></p>
   </div>
-  <div class="card" id="mList"></div>
+  <div class="card" id="mDet" hidden></div>
 </section>
 
 <section class="view" id="v-obiettivi">
@@ -331,17 +340,21 @@ function lungoMax() {
   const dow = pu(OGGI).getUTCDay(), sab = dow === 0 ? add(OGGI, -1) : add(OGGI, (6 - dow + 7) % 7), dom = add(sab, 1);
   const cand = es.out.filter(({ e, a }) => !a && fam(e.tipo) === 'bici' && (e.data === sab || e.data === dom) && e.data >= OGGI).map((x) => x.e).sort((a, b) => (b.min || 0) - (a.min || 0));
   const giorno = cand[0]?.data || (dow === 0 ? OGGI : sab);
-  /* 1) progressione: lungo più grosso delle ultime 4 settimane + 10% */
-  const rec = (D.att || []).filter((a) => a.data < OGGI && a.data >= add(OGGI, -28) && a.tss && (fam(a.tipo) === 'bici' || fam(a.tipo) === 'neve')).sort((a, b) => b.tss - a.tss)[0] || null;
-  const progr = rec ? Math.round(rec.tss * 1.1) : null;
-  /* 2) regola della metà: il lungo non supera il resto della settimana (= metà del totale) */
-  const L = lun(giorno), F = add(L, 6);
-  const fatti = (D.att || []).filter((a) => a.data >= L && a.data <= OGGI && a.data <= F).reduce((s, a) => s + (a.tss || 0), 0);
-  const resto = es.out.filter(({ e, a }) => !a && e.data >= OGGI && e.data >= L && e.data <= F && e !== cand[0]).reduce((s, x) => s + (x.e.tss || 0), 0);
-  const meta = Math.round(fatti + resto);
-  const x = progr == null ? meta : Math.min(progr, meta);
+  const durata = (a) => (a.mov ? a.mov / 60 : a.min || 0);
+  const lunga = (a) => fam(a.tipo) === 'bici' || fam(a.tipo) === 'neve';
+  /* progressione oraria: uscita più lunga delle ultime 2 settimane + 30' */
+  const rec = (D.att || []).filter((a) => a.data < OGGI && a.data >= add(OGGI, -14) && lunga(a)).sort((a, b) => durata(b) - durata(a))[0] || null;
+  const maxMin = rec ? Math.round(durata(rec) / 15) * 15 + 30 : 90;
+  /* verifica a posteriori: nelle settimane chiuse il lungo è stato al massimo metà dei TSS? */
+  const chk = [];
+  for (let k = 1; k <= 4; k++) {
+    const L = add(lun(OGGI), -7 * k), F = add(L, 6); if (F < RT.inizio) break;
+    const att = (D.att || []).filter((a) => a.data >= L && a.data <= F), tot = att.reduce((s, a) => s + (a.tss || 0), 0);
+    const lg = att.filter(lunga).sort((a, b) => durata(b) - durata(a))[0];
+    chk.push({ L, F, tot, lg, pct: lg && tot ? Math.round(100 * (lg.tss || 0) / tot) : null });
+  }
   const piano = (RT.lunghi || []).find((l) => l[0] === sab || l[0] === dom);
-  return { giorno, x, rec, progr, meta, vince: progr != null && progr < meta ? 'progr' : 'meta', cal: cand[0] || null, piano };
+  return { giorno, maxMin, rec, cal: cand[0] || null, piano, chk };
 }
 function carico() {
   if (!D.fit) return null;
@@ -430,6 +443,7 @@ function renderSett() {
   $('serie').textContent = c;
   $('bars').innerHTML = S.map((r) => `<i class="${r.pct >= 85 ? 'ok' : r.pct >= 60 ? 'warn' : 'bad'}" style="height:${Math.max(4, r.pct)}%" title="${dIt(r.k)}: ${r.f}/${r.p}"></i>`).join('');
 }
+let mSel = null;
 function renderPiano() {
   if (!RT) return;
   const mese = (o) => { const d = pu(OGGI.slice(0, 8) + '01'); d.setUTCMonth(d.getUTCMonth() + o); return d.toISOString().slice(0, 10); };
@@ -441,46 +455,44 @@ function renderPiano() {
   $('mPrev').disabled = mOff <= minO; $('mNext').disabled = mOff >= maxO;
   const es = esiti(), out = es ? es.out : [], extra = es ? es.extra : [];
   const gara = (g) => RT.gare.find((x) => x.data === g);
-  const stato = (x) => x.a ? (x.sp ? ['warn', 'spostata'] : ['ok', 'fatta']) : x.e.data > OGGI || x.e.data >= add(OGGI, -1) ? ['', 'da fare'] : ['bad', 'saltata'];
   const famE = (t) => { const f = fam(t); return f === 'bici' || f === 'palestra' || f === 'neve' ? f : 'altro'; };
-  /* griglia */
-  let h = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'].map((x) => `<div class="h">${x}</div>`).join('');
-  for (let g = lun(M); g <= fineM || pu(g).getUTCDay() !== 1; g = add(g, 1)) {
-    const fi = faseDi(g), ev = out.filter((x) => x.e.data === g), ex = extra.filter((a) => a.data === g);
-    const dots = ev.map((x) => { const s = stato(x)[0]; return `<i class="md ${s === 'bad' ? 'miss' : famE(x.e.tipo)}${s === '' ? ' fut' : ''}"></i>`; }).concat(ex.map((a) => `<i class="md ${famE(a.tipo)}"></i>`)).join('');
-    const ha = ev.length || ex.length || (D.note || []).some((n) => n.data === g) || gara(g);
-    h += `<button class="mc${g.slice(0, 7) !== mk ? ' out' : ''}${g === OGGI ? ' today' : ''}" data-g="${g}" ${ha && g.slice(0, 7) === mk ? '' : 'disabled'} aria-label="${dIt(g)}${ev.length ? ', ' + ev.map((x) => x.e.nome).join(', ') : ''}">${pu(g).getUTCDate()}${gara(g) ? '<span class="fl">🏁</span>' : ''}<span class="ds">${dots}</span>${fi >= 0 ? `<span class="pb" style="background:${COL[fi]}"></span>` : ''}</button>`;
+  const min = (v) => (v ? (v >= 60 ? `${Math.floor(v / 60)}h${String(Math.round(v % 60)).padStart(2, '0')}` : `${Math.round(v)}'`) : '');
+  const fasiM = FASI.map((f, i) => [f, i]).filter(([f]) => f.da <= fineM && f.a >= M);
+  $('mFasi').innerHTML = fasiM.map(([f, i]) => `<div class="mf"><i style="background:${COL[i]}"></i><span><b>Fase ${i + 1}: ${esc(f.nome)}</b> · ${f.da >= M ? 'dal ' + dIt(f.da) : 'dall\'inizio del mese'}${f.a <= fineM ? ' al ' + dIt(f.a) : ' a fine mese e oltre'}</span></div>`).join('');
+  const fRow = (fi, g, nuova) => { const f = FASI[fi], ora = OGGI >= f.da && OGGI <= f.a; return `<details class="fr" style="border-color:${COL[fi]}"><summary><span class="k">${nuova ? `Da ${GG[pu(g).getUTCDay()]} ${dIt(g)}` : 'Prosegue'}</span><span class="nm">Fase ${fi + 1} di ${FASI.length}: ${esc(f.nome)}</span><span class="k">${dIt(f.da)} – ${dIt(f.a)}</span>${ora ? '<span class="pill warn">in corso</span>' : ''}</summary><p>${esc(f.testo)}</p>${f.extra.map((x) => `<p><b>${esc(x)}</b></p>`).join('')}${f.sedute.length ? `<p class="lab">Settimana tipo</p><ul>${f.sedute.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</details>`; };
+  let h = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom', 'settimana'].map((x) => `<div class="h">${x}</div>`).join('');
+  for (let L = lun(M); L <= fineM; L = add(L, 7)) {
+    const F = add(L, 6);
+    for (let g = L; g <= F; g = add(g, 1)) { const fi = faseDi(g); if (fi >= 0 && g >= M && g <= fineM && (FASI[fi].da === g || (g === M && FASI[fi].da < M))) h += fRow(fi, g, FASI[fi].da === g); }
+    let pMin = 0, pT = 0, fMin = 0, fT = 0;
+    for (let g = L; g <= F; g = add(g, 1)) {
+      const fi = faseDi(g), ev = out.filter((x) => x.e.data === g), ex = extra.filter((a) => a.data === g), nt = (D.note || []).filter((n) => n.data === g), gr = gara(g);
+      const chips = ev.map((x) => {
+        const e = x.e, a = x.a, st = a ? (x.sp ? 'st-warn' : 'st-ok') : e.data < add(OGGI, -1) ? 'st-bad' : '';
+        pMin += e.min || 0; pT += e.tss || 0; if (a) { fMin += a.min || 0; fT += a.tss || 0; }
+        const dur = a ? min(a.min) : min(e.min), tss = a ? a.tss : e.tss;
+        return `<div class="wo ${famE(e.tipo)} ${st}"><b>${esc(e.nome)}</b><span>${[dur, tss ? Math.round(tss) + ' TSS' : ''].filter(Boolean).join(' · ')}</span></div>`;
+      }).concat(ex.map((a) => { fMin += a.min || 0; fT += a.tss || 0; return `<div class="wo ex ${famE(a.tipo)} st-ok"><b>${esc(a.nome)}</b><span>${[min(a.min), a.tss ? Math.round(a.tss) + ' TSS' : ''].filter(Boolean).join(' · ')}</span></div>`; }));
+      const fuori = g.slice(0, 7) !== mk;
+      h += `<button class="mc${fuori ? ' out' : ''}${g === OGGI ? ' today' : ''}${g === mSel ? ' sel' : ''}" data-g="${g}" aria-label="${GG[pu(g).getUTCDay()]} ${dIt(g)}"><span class="n"><span>${pu(g).getUTCDate()}</span>${gr ? '<span>🏁</span>' : ''}</span>${gr ? `<div class="wo bici"><b>${esc(gr.nome)}</b></div>` : ''}${chips.join('')}${nt.map((n) => `<span class="nt">${esc(n.nome)}</span>`).join('')}${fi >= 0 ? `<span class="pb" style="background:${COL[fi]}"></span>` : ''}</button>`;
+    }
+    h += `<div class="wsum"><span class="lab">in calendario</span><b>${n1(pMin / 60)} h</b><span>${Math.round(pT)} TSS</span>${L <= OGGI ? `<span class="lab" style="margin-top:4px">fatto</span><b>${n1(fMin / 60)} h</b><span>${Math.round(fT)} TSS</span>` : ''}</div>`;
   }
   $('mGrid').innerHTML = h;
-  $('mFasi').innerHTML = FASI.map((f, i) => [f, i]).filter(([f]) => f.da <= fineM && f.a >= M).map(([f, i]) => `<div class="mf"><i style="background:${COL[i]}"></i><span><b>Fase ${i + 1}: ${esc(f.nome)}</b> · ${f.da >= M ? 'dal ' + dIt(f.da) : 'dall\'inizio del mese'}${f.a <= fineM ? ' al ' + dIt(f.a) : ' a fine mese e oltre'}</span></div>`).join('');
   const evM = out.filter((x) => x.e.data >= M && x.e.data <= fineM);
-  const ore = evM.reduce((s, x) => s + (x.e.min || 0), 0) / 60, tss = evM.reduce((s, x) => s + (x.e.tss || 0), 0);
-  $('mSum').textContent = es ? `${evM.length} sedute in calendario · ${n1(ore)} h · ${Math.round(tss)} TSS` : '';
-  /* elenco con le fasi */
-  const banner = (fi, nuova, g) => {
-    const f = FASI[fi], ora = OGGI >= f.da && OGGI <= f.a;
-    return `<div class="fb" style="border-color:${COL[fi]}"><div class="k">${nuova ? `Dal ${GG[pu(g).getUTCDay()]} ${dIt(g)} cambia fase` : 'Prosegue la fase'}${ora ? ' · <span class="pill warn">in corso</span>' : ''}</div><div class="nm">Fase ${fi + 1} di ${FASI.length}: ${esc(f.nome)}</div><div class="lab">${dIt(f.da)} – ${dIt(f.a)}</div><p>${esc(f.testo)}</p>${f.extra.map((x) => `<p><b>${esc(x)}</b></p>`).join('')}${f.sedute.length ? `<details><summary>Settimana tipo</summary><ul>${f.sedute.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}</div>`;
-  };
-  let L = '', ul = '', settT = 0, settL = null;
-  const chiudiSett = () => { if (ul) L += `<ul class="days">${ul}</ul>`; ul = ''; };
-  for (let g = M; g <= fineM; g = add(g, 1)) {
-    const fi = faseDi(g);
-    if (pu(g).getUTCDay() === 1 || g === M) {
-      chiudiSett();
-      const Lw = lun(g), Fw = add(Lw, 6), wt = out.filter((x) => x.e.data >= Lw && x.e.data <= Fw).reduce((s, x) => s + (x.e.tss || 0), 0);
-      if (fi >= 0 && (g === M || FASI[fi].da === g)) L += banner(fi, FASI[fi].da === g, g);
-      L += `<div class="ws"><span>Settimana ${dIt(Lw)} – ${dIt(Fw)}</span><span>${wt ? Math.round(wt) + ' TSS' : ''}</span></div>`;
-    } else if (fi >= 0 && FASI[fi].da === g) { chiudiSett(); L += banner(fi, true, g); }
-    const ev = out.filter((x) => x.e.data === g), ex = extra.filter((a) => a.data === g), nt = (D.note || []).filter((n) => n.data === g), gr = gara(g);
-    if (!ev.length && !ex.length && !nt.length && !gr) continue;
-    const righe = (gr ? [`<div class="it"><b>🏁 ${esc(gr.nome)}</b></div>`] : []).concat(ev.map((x) => {
-      const st = stato(x), e = x.e, a = x.a;
-      return `<div class="it"><b>${esc(e.nome)}</b> ${e.data <= OGGI || a ? `<span class="pill ${st[0]}">${st[1]}</span>` : ''}<span class="lab">${[e.min ? Math.round(e.min) + "'" : '', e.tss ? Math.round(e.tss) + ' TSS' : ''].filter(Boolean).join(' · ')}${a ? ` · fatto: ${esc(a.nome)}${a.tss ? ` (${Math.round(a.tss)} TSS)` : ''}` : ''}</span></div>`;
-    })).concat(ex.map((a) => `<div class="it">${esc(a.nome)} <span class="pill">extra</span><span class="lab">${a.min ? Math.round(a.min) + "'" : ''}${a.tss ? ` · ${Math.round(a.tss)} TSS` : ''}</span></div>`)).concat(nt.map((n) => `<div class="it lab nt">${esc(n.nome)}</div>`));
-    ul += `<li id="m-${g}" class="${g === OGGI ? 'today' : gr ? 'gara' : ''}"><div class="dn">${pu(g).getUTCDate()}<small>${GG[pu(g).getUTCDay()]}</small></div><div>${righe.join('')}</div><div class="lab"></div></li>`;
-  }
-  chiudiSett();
-  $('mList').innerHTML = (es ? '' : '<p class="lab">I workout compaiono quando l\'app è collegata a Intervals.icu; intanto vedi le fasi del mese.</p>') + L;
+  $('mSum').textContent = es ? `Nel mese: ${evM.length} sedute in calendario · ${n1(evM.reduce((s, x) => s + (x.e.min || 0), 0) / 60)} h · ${Math.round(evM.reduce((s, x) => s + (x.e.tss || 0), 0))} TSS. Tocca un giorno per il dettaglio.` : 'I workout compaiono quando l\'app è collegata a Intervals.icu.';
+  dettaglio(es);
+}
+function dettaglio(es) {
+  const box = $('mDet');
+  if (!mSel || !es) { box.hidden = true; return; }
+  const g = mSel, ev = es.out.filter((x) => x.e.data === g), ex = es.extra.filter((a) => a.data === g), nt = (D.note || []).filter((n) => n.data === g);
+  const righe = ev.map(({ e, a, sp }) => {
+    const st = a ? (sp ? ['warn', 'spostata'] : ['ok', 'fatta']) : g > OGGI || g >= add(OGGI, -1) ? ['', 'da fare'] : ['bad', 'saltata'];
+    return `<div class="ses"><b>${esc(e.nome)}</b> <span class="pill ${st[0]}">${st[1]}</span><div class="lab">${[e.min ? Math.round(e.min) + "'" : '', e.tss ? Math.round(e.tss) + ' TSS' : ''].filter(Boolean).join(' · ')}${a ? ` · fatto: ${esc(a.nome)}${a.min ? ' · ' + Math.round(a.min) + "'" : ''}${a.tss ? ' · ' + Math.round(a.tss) + ' TSS' : ''}` : ''}</div>${e.descr ? `<div class="desc">${esc(e.descr)}</div>` : ''}</div>`;
+  }).concat(ex.map((a) => `<div class="ses"><b>${esc(a.nome)}</b> <span class="pill">extra</span><div class="lab">${a.min ? Math.round(a.min) + "'" : ''}${a.tss ? ' · ' + Math.round(a.tss) + ' TSS' : ''}</div></div>`)).concat(nt.map((n) => `<div class="nota"><b>${esc(n.nome)}</b>${n.descr ? `<div class="desc">${esc(n.descr)}</div>` : ''}</div>`));
+  box.innerHTML = `<h2>${GG[pu(g).getUTCDay()]} ${dIt(g)}</h2>${righe.join('') || '<p class="lab">Riposo.</p>'}`;
+  box.hidden = false;
 }
 function meter(tit, now, unit, goals, min, max, sub, dec) {
   const f = (v) => dec ? v.toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : n1(v);
@@ -520,14 +532,15 @@ function renderCarico() {
   }
   const l = lungoMax();
   if (!l) return;
-  const gg = GG[pu(l.giorno).getUTCDay()] + ' ' + dIt(l.giorno);
-  $('lgMax').textContent = l.x;
-  $('lgMax').className = 'big ' + (l.cal?.tss && l.cal.tss > l.x ? 'warn' : '');
-  $('lgSub').textContent = l.x ? `TSS al massimo ${gg} · circa ${n1(l.x / 42)} h in Z2` : `${gg}: la settimana è ancora vuota, aggiungi sedute prima del lungo`;
-  $('lgCal').textContent = l.cal ? `In calendario: ${l.cal.nome}${l.cal.tss ? ' · ' + Math.round(l.cal.tss) + ' TSS' : ''}${l.cal.tss && l.cal.tss > l.x ? ' (sopra il tetto)' : ''}` : l.piano ? `Nel piano: ${String(l.piano[1]).replace('.', ',')} h, ${l.piano[3]}` : 'Nessun lungo in calendario questo weekend.';
-  const r1 = l.rec ? `Progressione: ${l.progr} TSS (il lungo più grosso delle ultime 4 settimane, ${Math.round(l.rec.tss)} TSS il ${dIt(l.rec.data)}, +10%).` : 'Progressione: nessun lungo nelle ultime 4 settimane.';
-  const r2 = `Metà della settimana: ${l.meta} TSS (il lungo non supera il resto della settimana, fatto più in calendario).`;
-  $('lgWhy').innerHTML = `${l.vince === 'progr' ? '<b>' + esc(r1) + '</b>' : esc(r1)}<br>${l.vince === 'meta' ? '<b>' + esc(r2) + '</b>' : esc(r2)}<br>Vale il più basso dei due.`;
+  const gg = GG[pu(l.giorno).getUTCDay()] + ' ' + dIt(l.giorno), hm = (m) => `${Math.floor(m / 60)}h${String(Math.round(m % 60)).padStart(2, '0')}`;
+  const sopra = l.cal?.min && l.cal.min > l.maxMin + 1;
+  $('lgMax').textContent = hm(l.maxMin);
+  $('lgMax').className = 'big ' + (sopra ? 'warn' : '');
+  $('lgSub').textContent = `durata massima ${gg}`;
+  $('lgCal').textContent = l.cal ? `In calendario: ${l.cal.nome}${l.cal.min ? ' · ' + hm(l.cal.min) : ''}${sopra ? ' (oltre il tetto)' : ''}` : l.piano ? `Nel piano: ${String(l.piano[1]).replace('.', ',')} h, ${l.piano[3]}` : 'Nessun lungo in calendario questo weekend.';
+  const why = l.rec ? `Progressione: l'uscita più lunga delle ultime 2 settimane è di ${hm(l.rec.mov ? l.rec.mov / 60 : l.rec.min)} (${dIt(l.rec.data)}), più 30'.` : "Nessuna uscita lunga nelle ultime 2 settimane: si riparte da 1h30.";
+  const rows = l.chk.map((c) => `<tr><td>${dIt(c.L)} – ${dIt(c.F)}</td><td class="${c.pct == null ? '' : c.pct <= 50 ? 'ok' : 'warn'}">${c.pct == null ? 'nessun lungo' : `${Math.round(c.lg.tss || 0)} su ${Math.round(c.tot)} TSS · ${c.pct}%`}</td></tr>`).join('');
+  $('lgWhy').innerHTML = `${esc(why)}${rows ? `<br><b>Verifica a settimana chiusa</b> (lungo al massimo metà dei TSS):<table class="chk">${rows}</table>` : ''}`;
 }
 function renderAll() { if (!RT) return; try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } try { renderPiano(); } catch (e) { console.error(e); } }
 
@@ -536,6 +549,7 @@ const VIEWS = ['oggi', 'settimana', 'piano', 'obiettivi', 'impostazioni'];
 function show() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'oggi';
   VIEWS.forEach((k) => $('v-' + k).classList.toggle('on', k === v));
+  document.body.classList.toggle('mese', v === 'piano');
   document.querySelectorAll('.tab').forEach((b) => { if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.v; scrollTo(0, 0); }));
@@ -544,7 +558,7 @@ $('prev').addEventListener('click', () => { wkOff--; renderSett(); });
 $('next').addEventListener('click', () => { wkOff++; renderSett(); });
 $('mPrev').addEventListener('click', () => { mOff--; renderPiano(); });
 $('mNext').addEventListener('click', () => { mOff++; renderPiano(); });
-$('mGrid').addEventListener('click', (ev) => { const b = ev.target.closest('.mc'); if (!b || b.disabled) return; const r = $('m-' + b.dataset.g); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+$('mGrid').addEventListener('click', (ev) => { const b = ev.target.closest('.mc'); if (!b) return; mSel = mSel === b.dataset.g ? null : b.dataset.g; renderPiano(); if (mSel) $('mDet').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
 new ResizeObserver(drawRoad).observe($('road'));
 show(); drawRoad(); renderPiano();
 
