@@ -92,6 +92,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
 .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{width:20px;height:20px}
 body.rulli .hero{display:none}
+.nota{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}.nt{font-style:italic}
 .hbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .gear{min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--onDeep);cursor:pointer;font-size:20px}
 .fld{display:block;margin:10px 0}.fld input{display:block;width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}
@@ -254,7 +255,7 @@ const step = (pts, s) => { let v = pts[0][1]; for (const [d, x] of pts) if (s >=
 const fam = (t) => /Ride|Cyclocross|Velomobile|Handcycle/.test(t) ? 'bici' : /Ski|Snowshoe|Snowboard/.test(t) ? 'neve' : /Run/.test(t) ? 'corsa' : t === 'WeightTraining' ? 'palestra' : t;
 const faseDi = (s) => FASI.findIndex((f) => s >= f.da && s <= f.a);
 
-const D = { eventi: null, att: null, well: null, fit: null, prof: null };
+const D = { note: [], eventi: null, att: null, well: null, fit: null, prof: null };
 let wkOff = 0, stored = null;
 
 /* ---------- testata: percorso ---------- */
@@ -285,7 +286,11 @@ function drawRoad() {
 
 /* ---------- parsing ---------- */
 const P = {
-  eventi: (a) => (Array.isArray(a) ? a : []).filter((e) => e.category === 'WORKOUT').map((e) => ({ data: String(e.start_date_local || '').slice(0, 10), tipo: e.type || '', nome: e.name || '', min: e.moving_time ? e.moving_time / 60 : null, tss: e.icu_training_load ?? null, descr: String(e.description || '') })),
+  eventi: (a) => {
+    const all = (Array.isArray(a) ? a : []).map((e) => ({ cat: e.category || '', data: String(e.start_date_local || '').slice(0, 10), tipo: e.type || '', nome: e.name || '', min: e.moving_time ? e.moving_time / 60 : null, tss: e.icu_training_load ?? null, descr: String(e.description || '') }));
+    D.note = all.filter((e) => e.cat === 'NOTE');
+    return all.filter((e) => e.cat === 'WORKOUT');
+  },
   att: (a) => (Array.isArray(a) ? a : []).filter((x) => x.type).map((x) => ({ data: String(x.start_date_local || '').slice(0, 10), tipo: x.type, nome: x.name || '', min: x.moving_time ? x.moving_time / 60 : null, mov: x.moving_time ?? null, tss: x.icu_training_load ?? null })),
   well: (a) => (Array.isArray(a) ? a : []).map((r) => {
     const t = String(r.comments || ''), m = (re) => { const k = t.match(re); return k ? Number(k[1].replace(',', '.')) : null; };
@@ -380,11 +385,13 @@ function renderOggi() {
   if (!D.eventi) return;
   const oggi = D.eventi.filter((e) => e.data === OGGI), fatte = (D.att || []).filter((a) => a.data === OGGI);
   let h = '';
-  if (!oggi.length) h = '<b>Nessuna seduta in calendario</b><div class="desc">Giorno libero o di riposo.</div>';
+  if (!oggi.length && !(D.note || []).some((n) => n.data === OGGI)) h = '<b>Nessuna seduta in calendario</b><div class="desc">Giorno libero o di riposo.</div>';
   oggi.forEach((e) => {
     const x = adatta(e, liv), done = fatte.find((a) => fam(a.tipo) === fam(e.tipo) || (fam(e.tipo) === 'bici' && fam(a.tipo) === 'neve'));
     h += `<div style="margin-bottom:8px">${x.was ? `<div class="was">${esc(x.was)}</div>` : ''}<b>${esc(x.nome)}</b> ${done ? '<span class="pill ok">fatta</span>' : ''}${fam(e.tipo) === 'bici' && liv < 2 ? `<button class="btn pri go" data-go="${esc(e.data)}|${esc(e.nome)}">Avvia sui rulli</button>` : ''}<div class="lab">${esc(x.nota)}${e.min ? ` · ${Math.round(e.min)}'` : ''}${e.tss ? ` · ${Math.round(e.tss)} TSS` : ''}</div>${x.descr ? `<div class="desc">${esc(x.descr)}</div>` : ''}</div>`;
   });
+  const nt = (D.note || []).filter((n) => n.data === OGGI);
+  h += nt.map((n) => `<div class="nota"><b>${esc(n.nome)}</b>${n.descr ? `<div class="desc">${esc(n.descr)}</div>` : ''}</div>`).join('');
   $('seduta').innerHTML = h;
   $('seduta').querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
     const [d, n] = b.dataset.go.split('|'); location.hash = 'rulli';
@@ -397,7 +404,7 @@ function renderOggi() {
     }
     scrollTo(0, 0);
   }));
-  const dom = D.eventi.filter((e) => e.data === add(OGGI, 1));
+  const dom = D.eventi.filter((e) => e.data === add(OGGI, 1)).concat((D.note || []).filter((n) => n.data === add(OGGI, 1)));
   $('domani').innerHTML = dom.length ? dom.map((e) => `<b>${esc(e.nome)}</b><span class="lab"> · ${e.min ? Math.round(e.min) + "'" : ''}</span>`).join('<br>') : 'Niente in calendario.';
 }
 function renderSett() {
@@ -411,6 +418,7 @@ function renderSett() {
       const st = a ? (sp ? ['warn', 'spostata'] : ['ok', 'fatta']) : g > OGGI || (g >= add(OGGI, -1) && !a) ? ['', 'da fare'] : ['bad', 'saltata'];
       return `<div class="it"><b>${esc(e.nome)}</b> <span class="pill ${st[0]}">${st[1]}</span>${a ? `<span class="lab">fatto: ${esc(a.nome)}${a.min ? ` · ${Math.round(a.min)}'` : ''}${a.tss ? ` · ${Math.round(a.tss)} TSS` : ''}</span>` : ''}</div>`;
     }).concat(ex.map((a) => `<div class="it">${esc(a.nome)} <span class="pill">extra</span><span class="lab">${a.min ? Math.round(a.min) + "'" : ''}${a.tss ? ` · ${Math.round(a.tss)} TSS` : ''}</span></div>`));
+    righe.push(...(D.note || []).filter((n) => n.data === g).map((n) => `<div class="it lab nt">${esc(n.nome)}</div>`));
     const tss = ev.reduce((s, x) => s + (x.e.tss || 0), 0);
     h += `<li class="${g === OGGI ? 'today' : ''}"><div class="dn">${pu(g).getUTCDate()}<small>${GG[pu(g).getUTCDay()]}</small></div><div>${righe.join('') || '<span class="lab">riposo</span>'}</div><div class="lab">${tss ? Math.round(tss) + ' TSS' : ''}</div></li>`;
   }
@@ -697,7 +705,7 @@ async function load() {
   say('Carico i dati da Intervals.icu…');
   try {
     const [ev, att, well, prof] = await Promise.all([
-      api('/events', { oldest: RT.inizio, newest: add(OGGI, 14), category: 'WORKOUT' }),
+      api('/events', { oldest: RT.inizio, newest: RT.fine }),
       api('/activities', { oldest: add(RT.inizio, -2), newest: OGGI }),
       api('/wellness', { oldest: add(OGGI, -35), newest: OGGI }),
       api('')
