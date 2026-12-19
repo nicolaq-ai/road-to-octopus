@@ -83,6 +83,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .nota{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}.nt{font-style:italic}
+.stk{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);margin:10px 0 6px}.stk i{display:block;height:100%}.stk .d{background:var(--acc)}.stk .p{background:color-mix(in srgb,var(--acc) 35%,transparent)}
 .hbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .gear{min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--onDeep);cursor:pointer;font-size:20px}
 .fld{display:block;margin:10px 0}.fld input{display:block;width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}
@@ -127,6 +128,12 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
       <div class="kv"><span>CTL in 7 giorni</span><span id="ramp">—</span></div>
       <div class="kv"><span>Segnale</span><span id="carico">—</span></div>
     </div>
+  </div>
+  <div class="row2">
+    <div class="card" id="c-sett"><h2>TSS della settimana</h2><div class="big" id="tsSum">—</div><div class="lab" id="tsSub"></div>
+      <div class="stk" id="tsBar"></div><div class="lab" id="tsPrev"></div></div>
+    <div class="card" id="c-lungo"><h2>Lungo del weekend</h2><div class="big" id="lgMax">—</div><div class="lab" id="lgSub">TSS al massimo</div>
+      <div class="lab" id="lgCal"></div><p class="tip" id="lgWhy"></p></div>
   </div>
   <div class="card"><h2>Domani</h2><div id="domani" class="it">—</div></div>
 </section>
@@ -284,6 +291,45 @@ function mattino() {
   const mal = D.well.filter((r) => r.data === data && r.mal)[0]?.mal || null;
   return { data, hrv, rhr, hb, rb, liv, mal };
 }
+/* TSS della settimana e tetto per il lungo */
+const K42 = 1 - Math.exp(-1 / 42), K7 = 1 - Math.exp(-1 / 7);
+function tssGiorno(es) {
+  const m = new Map(), add1 = (d, v) => m.set(d, (m.get(d) || 0) + (v || 0));
+  (D.att || []).forEach((a) => { if (a.data <= OGGI) add1(a.data, a.tss); });
+  es.out.forEach(({ e, a }) => { if (!a && e.data >= OGGI) add1(e.data, e.tss); });
+  return m;
+}
+function settTss() {
+  const es = esiti(); if (!es) return null;
+  const L = lun(OGGI), F = add(L, 6), P = add(L, -7);
+  const fatti = (D.att || []).filter((a) => a.data >= L && a.data <= OGGI).reduce((s, a) => s + (a.tss || 0), 0);
+  const prev = (D.att || []).filter((a) => a.data >= P && a.data < L).reduce((s, a) => s + (a.tss || 0), 0);
+  const resto = es.out.filter(({ e, a }) => !a && e.data >= OGGI && e.data <= F).reduce((s, x) => s + (x.e.tss || 0), 0);
+  return { fatti, resto, prev };
+}
+function lungoMax() {
+  const es = esiti(); if (!es || !D.fit) return null;
+  const dow = pu(OGGI).getUTCDay(), sab = dow === 0 ? add(OGGI, -1) : add(OGGI, (6 - dow + 7) % 7), dom = add(sab, 1);
+  const cand = es.out.filter(({ e, a }) => !a && fam(e.tipo) === 'bici' && (e.data === sab || e.data === dom) && e.data >= OGGI).map((x) => x.e).sort((a, b) => (b.min || 0) - (a.min || 0));
+  const giorno = cand[0]?.data || (dow === 0 ? OGGI : sab);
+  const base = D.fit.filter((r) => r.data < OGGI && !Number.isNaN(r.ctl)).pop();
+  if (!base) return null;
+  const load = tssGiorno(es); if (cand[0]) load.set(giorno, (load.get(giorno) || 0) - (cand[0].tss || 0));
+  const storico = (d) => { const p = D.fit.filter((r) => r.data <= d); return p.length ? p[p.length - 1].ctl : null; };
+  const sim = (x) => {
+    let ctl = base.ctl, atl = base.atl; const ctlDi = new Map();
+    for (let d = OGGI; d <= giorno; d = add(d, 1)) { const l = (load.get(d) || 0) + (d === giorno ? x : 0); ctl += (l - ctl) * K42; atl += (l - atl) * K7; ctlDi.set(d, ctl); }
+    const rif = (n) => { const d = add(giorno, -n); return d < OGGI ? storico(d) : ctlDi.get(d); };
+    const c7 = rif(7), c28 = rif(28);
+    return { tsb: ctl - atl, r7: c7 == null ? 0 : ctl - c7, r28: c28 == null ? 0 : ctl - c28 };
+  };
+  const ok = (s) => s.tsb > -20 && s.r7 < 5 && s.r28 < 10;
+  let x = 0;
+  if (ok(sim(0))) { let lo = 0, hi = 800; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ok(sim(m))) lo = m; else hi = m; } x = lo; } else x = 0;
+  const s = sim(x + 1), limite = s.tsb <= -20 ? 'la forma scenderebbe a −20' : s.r7 >= 5 ? 'il CTL salirebbe di 5 punti in 7 giorni' : 'il CTL salirebbe di 10 punti in 28 giorni';
+  const piano = (RT.lunghi || []).find((l) => l[0] === sab || l[0] === dom);
+  return { giorno, x, limite, cal: cand[0] || null, piano };
+}
 function carico() {
   if (!D.fit) return null;
   const r = D.fit.filter((x) => x.data <= OGGI && !Number.isNaN(x.ctl)), u = r[r.length - 1];
@@ -405,7 +451,25 @@ function renderObiettivi() {
     $('o-ore').innerHTML = meter(`Ore di bici · ${MESI[+mk.slice(5) - 1]}`, ore, 'h', tgt ? [['obiettivo', tgt]] : [], 0, Math.max(tgt || 10, ore) * 1.15, `A questo ritmo ${n1(ore / gp * gm)} h a fine mese.`);
   }
 }
-function renderAll() { if (!RT) return; try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } }
+function renderCarico() {
+  const w = settTss();
+  if (w) {
+    const tot = w.fatti + w.resto, mx = Math.max(tot, w.prev, 1);
+    $('tsSum').textContent = Math.round(tot);
+    $('tsSub').textContent = `${Math.round(w.fatti)} fatti · ${Math.round(w.resto)} ancora in calendario`;
+    $('tsBar').innerHTML = `<i class="d" style="width:${100 * w.fatti / mx}%"></i><i class="p" style="width:${100 * w.resto / mx}%"></i>`;
+    $('tsPrev').textContent = `Settimana scorsa: ${Math.round(w.prev)} TSS`;
+  }
+  const l = lungoMax();
+  if (!l) return;
+  const gg = GG[pu(l.giorno).getUTCDay()] + ' ' + dIt(l.giorno);
+  $('lgMax').textContent = l.x;
+  $('lgMax').className = 'big ' + (l.cal?.tss && l.cal.tss > l.x ? 'warn' : '');
+  $('lgSub').textContent = l.x ? `TSS al massimo ${gg} · circa ${n1(l.x / 42)} h in Z2` : `${gg}: il carico è già al limite`;
+  $('lgCal').textContent = l.cal ? `In calendario: ${l.cal.nome}${l.cal.tss ? ' · ' + Math.round(l.cal.tss) + ' TSS' : ''}${l.cal.tss && l.cal.tss > l.x ? ' (sopra il tetto)' : ''}` : l.piano ? `Nel piano: ${String(l.piano[1]).replace('.', ',')} h, ${l.piano[3]}` : 'Nessun lungo in calendario questo weekend.';
+  $('lgWhy').textContent = l.x ? `Tetto, non obiettivo: oltre, ${l.limite} (semaforo giallo).` : 'Con le sedute già in calendario il semaforo del carico sarebbe giallo comunque: tieni il weekend in Z2 corta.';
+}
+function renderAll() { if (!RT) return; try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } }
 
 /* ---------- navigazione ---------- */
 const VIEWS = ['oggi', 'settimana', 'piano', 'obiettivi', 'impostazioni'];
