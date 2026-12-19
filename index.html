@@ -318,13 +318,6 @@ function mattino() {
   return { data, hrv, rhr, hb, rb, liv, mal };
 }
 /* TSS della settimana e tetto per il lungo */
-const K42 = 1 - Math.exp(-1 / 42), K7 = 1 - Math.exp(-1 / 7);
-function tssGiorno(es) {
-  const m = new Map(), add1 = (d, v) => m.set(d, (m.get(d) || 0) + (v || 0));
-  (D.att || []).forEach((a) => { if (a.data <= OGGI) add1(a.data, a.tss); });
-  es.out.forEach(({ e, a }) => { if (!a && e.data >= OGGI) add1(e.data, e.tss); });
-  return m;
-}
 function settTss() {
   const es = esiti(); if (!es) return null;
   const L = lun(OGGI), F = add(L, 6), P = add(L, -7);
@@ -334,27 +327,21 @@ function settTss() {
   return { fatti, resto, prev };
 }
 function lungoMax() {
-  const es = esiti(); if (!es || !D.fit) return null;
+  const es = esiti(); if (!es) return null;
   const dow = pu(OGGI).getUTCDay(), sab = dow === 0 ? add(OGGI, -1) : add(OGGI, (6 - dow + 7) % 7), dom = add(sab, 1);
   const cand = es.out.filter(({ e, a }) => !a && fam(e.tipo) === 'bici' && (e.data === sab || e.data === dom) && e.data >= OGGI).map((x) => x.e).sort((a, b) => (b.min || 0) - (a.min || 0));
   const giorno = cand[0]?.data || (dow === 0 ? OGGI : sab);
-  const base = D.fit.filter((r) => r.data < OGGI && !Number.isNaN(r.ctl)).pop();
-  if (!base) return null;
-  const load = tssGiorno(es); if (cand[0]) load.set(giorno, (load.get(giorno) || 0) - (cand[0].tss || 0));
-  const storico = (d) => { const p = D.fit.filter((r) => r.data <= d); return p.length ? p[p.length - 1].ctl : null; };
-  const sim = (x) => {
-    let ctl = base.ctl, atl = base.atl; const ctlDi = new Map();
-    for (let d = OGGI; d <= giorno; d = add(d, 1)) { const l = (load.get(d) || 0) + (d === giorno ? x : 0); ctl += (l - ctl) * K42; atl += (l - atl) * K7; ctlDi.set(d, ctl); }
-    const rif = (n) => { const d = add(giorno, -n); return d < OGGI ? storico(d) : ctlDi.get(d); };
-    const c7 = rif(7), c28 = rif(28);
-    return { tsb: ctl - atl, r7: c7 == null ? 0 : ctl - c7, r28: c28 == null ? 0 : ctl - c28 };
-  };
-  const ok = (s) => s.tsb > -20 && s.r7 < 5 && s.r28 < 10;
-  let x = 0;
-  if (ok(sim(0))) { let lo = 0, hi = 800; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ok(sim(m))) lo = m; else hi = m; } x = lo; } else x = 0;
-  const s = sim(x + 1), limite = s.tsb <= -20 ? 'la forma scenderebbe a −20' : s.r7 >= 5 ? 'il CTL salirebbe di 5 punti in 7 giorni' : 'il CTL salirebbe di 10 punti in 28 giorni';
+  /* 1) progressione: lungo più grosso delle ultime 4 settimane + 10% */
+  const rec = (D.att || []).filter((a) => a.data < OGGI && a.data >= add(OGGI, -28) && a.tss && (fam(a.tipo) === 'bici' || fam(a.tipo) === 'neve')).sort((a, b) => b.tss - a.tss)[0] || null;
+  const progr = rec ? Math.round(rec.tss * 1.1) : null;
+  /* 2) regola della metà: il lungo non supera il resto della settimana (= metà del totale) */
+  const L = lun(giorno), F = add(L, 6);
+  const fatti = (D.att || []).filter((a) => a.data >= L && a.data <= OGGI && a.data <= F).reduce((s, a) => s + (a.tss || 0), 0);
+  const resto = es.out.filter(({ e, a }) => !a && e.data >= OGGI && e.data >= L && e.data <= F && e !== cand[0]).reduce((s, x) => s + (x.e.tss || 0), 0);
+  const meta = Math.round(fatti + resto);
+  const x = progr == null ? meta : Math.min(progr, meta);
   const piano = (RT.lunghi || []).find((l) => l[0] === sab || l[0] === dom);
-  return { giorno, x, limite, cal: cand[0] || null, piano };
+  return { giorno, x, rec, progr, meta, vince: progr != null && progr < meta ? 'progr' : 'meta', cal: cand[0] || null, piano };
 }
 function carico() {
   if (!D.fit) return null;
@@ -536,9 +523,11 @@ function renderCarico() {
   const gg = GG[pu(l.giorno).getUTCDay()] + ' ' + dIt(l.giorno);
   $('lgMax').textContent = l.x;
   $('lgMax').className = 'big ' + (l.cal?.tss && l.cal.tss > l.x ? 'warn' : '');
-  $('lgSub').textContent = l.x ? `TSS al massimo ${gg} · circa ${n1(l.x / 42)} h in Z2` : `${gg}: il carico è già al limite`;
+  $('lgSub').textContent = l.x ? `TSS al massimo ${gg} · circa ${n1(l.x / 42)} h in Z2` : `${gg}: la settimana è ancora vuota, aggiungi sedute prima del lungo`;
   $('lgCal').textContent = l.cal ? `In calendario: ${l.cal.nome}${l.cal.tss ? ' · ' + Math.round(l.cal.tss) + ' TSS' : ''}${l.cal.tss && l.cal.tss > l.x ? ' (sopra il tetto)' : ''}` : l.piano ? `Nel piano: ${String(l.piano[1]).replace('.', ',')} h, ${l.piano[3]}` : 'Nessun lungo in calendario questo weekend.';
-  $('lgWhy').textContent = l.x ? `Tetto, non obiettivo: oltre, ${l.limite} (semaforo giallo).` : 'Con le sedute già in calendario il semaforo del carico sarebbe giallo comunque: tieni il weekend in Z2 corta.';
+  const r1 = l.rec ? `Progressione: ${l.progr} TSS (il lungo più grosso delle ultime 4 settimane, ${Math.round(l.rec.tss)} TSS il ${dIt(l.rec.data)}, +10%).` : 'Progressione: nessun lungo nelle ultime 4 settimane.';
+  const r2 = `Metà della settimana: ${l.meta} TSS (il lungo non supera il resto della settimana, fatto più in calendario).`;
+  $('lgWhy').innerHTML = `${l.vince === 'progr' ? '<b>' + esc(r1) + '</b>' : esc(r1)}<br>${l.vince === 'meta' ? '<b>' + esc(r2) + '</b>' : esc(r2)}<br>Vale il più basso dei due.`;
 }
 function renderAll() { if (!RT) return; try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } try { renderPiano(); } catch (e) { console.error(e); } }
 
