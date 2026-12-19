@@ -84,6 +84,25 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
 .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .nota{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}.nt{font-style:italic}
 .stk{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);margin:10px 0 6px}.stk i{display:block;height:100%}.stk .d{background:var(--acc)}.stk .p{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px}
+.mg .h{font-size:12px;color:var(--mut);text-align:center;padding:2px 0}
+.mc{position:relative;min-height:54px;border:0;border-radius:8px;background:var(--bg);padding:4px 3px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 14px Barlow;color:var(--ink)}
+.mc.out{opacity:.35}.mc.today{outline:2px solid var(--acc);outline-offset:-2px}.mc:disabled{cursor:default}
+.mc:focus-visible{outline:3px solid var(--acc)}
+.mc .pb{position:absolute;left:3px;right:3px;bottom:3px;height:4px;border-radius:2px}
+.mc .ds{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.mc .fl{position:absolute;top:2px;right:3px;font-size:11px}
+.md{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);border:2px solid transparent;box-sizing:border-box}
+.md.bici{background:var(--acc);border-color:var(--acc)}.md.palestra{background:var(--deep);border-color:var(--deep)}.md.neve{background:#2e86ab;border-color:#2e86ab}
+.md.fut{background:transparent}.md.miss{background:var(--bad);border-color:var(--bad)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin:10px 0 2px}.leg span{display:inline-flex;align-items:center;gap:5px}
+.fb{border-left:5px solid;border-radius:10px;background:var(--bg);padding:10px 12px;margin:14px 0 4px}
+.fb .k{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.fb .nm{font:700 21px/1.15 var(--hd)}.fb p{margin:6px 0 0;font-size:15px}
+.fb details{margin-top:6px;font-size:15px}.fb summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}.fb ul{margin:4px 0 0;padding-left:18px}.fb li{margin:3px 0}
+.ws{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);border-top:2px solid var(--line);padding-top:8px;margin-top:10px}
+.days li.gara{background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:10px;padding-inline:8px;margin-inline:-8px}
+.mf{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:6px}.mf i{flex:none;width:18px;height:6px;border-radius:3px}
 .hbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .gear{min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--onDeep);cursor:pointer;font-size:20px}
 .fld{display:block;margin:10px 0}.fld input{display:block;width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}
@@ -155,8 +174,14 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
 </section>
 
 <section class="view" id="v-piano">
-  <div class="card"><h2>Prossimi lunghi</h2><div id="lunghi"></div></div>
-  <div class="card"><h2>Le fasi</h2><div id="fasi"></div></div>
+  <div class="card">
+    <div class="wk"><button class="nb" id="mPrev" aria-label="Mese precedente">‹</button><h2 id="mTit" style="margin:0"></h2><button class="nb" id="mNext" aria-label="Mese successivo">›</button></div>
+    <div class="mg" id="mGrid"></div>
+    <div class="leg"><span><i class="md bici"></i>bici</span><span><i class="md palestra"></i>palestra</span><span><i class="md neve"></i>sci</span><span><i class="md bici fut"></i>da fare</span><span><i class="md miss"></i>saltata</span></div>
+    <div id="mFasi"></div>
+    <p class="lab" id="mSum"></p>
+  </div>
+  <div class="card" id="mList"></div>
 </section>
 
 <section class="view" id="v-obiettivi">
@@ -186,7 +211,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
 <nav class="tabs" aria-label="Sezioni">
   <button class="tab" data-v="oggi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Oggi</button>
   <button class="tab" data-v="settimana"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Settimana</button>
-  <button class="tab" data-v="piano"><svg viewBox="0 0 24 24"><path d="M3 20l6-12 4 7 3-5 5 10z"/></svg>Piano</button>
+  <button class="tab" data-v="piano"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 18h2M11 18h2"/></svg>Mese</button>
   <button class="tab" data-v="obiettivi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Obiettivi</button>
 </nav>
 
@@ -213,7 +238,8 @@ const fam = (t) => /Ride|Cyclocross|Velomobile|Handcycle/.test(t) ? 'bici' : /Sk
 const faseDi = (s) => FASI.findIndex((f) => s >= f.da && s <= f.a);
 
 const D = { note: [], eventi: null, att: null, well: null, fit: null, prof: null };
-let wkOff = 0, stored = null;
+let wkOff = 0, mOff = 0, stored = null;
+const MESIL = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
 
 /* ---------- testata: percorso ---------- */
 function drawRoad() {
@@ -419,10 +445,55 @@ function renderSett() {
 }
 function renderPiano() {
   if (!RT) return;
-  const fi = faseDi(OGGI);
-  $('fasi').innerHTML = FASI.map((f, i) => `<details class="ph ${OGGI > f.a ? 'past' : ''}" ${i === fi ? 'open' : ''}><summary><span class="dot" style="background:${COL[i]}"></span><span><span class="nm">${esc(f.nome)}</span><br><span class="lab">${dIt(f.da)} – ${dIt(f.a)}</span></span>${i === fi ? '<span class="pill warn">ora</span>' : ''}</summary><p>${esc(f.testo)}</p>${f.extra.map((x) => `<p><b>${esc(x)}</b></p>`).join('')}<ul>${f.sedute.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
-  const nx = RT.lunghi.filter((l) => l[0] >= OGGI).slice(0, 4);
-  $('lunghi').innerHTML = nx.map(([d, h, t, n]) => `<div class="kv"><span>${dIt(d)} · ${esc(n)}</span><span>${String(h).replace('.', ',')} h${t === 'gara' ? ' <span class="pill warn">gara</span>' : t === 'scialp' ? ' <span class="pill">sci</span>' : ''}</span></div>`).join('');
+  const mese = (o) => { const d = pu(OGGI.slice(0, 8) + '01'); d.setUTCMonth(d.getUTCMonth() + o); return d.toISOString().slice(0, 10); };
+  const minO = (() => { let o = 0; while (mese(o - 1) >= RT.inizio.slice(0, 8) + '01') o--; return o; })();
+  const maxO = (() => { let o = 0; while (mese(o + 1) <= RT.fine) o++; return o; })();
+  mOff = Math.max(minO, Math.min(maxO, mOff));
+  const M = mese(mOff), mk = M.slice(0, 7), fineM = add(mese(mOff + 1), -1);
+  $('mTit').textContent = `${MESIL[+mk.slice(5) - 1]} ${mk.slice(0, 4)}`;
+  $('mPrev').disabled = mOff <= minO; $('mNext').disabled = mOff >= maxO;
+  const es = esiti(), out = es ? es.out : [], extra = es ? es.extra : [];
+  const gara = (g) => RT.gare.find((x) => x.data === g);
+  const stato = (x) => x.a ? (x.sp ? ['warn', 'spostata'] : ['ok', 'fatta']) : x.e.data > OGGI || x.e.data >= add(OGGI, -1) ? ['', 'da fare'] : ['bad', 'saltata'];
+  const famE = (t) => { const f = fam(t); return f === 'bici' || f === 'palestra' || f === 'neve' ? f : 'altro'; };
+  /* griglia */
+  let h = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'].map((x) => `<div class="h">${x}</div>`).join('');
+  for (let g = lun(M); g <= fineM || pu(g).getUTCDay() !== 1; g = add(g, 1)) {
+    const fi = faseDi(g), ev = out.filter((x) => x.e.data === g), ex = extra.filter((a) => a.data === g);
+    const dots = ev.map((x) => { const s = stato(x)[0]; return `<i class="md ${s === 'bad' ? 'miss' : famE(x.e.tipo)}${s === '' ? ' fut' : ''}"></i>`; }).concat(ex.map((a) => `<i class="md ${famE(a.tipo)}"></i>`)).join('');
+    const ha = ev.length || ex.length || (D.note || []).some((n) => n.data === g) || gara(g);
+    h += `<button class="mc${g.slice(0, 7) !== mk ? ' out' : ''}${g === OGGI ? ' today' : ''}" data-g="${g}" ${ha && g.slice(0, 7) === mk ? '' : 'disabled'} aria-label="${dIt(g)}${ev.length ? ', ' + ev.map((x) => x.e.nome).join(', ') : ''}">${pu(g).getUTCDate()}${gara(g) ? '<span class="fl">🏁</span>' : ''}<span class="ds">${dots}</span>${fi >= 0 ? `<span class="pb" style="background:${COL[fi]}"></span>` : ''}</button>`;
+  }
+  $('mGrid').innerHTML = h;
+  $('mFasi').innerHTML = FASI.map((f, i) => [f, i]).filter(([f]) => f.da <= fineM && f.a >= M).map(([f, i]) => `<div class="mf"><i style="background:${COL[i]}"></i><span><b>Fase ${i + 1}: ${esc(f.nome)}</b> · ${f.da >= M ? 'dal ' + dIt(f.da) : 'dall\'inizio del mese'}${f.a <= fineM ? ' al ' + dIt(f.a) : ' a fine mese e oltre'}</span></div>`).join('');
+  const evM = out.filter((x) => x.e.data >= M && x.e.data <= fineM);
+  const ore = evM.reduce((s, x) => s + (x.e.min || 0), 0) / 60, tss = evM.reduce((s, x) => s + (x.e.tss || 0), 0);
+  $('mSum').textContent = es ? `${evM.length} sedute in calendario · ${n1(ore)} h · ${Math.round(tss)} TSS` : '';
+  /* elenco con le fasi */
+  const banner = (fi, nuova, g) => {
+    const f = FASI[fi], ora = OGGI >= f.da && OGGI <= f.a;
+    return `<div class="fb" style="border-color:${COL[fi]}"><div class="k">${nuova ? `Dal ${GG[pu(g).getUTCDay()]} ${dIt(g)} cambia fase` : 'Prosegue la fase'}${ora ? ' · <span class="pill warn">in corso</span>' : ''}</div><div class="nm">Fase ${fi + 1} di ${FASI.length}: ${esc(f.nome)}</div><div class="lab">${dIt(f.da)} – ${dIt(f.a)}</div><p>${esc(f.testo)}</p>${f.extra.map((x) => `<p><b>${esc(x)}</b></p>`).join('')}${f.sedute.length ? `<details><summary>Settimana tipo</summary><ul>${f.sedute.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}</div>`;
+  };
+  let L = '', ul = '', settT = 0, settL = null;
+  const chiudiSett = () => { if (ul) L += `<ul class="days">${ul}</ul>`; ul = ''; };
+  for (let g = M; g <= fineM; g = add(g, 1)) {
+    const fi = faseDi(g);
+    if (pu(g).getUTCDay() === 1 || g === M) {
+      chiudiSett();
+      const Lw = lun(g), Fw = add(Lw, 6), wt = out.filter((x) => x.e.data >= Lw && x.e.data <= Fw).reduce((s, x) => s + (x.e.tss || 0), 0);
+      if (fi >= 0 && (g === M || FASI[fi].da === g)) L += banner(fi, FASI[fi].da === g, g);
+      L += `<div class="ws"><span>Settimana ${dIt(Lw)} – ${dIt(Fw)}</span><span>${wt ? Math.round(wt) + ' TSS' : ''}</span></div>`;
+    } else if (fi >= 0 && FASI[fi].da === g) { chiudiSett(); L += banner(fi, true, g); }
+    const ev = out.filter((x) => x.e.data === g), ex = extra.filter((a) => a.data === g), nt = (D.note || []).filter((n) => n.data === g), gr = gara(g);
+    if (!ev.length && !ex.length && !nt.length && !gr) continue;
+    const righe = (gr ? [`<div class="it"><b>🏁 ${esc(gr.nome)}</b></div>`] : []).concat(ev.map((x) => {
+      const st = stato(x), e = x.e, a = x.a;
+      return `<div class="it"><b>${esc(e.nome)}</b> ${e.data <= OGGI || a ? `<span class="pill ${st[0]}">${st[1]}</span>` : ''}<span class="lab">${[e.min ? Math.round(e.min) + "'" : '', e.tss ? Math.round(e.tss) + ' TSS' : ''].filter(Boolean).join(' · ')}${a ? ` · fatto: ${esc(a.nome)}${a.tss ? ` (${Math.round(a.tss)} TSS)` : ''}` : ''}</span></div>`;
+    })).concat(ex.map((a) => `<div class="it">${esc(a.nome)} <span class="pill">extra</span><span class="lab">${a.min ? Math.round(a.min) + "'" : ''}${a.tss ? ` · ${Math.round(a.tss)} TSS` : ''}</span></div>`)).concat(nt.map((n) => `<div class="it lab nt">${esc(n.nome)}</div>`));
+    ul += `<li id="m-${g}" class="${g === OGGI ? 'today' : gr ? 'gara' : ''}"><div class="dn">${pu(g).getUTCDate()}<small>${GG[pu(g).getUTCDay()]}</small></div><div>${righe.join('')}</div><div class="lab"></div></li>`;
+  }
+  chiudiSett();
+  $('mList').innerHTML = (es ? '' : '<p class="lab">I workout compaiono quando l\'app è collegata a Intervals.icu; intanto vedi le fasi del mese.</p>') + L;
 }
 function meter(tit, now, unit, goals, min, max, sub, dec) {
   const f = (v) => dec ? v.toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : n1(v);
@@ -469,7 +540,7 @@ function renderCarico() {
   $('lgCal').textContent = l.cal ? `In calendario: ${l.cal.nome}${l.cal.tss ? ' · ' + Math.round(l.cal.tss) + ' TSS' : ''}${l.cal.tss && l.cal.tss > l.x ? ' (sopra il tetto)' : ''}` : l.piano ? `Nel piano: ${String(l.piano[1]).replace('.', ',')} h, ${l.piano[3]}` : 'Nessun lungo in calendario questo weekend.';
   $('lgWhy').textContent = l.x ? `Tetto, non obiettivo: oltre, ${l.limite} (semaforo giallo).` : 'Con le sedute già in calendario il semaforo del carico sarebbe giallo comunque: tieni il weekend in Z2 corta.';
 }
-function renderAll() { if (!RT) return; try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } }
+function renderAll() { if (!RT) return; try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } try { renderPiano(); } catch (e) { console.error(e); } }
 
 /* ---------- navigazione ---------- */
 const VIEWS = ['oggi', 'settimana', 'piano', 'obiettivi', 'impostazioni'];
@@ -482,6 +553,9 @@ document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () 
 addEventListener('hashchange', show);
 $('prev').addEventListener('click', () => { wkOff--; renderSett(); });
 $('next').addEventListener('click', () => { wkOff++; renderSett(); });
+$('mPrev').addEventListener('click', () => { mOff--; renderPiano(); });
+$('mNext').addEventListener('click', () => { mOff++; renderPiano(); });
+$('mGrid').addEventListener('click', (ev) => { const b = ev.target.closest('.mc'); if (!b || b.disabled) return; const r = $('m-' + b.dataset.g); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 new ResizeObserver(drawRoad).observe($('road'));
 show(); drawRoad(); renderPiano();
 
