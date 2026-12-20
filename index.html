@@ -202,6 +202,14 @@ body.mese .wrap{max-width:1180px}
 .hd{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:8px;font-size:12.5px;color:var(--mut);padding-bottom:4px}.hd span:not(:first-child){text-align:end}
 .pl{font-size:11px;font-weight:600;color:var(--deep2);background:color-mix(in srgb,var(--deep2) 14%,transparent);border-radius:99px;padding:1px 7px;margin-left:4px}
 @media(prefers-reduced-motion:no-preference){.meter i{transition:width .5s}.tab{transition:background .2s,color .2s}}
+
+.zseg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.zb{display:grid;grid-template-columns:4.2em minmax(0,1fr) 7.2em;gap:8px;align-items:center;padding:5px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.zb .t{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.zb .t i{display:block;height:100%;background:var(--zc2);border-radius:0 4px 4px 0}
+.zb .n{text-align:end;color:var(--mut)}.zb .n b{color:var(--ink)}.zb .w{grid-column:1/-1;font-size:12px;color:var(--mut);margin-top:-6px}
+:root{--zc1:light-dark(#84b9f3,#1757ac);--zc2:light-dark(#257de0,#338ced);--zc3:light-dark(#0f4a96,#9dc8f7)}
+.zch{width:100%;height:170px;display:block;margin-top:10px}.zch rect{shape-rendering:crispEdges}
+.pol{display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px;margin:10px 0 4px}.pol i{display:block;height:100%}
 </style>
 </head>
 <body>
@@ -330,6 +338,19 @@ body.mese .wrap{max-width:1180px}
     <p class="lab" id="setSt"></p>
   </div>
 </section>
+
+<section class="view" id="v-zone">
+  <div class="card"><h2>Distribuzione nelle zone</h2>
+    <div class="zseg"><div class="seg" role="group" aria-label="Stagione" id="zSea"></div><div class="seg" role="group" aria-label="Misura" id="zMis"><button type="button" data-m="w" aria-pressed="true">Potenza</button><button type="button" data-m="hr" aria-pressed="false">FC</button></div></div>
+    <div id="zTot"></div>
+  </div>
+  <div class="card" id="zBande"></div>
+  <div class="card" id="zZone"></div>
+  <div class="card" id="zSett"></div>
+  <div class="card" id="zMesi"></div>
+  <p class="foot" id="zAttr"></p>
+</section>
+
 <p class="foot" id="stato8"></p>
 <p class="foot" id="fresh"></p>
 <p class="foot"><a href="pasti.html#oggi" style="color:inherit">Pasti</a> · <a href="palestra.html" style="color:inherit">Palestra</a> · Recorded on Garmin fenix 7. Data provided by Garmin®</p>
@@ -340,6 +361,7 @@ body.mese .wrap{max-width:1180px}
   <button class="tab" data-v="settimana"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Settimana</button>
   <button class="tab" data-v="piano"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 18h2M11 18h2"/></svg>Mese</button>
   <button class="tab" data-v="prog"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-4M10 16V9M14 16v-6M18 16V5"/></svg>Progressi</button>
+  <button class="tab" data-v="zone"><svg viewBox="0 0 24 24"><path d="M4 20V14M9 20V9M14 20V12M19 20V5"/><path d="M3 20h18"/></svg>Zone</button>
   <button class="tab" data-v="obiettivi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Obiettivi</button>
 </nav>
 
@@ -408,13 +430,13 @@ const P = {
     D.note = all.filter((e) => e.cat === 'NOTE'); D.sick = all.filter((e) => e.cat === 'SICK' || e.cat === 'INJURED');
     return all.filter((e) => e.cat === 'WORKOUT');
   },
-  att: (a) => (Array.isArray(a) ? a : []).filter((x) => x.type).map((x) => ({ data: String(x.start_date_local || '').slice(0, 10), tipo: x.type, nome: x.name || '', min: x.moving_time ? x.moving_time / 60 : null, mov: x.moving_time ?? null, tss: x.icu_training_load ?? null, np: x.icu_weighted_avg_watts ?? x.weighted_average_watts ?? null, id: x.id, ts: String(x.start_date_local || ''), descr: String(x.description || '') })),
+  att: (a) => (Array.isArray(a) ? a : []).filter((x) => x.type).map((x) => ({ data: String(x.start_date_local || '').slice(0, 10), tipo: x.type, nome: x.name || '', min: x.moving_time ? x.moving_time / 60 : null, mov: x.moving_time ?? null, tss: x.icu_training_load ?? null, np: x.icu_weighted_avg_watts ?? x.weighted_average_watts ?? null, id: x.id, ts: String(x.start_date_local || ''), descr: String(x.description || ''), zt: x.icu_zone_times || null, hz: x.icu_hr_zone_times || null, dev: x.device_name || '' })),
   well: (a) => (Array.isArray(a) ? a : []).map((r) => {
     const t = String(r.comments || ''), m = (re) => { const k = t.match(re); return k ? Number(k[1].replace(',', '.')) : null; };
     const mal = t.match(/malessere\s+(\w+)/i);
     return { data: String(r.id || '').slice(0, 10), peso: r.weight ?? null, hrv: m(/HRV\s+(\d+(?:[.,]\d+)?)/i) ?? r.hrv ?? null, rhr: m(/RHR\s*(\d+)/i) ?? r.restingHR ?? null, mal: mal ? mal[1].toLowerCase() : null, sick: /malattia:\s*s[iì]/i.test(t), nota: t, ctl: r.ctl, atl: r.atl };
   }).sort((a, b) => (a.data < b.data ? -1 : 1)),
-  prof: (a) => { const r = (a.sportSettings || []).find((s) => (s.types || []).includes('Ride')) || {}; return { ftp: r.ftp ?? null, ftpIn: r.indoor_ftp ?? null, zones: r.power_zones || null, peso: a.icu_weight ?? a.weight ?? null }; }
+  prof: (a) => { const r = (a.sportSettings || []).find((s) => (s.types || []).includes('Ride')) || {}; return { ftp: r.ftp ?? null, ftpIn: r.indoor_ftp ?? null, zones: r.power_zones || null, hrz: r.hr_zones || null, peso: a.icu_weight ?? a.weight ?? null }; }
 };
 
 /* ---------- calcoli ---------- */
@@ -822,10 +844,95 @@ function renderCarico() {
   $('lgSub').textContent = `ore consigliate · ${gg}`;
   $('lgTab').innerHTML = '<tr><td>Settimana</td><td>TSS</td><td>Ore bici</td></tr>' + l.chk.map((c) => `<tr><td>${dIt(c.L)} – ${dIt(c.F)}</td><td>${Math.round(c.tot)}</td><td>${c.ore ? hm(c.ore * 60) : '—'}</td></tr>`).join('');
 }
-function renderAll() { if (!RT) return; try { prefill(); } catch (e) { console.error(e); } try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } try { renderPiano(); } catch (e) { console.error(e); } }
+function renderAll() { if (!RT) return; try { prefill(); } catch (e) { console.error(e); } try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } try { renderPiano(); } catch (e) { console.error(e); } try { renderZone(); } catch (e) { console.error(e); } }
+
+
+/* ---------- zone: distribuzione per zona e nel tempo, stagione = anno solare ---------- */
+let zSea = null, zMis = 'w';
+const ZN = ['Z1', 'Z2', 'Z3', 'Z4', 'Z5', 'Z6', 'Z7'];
+const ZNOMI = { w: ['Recupero', 'Endurance', 'Tempo', 'Soglia', 'VO2max', 'Anaerobico', 'Neuromuscolare'], hr: ['Recupero', 'Aerobico', 'Tempo', 'Soglia bassa', 'Soglia alta', 'Anaerobico', 'Max'] };
+function zSecs(a, m) {
+  const out = [0, 0, 0, 0, 0, 0, 0]; let ss = 0, ok = false;
+  if (m === 'w') {
+    const z = a.zt; if (!Array.isArray(z) || !z.length) return null;
+    z.forEach((e, i) => { if (typeof e === 'number') { if (i < 7) { out[i] += e; ok = true; } return; } const s = +e.secs || 0; if (e.id === 'SS') { ss += s; return; } const k = ZN.indexOf(e.id); if (k >= 0) { out[k] += s; ok = true; } });
+  } else {
+    const z = a.hz; if (!Array.isArray(z) || !z.length) return null;
+    z.forEach((s, i) => { if (i < 7) { out[i] += +s || 0; ok = true; } });
+  }
+  return ok && out.some((x) => x > 0) ? { z: out, ss } : null;
+}
+const zBici = (a) => /Ride/.test(a.tipo || '');
+const zBand = (z) => [z[0] + z[1], z[2] + z[3], z[4] + z[5] + z[6]];
+const hh = (s) => { const h = s / 3600; return h >= 10 ? Math.round(h) + '' : n1(h); };
+const pc = (v, t) => (t ? Math.round(100 * v / t) : 0);
+function renderZone() {
+  if (!D || !D.att) return;
+  const att = D.att.filter(zBici);
+  const anni = [...new Set(att.map((a) => a.data.slice(0, 4)).concat(OGGI.slice(0, 4)))].sort();
+  if (!zSea || !anni.includes(zSea)) zSea = OGGI.slice(0, 4);
+  $('zSea').innerHTML = anni.map((y) => `<button type="button" data-y="${y}" aria-pressed="${y === zSea}">${y}</button>`).join('');
+  $('zMis').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === zMis));
+  const sea = att.filter((a) => a.data.slice(0, 4) === zSea);
+  const tot = sea.reduce((s, a) => s + (a.mov || 0), 0);
+  const conZ = sea.map((a) => ({ a, r: zSecs(a, zMis) })).filter((x) => x.r);
+  const zt = [0, 0, 0, 0, 0, 0, 0]; let ss = 0;
+  conZ.forEach(({ r }) => { r.z.forEach((s, i) => { zt[i] += s; }); ss += r.ss; });
+  const zsum = zt.reduce((s, x) => s + x, 0);
+  const senza = sea.filter((a) => !zSecs(a, zMis)).reduce((s, a) => s + (a.mov || 0), 0);
+  const mis = zMis === 'w' ? 'potenza' : 'frequenza cardiaca';
+  $('zTot').innerHTML = `<div class="row2"><div><div class="big">${hh(tot)}</div><div class="lab">ore di bici · ${sea.length} uscite</div></div><div><div class="big">${hh(zsum)}</div><div class="lab">ore con ${mis}</div></div></div>`
+    + (senza > 600 ? `<p class="tip">${hh(senza)} h senza dati di ${mis}${zMis === 'w' ? ' (es. MTB senza misuratore): le trovi nella vista FC' : ''}.</p>` : '')
+    + `<p class="tip">Stagione ${zSea}: dal 1° gennaio al 31 dicembre.</p>`;
+  if (!zsum) {
+    const msg = sea.length ? `Intervals.icu non ha mandato i tempi in zona di ${mis} per le uscite del ${zSea}.` : `Nessuna uscita in bici nel ${zSea}.`;
+    $('zBande').innerHTML = `<h2>Bassa · media · alta</h2><p class="tip">${msg}</p>`; $('zZone').innerHTML = ''; $('zSett').innerHTML = ''; $('zMesi').innerHTML = ''; $('zAttr').textContent = ''; return;
+  }
+  const B = zBand(zt), BN = ['Bassa · Z1–Z2', 'Media · Z3–Z4', 'Alta · Z5–Z7'];
+  $('zBande').innerHTML = `<h2>Bassa · media · alta</h2><div class="pol" role="img" aria-label="${BN.map((n, i) => n + ' ' + pc(B[i], zsum) + '%').join(', ')}">${B.map((b, i) => b ? `<i style="flex:${b};background:var(--zc${i + 1})" title="${BN[i]}: ${hh(b)} h · ${pc(b, zsum)}%"></i>` : '').join('')}</div>`
+    + `<div class="chl">${BN.map((n, i) => `<span><i style="background:var(--zc${i + 1})"></i>${n} <b style="color:var(--ink)">${pc(B[i], zsum)}%</b> · ${hh(B[i])} h</span>`).join('')}</div>`
+    + `<p class="tip">Per arrivare in fondo a una gara lunga conta soprattutto la parte bassa; media e alta danno la qualità.</p>`;
+  const ftp = D.prof && D.prof.ftp, pz = (D.prof && D.prof.zones) || [55, 75, 90, 105, 120, 150];
+  const hrz = D.prof && D.prof.hrz;
+  const rng = (i) => {
+    if (zMis === 'w') { if (!ftp) return ''; const lo = i ? Math.round(ftp * pz[i - 1] / 100) + 1 : 0, hi = pz[i] != null && i < 6 ? Math.round(ftp * pz[i] / 100) : null; return hi == null ? `oltre ${lo - 1} W` : i ? `${lo}–${hi} W` : `fino a ${hi} W`; }
+    if (!Array.isArray(hrz)) return ''; const lo = i ? hrz[i - 1] + 1 : 0, hi = hrz[i]; return hi == null ? `oltre ${lo - 1} bpm` : i ? `${lo}–${hi} bpm` : `fino a ${hi} bpm`;
+  };
+  const mx = Math.max(...zt);
+  $('zZone').innerHTML = `<h2>Tempo per zona</h2>` + zt.map((s, i) => `<div class="zb" title="${ZN[i]} ${ZNOMI[zMis][i]}: ${hh(s)} h · ${pc(s, zsum)}%"><b>${ZN[i]}</b><div class="t"><i style="width:${mx ? 100 * s / mx : 0}%"></i></div><span class="n"><b>${hh(s)} h</b> · ${pc(s, zsum)}%</span><div class="w">${ZNOMI[zMis][i]}${rng(i) ? ' · ' + rng(i) : ''}</div></div>`).join('')
+    + (zMis === 'w' && ss ? `<p class="tip">Di cui sweet spot: ${hh(ss)} h (${pc(ss, zsum)}%). È a cavallo di Z3 e Z4, già conteggiato lì.</p>` : '');
+  // settimane della stagione
+  const ini = lun(zSea + '-01-01'), fine = zSea === OGGI.slice(0, 4) ? lun(OGGI) : lun(zSea + '-12-31');
+  const W = []; for (let d = ini; d <= fine; d = add(d, 7)) W.push({ d, b: [0, 0, 0] });
+  conZ.forEach(({ a, r }) => { const w = W.find((x) => x.d === lun(a.data)); if (w) zBand(r.z).forEach((s, i) => { w.b[i] += s; }); });
+  const wmx = Math.max(1, ...W.map((w) => w.b[0] + w.b[1] + w.b[2]));
+  const VW = 600, VH = 160, gap = 2, bw = Math.max(2, (VW - gap * (W.length - 1)) / W.length);
+  const mesi = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+  let svg = '';
+  W.forEach((w, k) => {
+    const x = k * (bw + gap); let y = VH; const t = w.b[0] + w.b[1] + w.b[2];
+    const tip = `Settimana del ${+w.d.slice(8)} ${mesi[+w.d.slice(5, 7) - 1]}: ${hh(t)} h · bassa ${hh(w.b[0])} · media ${hh(w.b[1])} · alta ${hh(w.b[2])}`;
+    svg += `<g><title>${tip}</title><rect x="${x}" y="0" width="${bw}" height="${VH}" fill="transparent"/>`;
+    w.b.forEach((s, i) => { if (!s) return; const h = VH * s / wmx; y -= h; svg += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="var(--zc${i + 1})" stroke="var(--card)" stroke-width="1"/>`; });
+    svg += '</g>';
+  });
+  const etich = []; W.forEach((w, k) => { const dm = w.d.slice(0, 4) < zSea ? '01' : w.d.slice(5, 7); if (!k || dm !== (W[k - 1].d.slice(0, 4) < zSea ? '01' : W[k - 1].d.slice(5, 7))) etich.push(`<span style="position:absolute;left:${100 * k / W.length}%">${mesi[+dm - 1]}</span>`); });
+  $('zSett').innerHTML = `<h2>Settimana per settimana</h2><p class="tip" style="margin-top:0">Ore di ${mis} per settimana, divise nelle tre fasce. Picco: ${hh(wmx)} h.</p>`
+    + `<svg class="zch" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="none" role="img" aria-label="Ore per settimana nel ${zSea}, divise in bassa, media e alta intensità">${svg}</svg>`
+    + `<div style="position:relative;height:16px;font-size:11.5px;color:var(--mut);margin-top:4px">${etich.join('')}</div>`
+    + `<div class="chl">${BN.map((n, i) => `<span><i style="background:var(--zc${i + 1})"></i>${n}</span>`).join('')}</div>`;
+  // tabella mensile
+  const M = {}; conZ.forEach(({ a, r }) => { const k = a.data.slice(5, 7); M[k] = M[k] || [0, 0, 0]; zBand(r.z).forEach((s, i) => { M[k][i] += s; }); });
+  const righe = Object.keys(M).sort().map((k) => { const b = M[k], t = b[0] + b[1] + b[2]; return `<tr><td>${mesi[+k - 1]}</td><td>${hh(t)}</td><td>${pc(b[0], t)}%</td><td>${pc(b[1], t)}%</td><td>${pc(b[2], t)}%</td></tr>`; }).join('');
+  $('zMesi').innerHTML = `<h2>Mese per mese</h2><table class="chk"><tr><td>Mese</td><td>Ore</td><td>Bassa</td><td>Media</td><td>Alta</td></tr>${righe}<tr><td><b>${zSea}</b></td><td>${hh(zsum)}</td><td>${pc(B[0], zsum)}%</td><td>${pc(B[1], zsum)}%</td><td>${pc(B[2], zsum)}%</td></tr></table>`;
+  const dev = [...new Set(conZ.map((x) => x.a.dev).filter((d) => /garmin/i.test(d)))];
+  $('zAttr').textContent = dev.length ? `Recorded on ${dev.join(' and ')}. Data provided by Garmin®` : '';
+}
+$('zSea').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { zSea = b.dataset.y; renderZone(); } });
+$('zMis').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { zMis = b.dataset.m; renderZone(); } });
 
 /* ---------- navigazione ---------- */
-const VIEWS = ['oggi', 'settimana', 'piano', 'prog', 'obiettivi', 'impostazioni'];
+const VIEWS = ['oggi', 'settimana', 'piano', 'prog', 'obiettivi', 'zone', 'impostazioni'];
 function show() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'oggi';
   VIEWS.forEach((k) => $('v-' + k).classList.toggle('on', k === v));
