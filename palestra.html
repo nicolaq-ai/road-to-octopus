@@ -387,6 +387,16 @@ body.insession nav.tabs{display:none}
 #gym #rest{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 #viewPal{padding-bottom:110px}
 #gym .icu{margin-top:10px;font-size:14px;min-height:40px}
+#gym .cbtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#gym .ctext p,#gym .cmsg p{margin:0 0 8px}
+#gym .ctext{margin-top:8px;line-height:1.5}
+#gym .clog{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+#gym .cmsg{border-radius:14px;padding:10px 12px;max-width:92%;line-height:1.45}
+#gym .cmsg p:last-child{margin:0}
+#gym .cmsg.cu{align-self:flex-end;background:var(--deep);color:var(--onDeep)}
+#gym .cmsg.cc{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+#gym textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:10px;resize:vertical}
+#gym button:disabled{opacity:.5;cursor:default}
 #gym .icuok{margin-top:10px;font-size:13px;color:var(--okc)}
 .bkbar{display:block;width:100%;border:0;border-radius:0;background:#c0322b;color:#fff;font:700 18px/1.2 var(--hd);letter-spacing:.02em;text-align:center;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));cursor:pointer}
 .bkbar small{display:block;font:500 13px Barlow,sans-serif;opacity:.9;letter-spacing:0;margin-top:2px}
@@ -426,6 +436,15 @@ body.insession .bkbar{display:none}
       <p class="setst" id="icuSt"></p>
     </section>
     <section class="card">
+      <h3>Claude</h3>
+      <p class="tip">Serve per il Coach: analisi delle sedute e domande. Crea una chiave su console.anthropic.com (API keys): ogni analisi costa pochi centesimi. La chiave resta solo su questo dispositivo e viene mandata soltanto ad api.anthropic.com.</p>
+      <form id="fCl">
+        <label class="fld">API key di Claude<input id="sCl" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
+        <div class="ctrl"><button class="btn pri" type="submit">Salva</button><button class="btn" type="button" id="bClClear">Cancella la chiave</button></div>
+      </form>
+      <p class="setst" id="clSt"></p>
+    </section>
+    <section class="card">
       <h3>I tuoi dati</h3>
       <p class="tip">Le sedute stanno solo in questo browser. Esporta un backup ogni tanto, e usalo per passare i dati su un altro dispositivo. Puoi importare anche un backup della vecchia app Pasti e palestra: ne prendo solo le sedute.</p>
       <div class="ctrl">
@@ -448,6 +467,7 @@ body.insession .bkbar{display:none}
   <button class="tab" data-v="schede"><svg viewBox="0 0 24 24"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Allenamenti</button>
   <button class="tab" data-v="progressi"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Progressi</button>
   <button class="tab" data-v="storico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3"/></svg>Storico</button>
+  <button class="tab" data-v="coach"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Coach</button>
 </nav>
 
 <script>
@@ -530,7 +550,18 @@ function keyStatus() {
   const i = document.getElementById('icuSt');
   i.textContent = ICU.has() ? 'Chiave di Intervals.icu salvata in questo browser.' : 'Nessuna chiave: le sedute restano solo qui.';
   i.className = 'setst ' + (ICU.has() ? 'ok' : '');
+  const c = document.getElementById('clSt');
+  c.textContent = LS.get('pp.claude') ? 'Chiave di Claude salvata su questo dispositivo.' : 'Nessuna chiave di Claude: il Coach non può rispondere.';
+  c.className = 'setst ' + (LS.get('pp.claude') ? 'ok' : '');
 }
+document.getElementById('fCl').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const k = document.getElementById('sCl').value.trim();
+  if (k) LS.set('pp.claude', k);
+  document.getElementById('sCl').value = '';
+  keyStatus(); dispatchEvent(new Event('keys-changed'));
+});
+document.getElementById('bClClear').addEventListener('click', () => { LS.set('pp.claude', null); keyStatus(); dispatchEvent(new Event('keys-changed')); });
 document.getElementById('sId').value = LS.get('rto.athlete') || '0';
 document.getElementById('fIcu').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -933,7 +964,7 @@ function renderSession() {
     '<div class="fin"><button type="button" class="primary" data-a="finish">Fine seduta e salva</button><button type="button" class="ghost" data-a="discard">Annulla seduta</button></div></div>';
 }
 
-const tabOf = () => location.hash === '#progressi' ? 'progressi' : location.hash === '#storico' ? 'storico' : 'schede';
+const tabOf = () => location.hash === '#progressi' ? 'progressi' : location.hash === '#storico' ? 'storico' : location.hash === '#coach' ? 'coach' : 'schede';
 function setTabs() { document.querySelectorAll('nav.tabs .tab').forEach((b) => { if (b.dataset.v === tabOf() && location.hash !== '#impostazioni') b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
 addEventListener('hashchange', () => { if (view === 'preview' && tabOf() !== 'schede') view = 'home'; render(); });
 function renderHome() {
@@ -949,6 +980,7 @@ function renderHome() {
   const local = histState === 'local' ? '<div class="notice">Salvataggio solo su questo dispositivo: lo storico online non è disponibile in questa vista.</div>' : '';
   const nt = notice ? '<div class="notice">' + esc(notice) + '</div>' : '';
   notice = '';
+  if (tabOf() === 'coach') return renderCoach();
   if (tabOf() === 'storico') return '<div class="wrap"><h1>Storico</h1>' +
     '<p class="mute" style="margin:6px 0 14px">Le sedute fatte, con kg, ripetizioni e tempi. Toccane una per vedere i dettagli.</p>' + nt + local + hist + '</div>';
   if (tabOf() === 'progressi') return '<div class="wrap"><h1>Progressi</h1>' +
@@ -1018,6 +1050,11 @@ function render() {
   document.body.classList.toggle('insession', view === 'session' && !!session);
   heroStats(); setTabs();
   app.innerHTML = view === 'session' && session ? renderSession() : view === 'preview' ? renderPreview() : renderHome();
+  const cf = document.getElementById('coachForm');
+  if (cf) {
+    cf.addEventListener('submit', (ev) => { ev.preventDefault(); coachAsk(document.getElementById('coachQ').value); });
+    document.getElementById('coachQ').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); cf.requestSubmit(); } });
+  }
   const f = document.getElementById('addEx');
   if (f) f.addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -1086,6 +1123,11 @@ app.addEventListener('click', async (ev) => {
   }
   else if (a === 'addset') { const e = session.ex[+b.dataset.e]; const l = e.sets[e.sets.length - 1]; e.sets.push({ kg: l ? l.kg : '', reps: '', sec: '', done: false }); saveDraft(); render(); }
   else if (a === 'finish') finish();
+  else if (a === 'coachAn') coachAnalyze(b.dataset.k);
+  else if (a === 'coachClear') {
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tocca di nuovo per cancellare'; return; }
+    coachChat = []; coachSave(); render();
+  }
   else if (a === 'icu') sendIcu(+b.dataset.i, b);
   else if (a === 'discard') {
     if (b.dataset.sure) discard();
@@ -1144,6 +1186,120 @@ async function sendIcu(i, btn) {
   }
 }
 
+/* ---------- coach della forza: analisi e domande, con la chiave di Claude ---------- */
+const COACH_SYS = [
+  "Sei il coach di forza di un ciclista amatore che prepara l'Octopus Gravel (Andermatt, 26 giugno 2027, gravel di molte ore con tanto dislivello).",
+  "La palestra serve alla bici: forza di spinta sui pedali, stabilità del bacino, schiena e tronco che reggono molte ore in sella. I target di carico per esercizio vanno raggiunti entro maggio 2027, poi si mantengono.",
+  "Ricevi i dati dell'app Palestra: schede, sedute fatte con carichi, ripetizioni, tempi e tempo perso, e i progressi verso i target.",
+  "Rispondi in italiano, diretto e concreto, citando numeri presi dai dati. Testo semplice: niente titoli né tabelle, elenchi solo con il trattino, grassetto con **parola** al massimo due volte. Stai sotto le 220 parole, salvo che ti chieda di più.",
+  "Non inventare sedute, carichi o date che non sono nei dati: se un dato manca, dillo. Proponi carichi e ripetizioni precisi per la prossima volta quando hanno senso.",
+  "Se si parla di mal di schiena o di altri dolori, non darne spiegazioni fisiche o strutturali e non proporre esercizi correttivi: trattali solo come fenomeno mind-body secondo il modello di Sarno e Schubiner (dolore reale ma non dovuto a un danno, legato a tensione e paura; rassicurare, continuare ad allenarsi con fiducia). Per sintomi nuovi e preoccupanti consiglia di sentire il medico."
+].join('\n');
+let coachChat = [], coachAn = null, coachBusy = '', coachErr = '';
+function coachContext() {
+  const p2 = (n) => String(n).padStart(2, '0');
+  const d = (ms) => { const x = new Date(ms); return x.getFullYear() + '-' + p2(x.getMonth() + 1) + '-' + p2(x.getDate()); };
+  const oggi = new Date();
+  const out = ['Oggi: ' + d(oggi) + '. Giorni all\'Octopus: ' + Math.round((new Date('2027-06-26') - oggi) / 86400000) + '.', '', 'SCHEDE'];
+  for (const k in TPL) { const t = TPL[k]; out.push('- ' + t.title + (t.sub ? ' (' + t.sub + ')' : '') + ': ' + (t.ex || []).filter((e) => e.unit !== 'check').map((e) => e.name + ' ' + (e.tgt || '')).join('; ')); }
+  out.push('', 'PROGRESSI VERSO I TARGET (rilevanza per la bici 1-3)');
+  for (const p of PROG) {
+    const st = progStats(p), u = p.sec ? ' s' : p.txt ? '' : ' kg';
+    out.push('- ' + p.nome + ' [rilevanza ' + p.rel + ']: ' + (st.n ? 'fatto ' + st.n + ' volte, partenza ' + (st.first ?? '–') + u + ', massimo ' + (st.best ?? '–') + u + ', ultima ' + (st.last ? st.last.v : '–') + u : 'mai fatto') + '; target ' + (p.txt ? p.tgtTxt : p.tgt + u) + (p.lab ? ' (misura: ' + p.lab + ')' : ''));
+  }
+  const from = Date.now() - 56 * 86400000;
+  const rec = history.filter((s) => s.start >= from);
+  out.push('', 'SEDUTE DELLE ULTIME 8 SETTIMANE (' + rec.length + '), dalla più recente');
+  for (const s of rec.slice(0, 24)) {
+    out.push('* ' + d(s.start) + ' ' + s.title + ': ' + (s.min || 0) + ' min, tempo perso ' + (s.persoMin ?? '–') + ' min' + (s.vol ? ', volume ' + s.vol + ' kg' : ''));
+    for (const e of (s.ex || [])) out.push('  ' + e.name + ': ' + (e.unit === 'check' ? 'fatto' : e.sets.map((x) => setTxt(e, x)).join(' · ')) + (e.tgt ? ' (obiettivo ' + e.tgt + ')' : ''));
+  }
+  if (!rec.length) out.push('nessuna');
+  const old = history.length - rec.length;
+  if (old > 0) out.push('(più ' + old + ' sedute precedenti, conteggiate nei progressi)');
+  return out.join('\n');
+}
+async function askClaude(messages) {
+  const k = LS.get('pp.claude');
+  if (!k) throw { code: 'nokey' };
+  let r;
+  try {
+    r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': k, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({
+        model: 'claude-opus-5-5', max_tokens: 16000, output_config: { effort: 'medium' }, fallbacks: 'default',
+        system: [{ type: 'text', text: COACH_SYS }, { type: 'text', text: 'DATI DELL\'APP PALESTRA\n' + coachContext() }],
+        messages
+      })
+    });
+  } catch (e) { throw { code: 'network' }; }
+  if (r.status === 401 || r.status === 403) throw { code: 'bad_key' };
+  if (r.status === 429 || r.status === 529) throw { code: 'busy' };
+  if (!r.ok) throw { code: 'http' };
+  const j = await r.json();
+  if (j.stop_reason === 'refusal') throw { code: 'refusal' };
+  const t = (j.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
+  if (!t) throw { code: 'http' };
+  return t;
+}
+const COACH_ERR = { nokey: 'Serve la chiave di Claude: aggiungila nelle impostazioni (⚙).', bad_key: 'Claude non accetta la chiave: controllala nelle impostazioni (⚙).', busy: 'Claude è occupato in questo momento: riprova tra un minuto.', network: 'Non riesco a raggiungere Claude: controlla la connessione.', refusal: 'Claude non ha risposto a questa richiesta: prova a riformularla.', http: 'Qualcosa non ha funzionato: riprova.' };
+async function coachSave() { if (!coll) return; try { await coll.doc('coach_chat').set({ items: coachChat.slice(-60) }); if (coachAn) await coll.doc('coach_analisi').set(coachAn); } catch (e) {} }
+async function coachLoad() {
+  if (!coll) return;
+  try { const a = await coll.doc('coach_chat').get(); if (a.exists) coachChat = a.data().items || []; } catch (e) {}
+  try { const b = await coll.doc('coach_analisi').get(); if (b.exists) coachAn = b.data(); } catch (e) {}
+}
+const ANALISI = {
+  ultima: { t: 'Analisi dell\'ultima seduta', lab: 'Analizza l\'ultima seduta', q: 'Analizza la mia ultima seduta: cosa è andato bene, cosa no (carichi, ripetizioni, recuperi, tempo perso) e cosa fare la prossima volta in quella scheda, con carichi precisi.' },
+  mese: { t: 'Analisi delle ultime 4 settimane', lab: 'Analizza le ultime 4 settimane', q: 'Analizza le mie ultime 4 settimane di palestra: costanza, progressione dei carichi, esercizi fermi o in ritardo rispetto ai target di maggio, e le 3 priorità per le prossime 2 settimane.' }
+};
+async function coachAnalyze(kind) {
+  if (coachBusy) return;
+  if (kind === 'ultima' && !history.length) { coachErr = 'Ancora nessuna seduta da analizzare.'; render(); return; }
+  coachBusy = 'an'; coachErr = ''; render();
+  try { coachAn = { kind, ts: Date.now(), text: await askClaude([{ role: 'user', content: ANALISI[kind].q }]) }; await coachSave(); }
+  catch (e) { coachErr = COACH_ERR[e.code] || COACH_ERR.http; }
+  coachBusy = ''; render();
+}
+async function coachAsk(q) {
+  q = String(q || '').trim(); if (!q || coachBusy) return;
+  coachChat.push({ role: 'user', text: q, ts: Date.now() });
+  coachBusy = 'chat'; coachErr = ''; render();
+  try {
+    const msgs = [];
+    for (const m of coachChat.slice(-12)) {
+      const role = m.role === 'coach' ? 'assistant' : 'user';
+      if (!msgs.length && role !== 'user') continue;
+      if (msgs.length && msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content += '\n\n' + m.text;
+      else msgs.push({ role, content: m.text });
+    }
+    coachChat.push({ role: 'coach', text: await askClaude(msgs), ts: Date.now() });
+  } catch (e) { coachErr = COACH_ERR[e.code] || COACH_ERR.http; coachChat.pop(); app.dataset.q = q; }
+  coachBusy = ''; await coachSave(); render();
+  const box = document.getElementById('coachLog'); if (box) box.scrollIntoView({ block: 'end' });
+}
+const coachTxt = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n{2,}/).map((p) => '<p>' + p.replace(/\n/g, '<br>') + '</p>').join('');
+function renderCoach() {
+  const key = !!LS.get('pp.claude');
+  const nokey = key ? '' : '<div class="notice">Per l\'analisi e le domande serve la chiave API di Claude: aggiungila nelle impostazioni (⚙). Resta solo su questo dispositivo e va solo ad api.anthropic.com.</div>';
+  const err = coachErr ? '<div class="notice" role="alert">' + esc(coachErr) + '</div>' : '';
+  const anBtns = Object.entries(ANALISI).map(([k, a]) => '<button type="button" data-a="coachAn" data-k="' + k + '"' + (coachBusy || !key ? ' disabled' : '') + '>' + esc(a.lab) + '</button>').join('');
+  const an = coachBusy === 'an' ? '<p class="mute">Il coach sta leggendo le tue sedute…</p>'
+    : coachAn ? '<div class="ctext"><p class="mute small">' + esc(ANALISI[coachAn.kind] ? ANALISI[coachAn.kind].t : 'Analisi') + ' · ' + esc(giorno(coachAn.ts)) + '</p>' + coachTxt(coachAn.text) + '</div>' : '';
+  const log = coachChat.map((m) => '<div class="cmsg ' + (m.role === 'coach' ? 'cc' : 'cu') + '">' + coachTxt(m.text) + '</div>').join('') +
+    (coachBusy === 'chat' ? '<div class="cmsg cc mute">Il coach sta scrivendo…</div>' : '');
+  const q = app.dataset.q || ''; delete app.dataset.q;
+  return '<div class="wrap"><h1>Coach</h1><p class="mute" style="margin:6px 0 14px">Analisi delle tue sedute e risposte alle tue domande sulla forza, a partire dai dati di questa app.</p>' + nokey + err +
+    '<section class="ex"><h3>Analisi</h3><div class="cbtns">' + anBtns + '</div>' + an + '</section>' +
+    '<section class="ex"><h3>Domande</h3>' +
+    (coachChat.length || coachBusy === 'chat' ? '<div class="clog" id="coachLog">' + log + '</div>' : '<p class="mute small">Per esempio: "Posso aumentare lo squat la prossima volta?", "Cosa faccio se salto la seduta di mercoledì?", "Quale esercizio è più in ritardo sul target?"</p>') +
+    '<form class="cform" id="coachForm"><textarea id="coachQ" rows="3" placeholder="Scrivi la tua domanda…"' + (key ? '' : ' disabled') + '>' + esc(q) + '</textarea>' +
+    '<div class="cbtns"><button type="submit" class="primary"' + (coachBusy || !key ? ' disabled' : '') + '>Chiedi al coach</button>' +
+    (coachChat.length ? '<button type="button" class="ghost" data-a="coachClear">Cancella la conversazione</button>' : '') + '</div></form></section></div>';
+}
+addEventListener('keys-changed', () => { if (view === 'home') render(); });
+
 /* ---------- collegamento con il resto dell'app ---------- */
 function keyFor(name) {
   for (const k in TPL) { const m = TPL[k].match; try { if (m && new RegExp(m, 'i').test(String(name || ''))) return k; } catch (e) {} }
@@ -1187,6 +1343,7 @@ window.GYM = {
     history = salvate.sort((a, b) => b.start - a.start);
   } catch (e) { history = lsGet(LS_HIST) || []; }
   histState = 'ok';
+  await coachLoad();
   const draft0 = lsGet(LS_DRAFT);
   if (!(recente(draft0) && resumeDraft(draft0))) render();
   const m = location.hash.match(/^#scheda=(.+)$/);

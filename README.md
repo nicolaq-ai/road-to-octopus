@@ -30,7 +30,7 @@ Il piano sta in `dieta.json` (alimenti, pasti, rotazione delle proteine, paramet
 
 ## Palestra
 
-Terza app, `palestra.html`, installabile a parte (icona con il manubrio), con tre sezioni: **Allenamenti** (scegli la scheda e la segui con timer di recupero, superserie, tempo perso e ultima volta) **Progressi** (massimo per esercizio rispetto al target) e **Storico** (le sedute fatte, con il tasto per segnarle su Intervals.icu). Le schede e i target stanno in `palestra.json`.
+Terza app, `palestra.html`, installabile a parte (icona con il manubrio), con quattro sezioni: **Allenamenti** (scegli la scheda e la segui con timer di recupero, superserie, tempo perso e ultima volta) **Progressi** (massimo per esercizio rispetto al target), **Storico** (le sedute fatte, con il tasto per segnarle su Intervals.icu) e **Coach** (analisi dell'ultima seduta o delle ultime 4 settimane e domande libere, con la chiave API di Claude inserita in ⚙, che resta sul dispositivo e va solo ad api.anthropic.com). Le schede e i target stanno in `palestra.json`.
 
 Le sedute restano nel browser (backup dalle impostazioni; si può importare anche un backup della vecchia app Pasti e palestra). Con la chiave di Intervals.icu, una seduta non registrata con l'orologio si può segnare su Intervals dallo storico, così conta anche in Road to Octopus e in Pasti.
 
