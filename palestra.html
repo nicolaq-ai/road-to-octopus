@@ -382,7 +382,8 @@ body.insession main{padding-top:0}
 #gym .perso.alto{color:var(--red)}
 @media (prefers-reduced-motion:reduce){#gym .restbar .meter{transition:none}}
 /* ---------- app palestra da sola ---------- */
-body{padding-bottom:24px}
+body.insession{padding-bottom:24px}
+body.insession nav.tabs{display:none}
 #gym #rest{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 #viewPal{padding-bottom:110px}
 #gym .icu{margin-top:10px;font-size:14px;min-height:40px}
@@ -437,6 +438,11 @@ body{padding-bottom:24px}
 
   <p class="foot"><a href="./#oggi">Road to Octopus</a> · <a href="pasti.html#oggi">Pasti</a> · Recorded on Garmin fenix 7. Data provided by Garmin®</p>
 </div></main>
+
+<nav class="tabs" aria-label="Sezioni">
+  <button class="tab" data-v="schede"><svg viewBox="0 0 24 24"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Allenamenti</button>
+  <button class="tab" data-v="progressi"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Progressi</button>
+</nav>
 
 <script>
 "use strict";
@@ -510,6 +516,7 @@ function showSet(on) {
   document.getElementById('viewPal').hidden = on;
 }
 addEventListener('hashchange', () => showSet(location.hash === '#impostazioni'));
+document.querySelectorAll('nav.tabs .tab').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.v === 'progressi' ? 'progressi' : ''; scrollTo(0, 0); }));
 document.getElementById('bSet').addEventListener('click', () => { location.hash = location.hash === '#impostazioni' ? '' : 'impostazioni'; scrollTo(0, 0); });
 document.getElementById('bBack').addEventListener('click', () => { location.hash = ''; scrollTo(0, 0); });
 showSet(location.hash === '#impostazioni');
@@ -693,7 +700,7 @@ async function finish() {
     catch (e) { ok = false; }
   }
   if (!coll || !ok) { const h = lsGet(LS_HIST) || []; h.unshift(s); lsSet(LS_HIST, h.slice(0, 200)); }
-  if (ok && ICU.has()) showNotice('Seduta salvata. Se non l\'hai registrata con l\'orologio, aprila nello storico e segnala su Intervals.icu: così conta anche nelle altre app.');
+  if (ok && ICU.has()) showNotice('Seduta salvata. Se non l\'hai registrata con l\'orologio, aprila in Progressi, sotto Storico, e segnala su Intervals.icu: così conta anche nelle altre app.');
   history = [s, ...history.filter((x) => x.id !== s.id)];
   window.dispatchEvent(new Event('gym-saved'));
   lsDel(LS_DRAFT);
@@ -893,6 +900,9 @@ function renderSession() {
     '<div class="fin"><button type="button" class="primary" data-a="finish">Fine seduta e salva</button><button type="button" class="ghost" data-a="discard">Annulla seduta</button></div></div>';
 }
 
+const tabOf = () => location.hash === '#progressi' ? 'progressi' : 'schede';
+function setTabs() { document.querySelectorAll('nav.tabs .tab').forEach((b) => { if (b.dataset.v === tabOf() && location.hash !== '#impostazioni') b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
+addEventListener('hashchange', () => { if (view === 'preview' && tabOf() === 'progressi') view = 'home'; render(); });
 function renderHome() {
   const tpls = Object.entries(TPL).map(([k, t]) => '<button type="button" class="tpl" data-a="start" data-k="' + k + '"><span class="bar"></span><span><strong>' + esc(t.title) + '</strong><span class="small mute">' + esc(t.sub) + '</span></span><span class="num" style="font-size:26px">›</span></button>').join('');
   const draft = lsGet(LS_DRAFT);
@@ -906,11 +916,13 @@ function renderHome() {
   const local = histState === 'local' ? '<div class="notice">Salvataggio solo su questo dispositivo: lo storico online non è disponibile in questa vista.</div>' : '';
   const nt = notice ? '<div class="notice">' + esc(notice) + '</div>' : '';
   notice = '';
-  return '<div class="wrap"><h1>Diario palestra</h1><p class="mute" style="margin:6px 0 0">Scegli la seduta: kg, ripetizioni e tempi si salvano mentre ti alleni, con il recupero che parte da solo.</p>' + nt + resume +
-    '<div class="tpls">' + tpls + '</div>' +
-    '<h2>Progressi</h2><p class="mute small" style="margin:-4px 0 10px">Carico massimo raggiunto rispetto al target per l\'Octopus (da raggiungere entro maggio, poi si mantiene). La tacca segna da dove sei partito.</p>' +
+  const tabP = tabOf() === 'progressi';
+  if (tabP) return '<div class="wrap"><h1>Progressi</h1>' +
+    '<p class="mute" style="margin:6px 0 14px">Carico massimo raggiunto in ogni esercizio rispetto al target per l\'Octopus (da raggiungere entro maggio, poi si mantiene). La tacca segna da dove sei partito.</p>' +
     (histState === 'loading' ? '<p class="mute">Carico lo storico…</p>' : renderProg()) +
     '<h2>Storico</h2>' + local + hist + '</div>';
+  return '<div class="wrap"><h1>Allenamenti</h1><p class="mute" style="margin:6px 0 0">Scegli la seduta: kg, ripetizioni e tempi si salvano mentre ti alleni, con il recupero che parte da solo.</p>' + nt + resume +
+    '<div class="tpls">' + tpls + '</div></div>';
 }
 
 /* ---------- progressi verso i target ---------- */
@@ -971,7 +983,7 @@ function renderPreview() {
 
 function render() {
   document.body.classList.toggle('insession', view === 'session' && !!session);
-  heroStats();
+  heroStats(); setTabs();
   app.innerHTML = view === 'session' && session ? renderSession() : view === 'preview' ? renderPreview() : renderHome();
   const f = document.getElementById('addEx');
   if (f) f.addEventListener('submit', (ev) => {

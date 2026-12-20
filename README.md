@@ -30,6 +30,6 @@ Il piano sta in `dieta.json` (alimenti, pasti, rotazione delle proteine, paramet
 
 ## Palestra
 
-Terza app, `palestra.html`, installabile a parte (icona con il manubrio): schede con timer di recupero, superserie, tempo perso, ultima volta e progressi verso i target. Le schede e i target stanno in `palestra.json`.
+Terza app, `palestra.html`, installabile a parte (icona con il manubrio), con due sezioni: **Allenamenti** (scegli la scheda e la segui con timer di recupero, superserie, tempo perso e ultima volta) e **Progressi** (massimo per esercizio rispetto al target, e storico delle sedute). Le schede e i target stanno in `palestra.json`.
 
 Le sedute restano nel browser (backup dalle impostazioni; si può importare anche un backup della vecchia app Pasti e palestra). Con la chiave di Intervals.icu, una seduta non registrata con l'orologio si può segnare su Intervals dallo storico, così conta anche in Road to Octopus e in Pasti.
