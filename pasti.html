@@ -2277,7 +2277,7 @@ function streaks(test, dolci){
   while (test(dolci[key(d)])){ cur++; d.setDate(d.getDate()-1); }
   return {cur, best, tot: ks.length};
 }
-// regola di Nicola: niente dolci fino a Natale (il miele ogni tanto non conta)
+// regola: niente dolci fino a Natale (il miele ogni tanto non conta)
 const GOAL_DOLCI = {from: "2026-11-27", to: "2026-12-25"};
 function renderGoal(){
   const box = $("dGoal"); if (!box) return;
