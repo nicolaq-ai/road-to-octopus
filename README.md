@@ -18,13 +18,18 @@ Il repository contiene solo il codice e il piano (`piano.json`). I dati di allen
 
 Per cambiare il piano basta modificare `piano.json`: l'app lo rilegge a ogni apertura.
 
-## Pasti e palestra
+## Pasti
 
-Seconda app, `pasti.html`, installabile a parte (icona con piatto e manubrio). Usa la stessa chiave di Intervals.icu di Road to Octopus.
+Seconda app, `pasti.html`, installabile a parte. Usa la stessa chiave di Intervals.icu di Road to Octopus.
 
-- **Oggi**: calorie e macro del giorno calcolate sugli allenamenti previsti e fatti, pasti con porzioni adattate da spuntare, giorni e pasti off, chat per scrivere a parole cosa hai mangiato, peso. Dalla seduta di palestra in calendario si apre la scheda giusta.
+- **Oggi**: calorie e macro del giorno calcolate sugli allenamenti previsti e fatti, pasti con porzioni adattate da spuntare, giorni e pasti off, chat per scrivere a parole cosa hai mangiato, peso. Dalla seduta di palestra in calendario il tasto "Scheda" apre la scheda giusta nell'app Palestra.
 - **Spesa**: lista dei prossimi 7 giorni calcolata sui pasti, cibo per la bici compreso, e alimenti nuovi da valutare.
-- **Palestra**: schede con timer di recupero, superserie, tempo perso, ultima volta e progressi verso i target. Una seduta finita conta subito tra gli allenamenti del giorno.
 - **Andamento**: bilancio calorico con il peso, giorni senza dolci, proteine per settimana.
 
-Il piano sta in `dieta.json` (alimenti, pasti, rotazione delle proteine, parametri) e `palestra.json` (schede e target). Per la chat serve una API key di Claude, inserita nelle impostazioni (⚙): resta nel browser e va solo ad api.anthropic.com. Pasti segnati, chat e sedute restano nel browser: dalle impostazioni si esporta e si importa un backup.
+Il piano sta in `dieta.json` (alimenti, pasti, rotazione delle proteine, parametri). Per la chat serve una API key di Claude, inserita nelle impostazioni (⚙): resta nel browser e va solo ad api.anthropic.com. Pasti segnati e chat restano nel browser: dalle impostazioni si esporta e si importa un backup.
+
+## Palestra
+
+Terza app, `palestra.html`, installabile a parte (icona con il manubrio): schede con timer di recupero, superserie, tempo perso, ultima volta e progressi verso i target. Le schede e i target stanno in `palestra.json`.
+
+Le sedute restano nel browser (backup dalle impostazioni; si può importare anche un backup della vecchia app Pasti e palestra). Con la chiave di Intervals.icu, una seduta non registrata con l'orologio si può segnare su Intervals dallo storico, così conta anche in Road to Octopus e in Pasti.

@@ -1,8 +1,8 @@
 {
   "id": "./pasti.html",
-  "name": "Pasti e palestra",
+  "name": "Pasti",
   "short_name": "Pasti",
-  "description": "Pasti calcolati sugli allenamenti, spesa, peso e diario della palestra verso l'Octopus Gravel.",
+  "description": "Pasti calcolati sugli allenamenti, spesa e peso verso l'Octopus Gravel.",
   "lang": "it",
   "start_url": "./pasti.html#oggi",
   "scope": "./",
@@ -10,8 +10,21 @@
   "background_color": "#0f3b4a",
   "theme_color": "#0f3b4a",
   "icons": [
-    { "src": "icon-pasti-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-pasti-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-pasti-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-pasti-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-pasti-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-pasti-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

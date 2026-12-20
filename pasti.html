@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pasti e palestra</title>
-<meta name="description" content="Pasti calcolati sugli allenamenti di Intervals.icu, spesa, peso e diario della palestra, verso l'Octopus Gravel.">
+<title>Pasti</title>
+<meta name="description" content="Pasti calcolati sugli allenamenti di Intervals.icu, spesa e peso, verso l'Octopus Gravel.">
 <meta name="theme-color" content="#0f3b4a">
 <meta name="apple-mobile-web-app-title" content="Pasti">
 <link rel="manifest" href="pasti.webmanifest">
@@ -41,7 +41,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gear{min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--onDeep);font-size:20px}
 .hstats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
 .hstats div{font-size:14px;opacity:.9}.hstats b{font:700 34px/1 var(--hd);display:block;opacity:1}
-.hstats .gymnow{color:var(--hot)}
 main{padding:16px 16px 0}
 .card{background:var(--card);border:0;border-radius:14px;padding:16px;margin-bottom:12px}
 .card h3,.card h2{font-size:22px}
@@ -60,17 +59,7 @@ nav.tabs .tab:focus-visible,.gear:focus-visible,.btn:focus-visible{outline:3px s
 .setst{font-size:14px;margin-top:8px;color:var(--mut)}.setst.ok{color:var(--okc)}.setst.bad{color:var(--badc)}
 .foot{font-size:13px;color:var(--mut);padding:14px 0 20px;text-align:center}
 .foot a,.tip a{color:inherit}
-.gymbanner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--deep);color:var(--onDeep);border-radius:14px;padding:12px 14px;margin-bottom:12px}
-.gymbanner b{font:700 20px var(--hd)}
-.gymbanner button{border:0;background:var(--hot);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font-weight:600}
 .swap.gymgo{border-color:var(--deep);color:light-dark(var(--deep),var(--onDeep));font-weight:600}
-#gym{--panel:var(--card);--mute:var(--mut);--red:var(--hot);--blue:var(--bike);--ok:var(--okc);--field:var(--bg)}
-#gym #rest{bottom:calc(60px + env(safe-area-inset-bottom));padding-bottom:12px}
-#viewPal #gym .wrap{padding:0}
-#viewPal #gym .top{margin:0 -16px;padding-inline:16px}
-#viewPal{padding-bottom:100px}
-body.insession .hero{display:none}
-body.insession main{padding-top:0}
 
 /* ---------- pasti ---------- */
   @media (prefers-color-scheme: dark){
@@ -287,111 +276,16 @@ body.insession main{padding-top:0}
   .sheet .dbtn{display:block;width:100%;margin-bottom:8px;text-align:left;padding:13px;font-size:15px}
   .sheet .close{border:none;background:transparent;color:var(--muted);width:100%;padding:10px}
 
-/* ---------- palestra ---------- */
-#gym h1,#gym h2,#gym h3,#gym .num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:.01em}
-#gym h1{font-size:40px;line-height:1.05;margin:0}
-#gym h2{font-size:26px;margin:0 0 10px}
-#gym .prog{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:8px}
-#gym .prog li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-#gym .prog .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-#gym .prog .pn{font-weight:700}
-#gym .prog .rel{font-size:12px;white-space:nowrap;color:var(--mute)}
-#gym .prog .rel b{color:var(--ok);letter-spacing:1px}
-#gym .prog .why{font-size:13px;color:var(--mute);margin:2px 0 6px}
-#gym .pbar{position:relative;height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 4px}
-#gym .pbar i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:5px}
-#gym .pbar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.45}
-#gym .prog .pv{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
-#gym .prog .pv strong{font-size:16px}
-#gym h3{font-size:22px;margin:0}
-#gym .wrap{max-width:720px;margin:0 auto;padding:clamp(18px,4vw,36px) max(4vw,14px)}
-#gym .mute{color:var(--mute)}
-#gym .small{font-size:14px}
-#gym button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;padding:0 16px}
-#gym button:focus-visible,#gym input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#gym button.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
-#gym button.ghost{background:transparent}
-#gym input{font:inherit;font-size:18px;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:0 10px;text-align:center;font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600}
-#gym input::placeholder{color:var(--mute);font-weight:500}
-#gym .tpls{display:grid;gap:12px;margin:18px 0 28px}
-#gym .tpl{display:grid;grid-template-columns:12px 1fr auto;gap:14px;align-items:center;text-align:left;padding:16px;min-height:76px;border-radius:16px}
-#gym .tpl .bar{height:100%;min-height:44px;border-radius:6px;background:var(--red)}
-#gym .tpl:nth-child(2) .bar{background:light-dark(#e58e86,#8f3a34)}
-#gym .tpl:nth-child(3) .bar{background:#e0861f}
-#gym .tpl:nth-child(4) .bar{background:var(--blue)}
-#gym .tpl:nth-child(5) .bar{background:var(--ok)}
-#gym .tpl:nth-child(6) .bar{background:#8a8f96}
-#gym .tpl strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px;line-height:1.1}
-#gym .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,14px)}
-#gym .top .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-#gym .clock{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-variant-numeric:tabular-nums}
-#gym .ex{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
-#gym .ex header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
-#gym .ex .tgt{font-family:"Barlow Condensed",sans-serif;font-size:20px;color:var(--blue)}
-#gym .last{font-size:14px;color:var(--mute);margin:0 0 10px}
-#gym .row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 56px;gap:8px;align-items:center;margin-top:8px}
-#gym .row.one{grid-template-columns:44px minmax(0,1fr) 56px}
-#gym .row.sec{grid-template-columns:44px minmax(0,1fr) 56px 56px}
-#gym .row.pl{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 56px 56px}
-#gym .row.one.pl{grid-template-columns:44px minmax(0,1fr) 56px 56px}
-#gym .go{width:56px;padding:0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-#gym .go.run{background:var(--blue);border-color:var(--blue);color:#fff}
-#gym .go.fin{color:var(--mute);font-size:13px}
-#gym .row .n{font-family:"Barlow Condensed",sans-serif;font-size:22px;text-align:center;color:var(--mute)}
-#gym .row .lab{font-size:15px}
-#gym .chk{width:56px;padding:0;font-size:24px;font-weight:700}
-#gym .chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
-#gym .play{width:56px;padding:0;font-size:18px}
-#gym .row.done input{opacity:.7}
-#gym .unit{display:block;font-size:12px;color:var(--mute);text-align:center;margin-top:2px}
-#gym .round{font-family:"Barlow Condensed",sans-serif;font-size:24px;margin:22px 0 4px}
-#gym .add{display:flex;gap:8px;margin:18px 0}
-#gym .add input{text-align:left;font-family:Barlow,sans-serif;font-size:16px;font-weight:400}
-#gym .restbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);color:var(--bg);padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom))}
-#gym .restbar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px;justify-content:space-between}
-#gym .restbar .t{font-family:"Barlow Condensed",sans-serif;font-size:clamp(44px,12vw,64px);line-height:1;font-variant-numeric:tabular-nums}
-#gym .restbar .lbl{font-size:14px;opacity:.75}
-#gym .restbar button{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
-#gym .restbar .meter{position:absolute;left:0;top:0;height:4px;background:var(--red);transition:width 1s linear}
-#gym .restbar.over{background:var(--red)}
-#gym .restbar.over .meter{display:none}
-#gym .hist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-#gym .hist details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-#gym .hist summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;list-style:none}
-#gym .hist summary::-webkit-details-marker{display:none}
-#gym .hist table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
-#gym .hist td{padding:5px 0;border-top:1px solid var(--line);vertical-align:top}
-#gym .hist td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-#gym .note{font-size:13px;color:var(--mute);margin-top:8px}
-#gym .del{margin-top:10px;font-size:14px;min-height:40px}
-#gym .notice{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute);margin:10px 0}
-#gym .fin{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
-#gym .startex{width:100%;margin-top:4px}
-#gym .ex.ex-on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
-#gym .ex.ex-done{opacity:.72}
-#gym .kgbox{display:flex;gap:10px;align-items:flex-end;margin-top:12px;padding:10px;border-radius:12px;background:var(--field)}
-#gym .kgbox label{flex:1;font-size:14px;color:var(--mute)}
-#gym .kgbox input{margin-top:4px}
-#gym .kgbox.ask{background:color-mix(in srgb,var(--red) 12%,var(--field));outline:2px solid var(--red)}
-#gym .kgbox.ask label{color:var(--ink);font-weight:600}
-#gym .kgline{margin-top:12px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#gym .kgline button{min-height:36px}
-#gym .perso{font-size:18px;color:var(--mute);margin-left:8px}
-#gym .sstag{display:inline-block;font-family:Barlow,sans-serif;font-size:12px;font-weight:600;letter-spacing:.02em;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px;margin-right:8px;vertical-align:3px}
-#gym .ex.ss{border-left:4px solid var(--blue)}
-#gym .perso.alto{color:var(--red)}
-@media (prefers-reduced-motion:reduce){#gym .restbar .meter{transition:none}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <div class="hbar"><h1>Pasti e palestra</h1><button class="gear" id="bSet" aria-label="Impostazioni">⚙</button></div>
+  <div class="hbar"><h1>Pasti</h1><button class="gear" id="bSet" aria-label="Impostazioni">⚙</button></div>
   <p id="heroSub">Il piano del giorno, calcolato sugli allenamenti.</p>
   <div class="hstats" id="hStats"></div>
 </div></header>
 
 <main><div class="wrap">
-<div id="gymBanner"></div>
 
   <div id="viewOggi">
   <p class="sub">Calorie del giorno calcolate dagli allenamenti su Intervals.icu. Il verde indica le porzioni adattate. Tocca un alimento per segnarlo come mangiato, la quantità per indicarne una diversa.</p>
@@ -491,16 +385,6 @@ body.insession main{padding-top:0}
   
 
 
-  <div id="viewPal" hidden><div id="gym">
-    <div id="gymApp"><p class="sub">Carico le schede…</p></div>
-    <div class="restbar" id="rest" hidden>
-      <div class="meter" id="meter"></div>
-      <div class="in">
-        <div><div class="lbl" id="restLbl">Recupero</div><div class="t" id="restT">0:00</div></div>
-        <div style="display:flex;gap:8px"><button id="restPlus" type="button">+30"</button><button id="restStop" type="button">Salta</button></div>
-      </div>
-    </div>
-  </div></div>
 
   <div id="viewSet" hidden>
     <section class="card">
@@ -524,7 +408,7 @@ body.insession main{padding-top:0}
     </section>
     <section class="card">
       <h3>I tuoi dati</h3>
-      <p class="tip">Pasti segnati, chat, giorni senza dolci, lista della spesa e sedute di palestra stanno solo in questo browser. Esporta un backup ogni tanto, e usalo per passare i dati su un altro dispositivo.</p>
+      <p class="tip">Pasti segnati, chat, giorni senza dolci e lista della spesa stanno solo in questo browser. Esporta un backup ogni tanto, e usalo per passare i dati su un altro dispositivo.</p>
       <div class="ctrl">
         <button class="btn" type="button" id="bExp">Esporta backup</button>
         <label class="btn" style="display:inline-flex;align-items:center">Importa backup<input type="file" id="fImp" accept="application/json,.json" hidden></label>
@@ -533,12 +417,12 @@ body.insession main{padding-top:0}
     </section>
     <section class="card">
       <h3>Il piano</h3>
-      <p class="tip">Alimenti, pasti e parametri stanno in <a href="dieta.json">dieta.json</a>, le schede della palestra in <a href="palestra.json">palestra.json</a>: l'app li rilegge a ogni apertura.</p>
+      <p class="tip">Alimenti, pasti e parametri stanno in <a href="dieta.json">dieta.json</a>: l'app lo rilegge a ogni apertura. Le schede di palestra sono nell'app <a href="palestra.html">Palestra</a>.</p>
     </section>
   </div>
 
   <p class="status foot" id="status"></p>
-  <p class="foot"><a href="./#oggi">Road to Octopus</a> · Recorded on Garmin fenix 7. Data provided by Garmin®</p>
+  <p class="foot"><a href="./#oggi">Road to Octopus</a> · <a href="palestra.html">Palestra</a> · Recorded on Garmin fenix 7. Data provided by Garmin®</p>
 </div></main>
 
 
@@ -571,7 +455,6 @@ body.insession main{padding-top:0}
 <nav class="tabs" aria-label="Sezioni">
   <button class="tab" data-v="oggi"><svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 21V3c-2.5 1-4 4-4 8h4"/></svg>Oggi</button>
   <button class="tab" data-v="spesa"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Spesa</button>
-  <button class="tab" data-v="palestra"><svg viewBox="0 0 24 24"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Palestra</button>
   <button class="tab" data-v="andamento"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Andamento</button>
 </nav>
 <script>
@@ -678,7 +561,7 @@ const ICU = (() => {
           average_power: x.icu_average_watts ?? x.average_watts ?? 0, calories: x.calories || 0
         }));
       }
-      // sedute registrate qui in palestra, se Garmin non le ha già portate su Intervals
+      // sedute dell'app Palestra (se è lo stesso browser), se Garmin non le ha già portate su Intervals
       for (const s of gymActs(iso(o))) if (!acts.some((a) => a.date === s.date && /weight|strength/i.test(a.type))) acts.push(s);
       return { payload: { activities: acts, garmin_attribution: '' } };
     }
@@ -694,6 +577,23 @@ const ICU = (() => {
     throw { code: 'http' };
   }
   return { callTool };
+})();
+
+/* ---------- app Palestra: schede per il tasto "Scheda", sedute se è lo stesso browser ---------- */
+window.GYM = (() => {
+  let T = {};
+  fetch('palestra.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { T = j.schede || {}; try { if (cfg) render(); } catch (e) {} }).catch(() => {});
+  const keyFor = (name) => { for (const k in T) { const m = T[k].match; try { if (m && new RegExp(m, 'i').test(String(name || ''))) return k; } catch (e) {} } return null; };
+  const sessions = () => {
+    const out = {};
+    for (const K of ['gym.db', 'pp.db']) { try { const m = JSON.parse(localStorage.getItem(K) || '{}'); for (const p in m) if (p.startsWith('gym/s_') && m[p] && m[p].start && !out[p]) out[p] = m[p]; } catch (e) {} }
+    return Object.values(out).map((s) => ({
+      date: iso(new Date(s.start)), type: 'WeightTraining', name: s.title, duration_minutes: s.min || 0,
+      moving_time_seconds: (s.min || 0) * 60, average_power: 0,
+      calories: (typeof cfg !== 'undefined' && cfg ? cfg.params.palestraKcal : 250) + 1.2 * (s.min || 0)
+    }));
+  };
+  return { sessions, active: () => null, match: keyFor, openFor(name) { const k = keyFor(name); location.href = 'palestra.html' + (k ? '#scheda=' + encodeURIComponent(k) : ''); } };
 })();
 
 /* ---------- Claude: la chiave dell'utente, chiamata diretta dal browser ---------- */
@@ -733,7 +633,7 @@ function heroLine(plan) {
   const left = plan.target - plan.done.k;
   const gymToday = (plan.wos || []).filter((w) => w.sport === 'gym' && w.kind !== 'skipped');
   document.getElementById('heroSub').textContent = plan.woK
-    ? 'Oggi ' + (plan.evs || []).map((w) => w.name).filter(Boolean).slice(0, 2).join(' + ') + (gymToday.length && gymToday[0].kind === 'plan' ? ' · scheda pronta in Palestra' : '')
+    ? 'Oggi ' + (plan.evs || []).map((w) => w.name).filter(Boolean).slice(0, 2).join(' + ') + (gymToday.length && gymToday[0].kind === 'plan' ? ' · scheda pronta nell\'app Palestra' : '')
     : 'Oggi riposo: base senza allenamento';
   let dol = null;
   try { dol = streaks(isFull, effDolci()).cur; } catch (e) {}
@@ -743,19 +643,6 @@ function heroLine(plan) {
     (dol != null ? '<div><b>' + dol + '</b>giorni senza dolci</div>' : '');
 }
 
-/* ---------- seduta di palestra in corso: richiamo dalle altre sezioni ---------- */
-function updateBanner() {
-  const box = document.getElementById('gymBanner');
-  const s = window.GYM && GYM.active();
-  const here = (location.hash.slice(1) || 'oggi') === 'palestra';
-  document.body.classList.toggle('insession', !!s && here);
-  if (!s || here) { box.innerHTML = ''; return; }
-  const mins = Math.round((Date.now() - s.start) / 60000);
-  box.innerHTML = '<div class="gymbanner"><span><b>' + s.title.replace(/[<>&]/g, '') + '</b><br><span style="opacity:.8">seduta in corso da ' + mins + ' min</span></span><button type="button" id="gymBack">Torna alla seduta</button></div>';
-  document.getElementById('gymBack').addEventListener('click', () => { location.hash = 'palestra'; scrollTo(0, 0); });
-}
-addEventListener('hashchange', updateBanner);
-setInterval(updateBanner, 2000);
 
 /* ---------- navigazione ---------- */
 document.querySelectorAll('nav.tabs .tab').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.v; scrollTo(0, 0); }));
@@ -808,7 +695,7 @@ document.getElementById('fImp').addEventListener('change', async (e) => {
     LocalDB.merge(j.data);
     st.className = 'setst ok'; st.textContent = 'Importati ' + n + ' elementi: ricarico l\'app…';
     setTimeout(() => location.reload(), 900);
-  } catch (err) { st.className = 'setst bad'; st.textContent = 'Questo file non è un backup di Pasti e palestra.'; }
+  } catch (err) { st.className = 'setst bad'; st.textContent = 'Questo file non è un backup di Pasti.'; }
   e.target.value = '';
 });
 
@@ -1582,7 +1469,7 @@ function render(){
       right.appendChild(b);
     }
     if (w.sport === "gym" && w.kind === "plan" && window.GYM && GYM.match(w.name)){
-      const g = el("button","swap gymgo","Scheda ›"); g.title = "Apri la scheda in Palestra";
+      const g = el("button","swap gymgo","Scheda ›"); g.title = "Apri la scheda nell'app Palestra";
       g.addEventListener("click", () => GYM.openFor(w.name));
       right.appendChild(g);
     }
@@ -2226,7 +2113,8 @@ async function saveShop(){
 }
 $("shopReset").addEventListener("click", () => { shopChecked = {}; renderShop(); saveShop(); });
 function showTab(name){
-  const views = {oggi: "viewOggi", spesa: "viewSpesa", palestra: "viewPal", andamento: "viewAnd", impostazioni: "viewSet"};
+  if (name === "palestra"){ location.replace("palestra.html"); return; }
+  const views = {oggi: "viewOggi", spesa: "viewSpesa", andamento: "viewAnd", impostazioni: "viewSet"};
   if (!views[name]) name = "oggi";
   for (const n in views) $(views[n]).hidden = n !== name;
   document.querySelectorAll("nav.tabs .tab").forEach(b => { if (b.dataset.v === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
@@ -2663,554 +2551,6 @@ function setupMic(btnId, inId){
 }
 setupMic("chatMic", "chatIn");
 setupMic("candMic", "candIn");
-</script>
-<script>
-"use strict";
-{
-let TPL = {}, PROG = [];
-
-const app = document.getElementById('gymApp');
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = (s) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-const kgFmt = (v) => (v === '' || v == null ? '' : String(v).replace('.', ','));
-const num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
-const giorno = (ms) => new Date(ms).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
-
-let db = null, uid = null, coll = null;
-let history = [];          // sessioni salvate, più recenti prima
-let histState = 'loading'; // loading | ok | local | error
-let session = null;        // seduta in corso
-let view = 'home';
-
-const LS_DRAFT = 'gymlog-bozza', LS_HIST = 'gymlog-storico';
-const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
-const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
-
-/* ---------- ultimo valore per esercizio ---------- */
-const ALIAS = { 'Spinte con manubri su panca orizzontale': ['Spinte con manubri su panca', 'Spinte orizzontali'], 'Rematore con manubrio su panca (per braccio)': ['Rematore alla panca'], 'Lento avanti con manubri': ['Spinte verticali'], 'ROW': ['Pulley basso (rematore seduto)'] };
-function lastFor(name) {
-  const nomi = [name, ...(ALIAS[name] || [])];
-  for (const s of history) {
-    const e = (s.ex || []).find((x) => nomi.includes(x.name));
-    if (e && e.sets && e.sets.some((x) => x.done)) return { when: s.start, sets: e.sets.filter((x) => x.done) };
-  }
-  return null;
-}
-const PESO = { coppia: 'kg totali della coppia di manubri', kb: 'kg totali di kettlebell', braccio: 'kg per braccio', elastico: 'elastico', bil: 'kg totali del bilanciere', macchina: 'kg della macchina' };
-const pesoLab = (e) => PESO[e.peso] || 'kg';
-const isTxt = (e) => e.peso === 'elastico';
-const setTxt = (e, x) => e.unit === 'kg' ? (x.reps || '–') + (isTxt(e) ? ' · elastico ' + (x.kg || '–') : ' × ' + (kgFmt(x.kg) || '0') + ' kg') : e.unit === 'sec' ? (x.sec || '–') + '"' : (x.reps || '–');
-function lastText(e) {
-  const l = lastFor(e.name);
-  if (!l) return 'Prima volta';
-  return 'Ultima volta (' + giorno(l.when) + '): ' + l.sets.map((x) => setTxt(e, x)).join(' · ');
-}
-
-/* ---------- avvio seduta ---------- */
-/* ---------- tempo perso: tutto ciò che supera recupero + esecuzione previsti ---------- */
-const WARMUP_ALLOW = 15 * 60000, SET_ALLOW = 60000, FIRST_SET_ALLOW = 90000, KG_ALLOW = 60000;
-function checkpoint(nextAllow) {
-  const now = Date.now();
-  session.perso = (session.perso || 0) + Math.max(0, now - session.mark - session.allow);
-  session.mark = now; session.allow = nextAllow;
-}
-const persoLive = () => session ? (session.perso || 0) + Math.max(0, Date.now() - session.mark - session.allow) : 0;
-
-function start(key) {
-  const t = TPL[key];
-  const n = t.circuit ? t.rounds : null;
-  const now = Date.now();
-  session = {
-    id: 's_' + now, tpl: key, title: t.title, start: now, circuit: !!t.circuit,
-    perso: 0, mark: now, allow: WARMUP_ALLOW,
-    ex: t.ex.map((e) => {
-      const l = lastFor(e.name);
-      const lastKg = l && l.sets[0] ? l.sets[0].kg : (e.kg ?? '');
-      return { name: e.name, tgt: e.tgt, rest: e.rest || 0, unit: e.unit, note: e.note || '',
-        kg: e.unit === 'kg' ? lastKg : '', kgOk: false, started: e.unit === 'check' || !!t.circuit, startTs: null, endTs: null,
-        peso: e.peso || '', kgPerSet: !!e.kgPerSet, ss: !!e.ss,
-        sets: e.unit === 'check' ? e.items.map((l) => ({ label: l, done: false }))
-          : Array.from({ length: n || e.sets }, (_, i) => ({ kg: e.unit !== 'kg' ? '' : e.kgPerSet ? ((l && l.sets[i] && l.sets[i].kg) || (e.kgs && e.kgs[i]) || lastKg) : lastKg, reps: '', sec: e.unit === 'sec' ? (e.sec || '') : '', done: false })) };
-    })
-  };
-  view = 'session';
-  saveDraft();
-  wake();
-  render();
-  window.scrollTo(0, 0);
-}
-
-let wakeLock = null;
-async function wake() { try { if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { wakeLock = null; } }
-
-/* ---------- bozza (salvata a ogni modifica, una scrittura alla volta) ---------- */
-let draftTimer = null, writing = false, pending = false;
-function saveDraft() {
-  if (!session) return;
-  lsSet(LS_DRAFT, session);
-  clearTimeout(draftTimer);
-  draftTimer = setTimeout(flushDraft, 400);
-}
-async function flushDraft() {
-  if (!coll || !session) return;
-  if (writing) { pending = true; return; }
-  writing = true;
-  try { await coll.doc('bozza').set(JSON.parse(JSON.stringify(session))); } catch (e) {}
-  writing = false;
-  if (pending) { pending = false; flushDraft(); }
-}
-
-// app chiusa o messa in background: salva subito, senza aspettare
-function flushNow() { if (!session) return; lsSet(LS_DRAFT, session); clearTimeout(draftTimer); flushDraft(); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) flushNow(); else if (session && view === 'session') { wake(); render(); } });
-window.addEventListener('pagehide', flushNow);
-
-// riprende la seduta lasciata a metà, recupero compreso
-function resumeDraft(d) {
-  if (!d || !d.ex) return false;
-  session = d;
-  if (session.mark == null) { session.mark = Date.now(); session.allow = SET_ALLOW; session.perso = 0; }
-  view = 'session'; wake(); render();
-  if (session.restEnd && session.restEnd > Date.now() - 5 * 60000) {
-    restTot = session.restTot || 60; restEnd = session.restEnd;
-    restLbl.textContent = session.restLbl || 'Recupero';
-    restEl.hidden = false; restEl.classList.toggle('over', restEnd <= Date.now());
-    if (restEnd > Date.now()) beep((restEnd - Date.now()) / 1000);
-    clearInterval(restTick); restTick = setInterval(tickRest, 250); tickRest();
-  }
-  return true;
-}
-const recente = (d) => d && d.ex && d.start && Date.now() - d.start < 5 * 3600000;
-
-/* ---------- fine seduta ---------- */
-async function finish() {
-  clearTimeout(draftTimer);
-  stopRest();
-  const s = JSON.parse(JSON.stringify(session));
-  s.end = Date.now();
-  s.min = Math.round((s.end - s.start) / 60000);
-  s.persoMin = Math.round(persoLive() / 60000);
-  s.ex = s.ex.map((e) => ({ ...e, sets: e.sets.filter((x) => x.done).map((x) => (e.unit === 'kg' && !e.kgPerSet ? { ...x, kg: e.kg } : x)) })).filter((e) => e.sets.length);
-  s.vol = Math.round(s.ex.reduce((a, e) => a + (e.unit === 'kg' && !isTxt(e) ? e.sets.reduce((b, x) => b + (num(x.kg) || 0) * (num(x.reps) || 0) * (e.peso === 'braccio' ? 2 : 1), 0) : 0), 0));
-  const btn = document.getElementById('finBtn');
-  if (btn) { btn.disabled = true; btn.textContent = 'Salvo…'; }
-  let ok = false;
-  if (coll) {
-    try { await coll.doc(s.id).set(s); ok = true; try { await coll.doc('bozza').delete(); } catch (e) {} }
-    catch (e) { ok = false; }
-  }
-  if (!coll || !ok) { const h = lsGet(LS_HIST) || []; h.unshift(s); lsSet(LS_HIST, h.slice(0, 200)); }
-  if (coll && !ok) showNotice('Non sono riuscito a salvare online: la seduta è rimasta su questo telefono.');
-  history = [s, ...history.filter((x) => x.id !== s.id)];
-  window.dispatchEvent(new Event('gym-saved'));
-  lsDel(LS_DRAFT);
-  session = null; view = 'home';
-  try { if (wakeLock) wakeLock.release(); } catch (e) {}
-  render();
-  window.scrollTo(0, 0);
-}
-async function discard() {
-  clearTimeout(draftTimer); stopRest();
-  lsDel(LS_DRAFT);
-  if (coll) { try { await coll.doc('bozza').delete(); } catch (e) {} }
-  session = null; view = 'home'; render();
-}
-let notice = '';
-function showNotice(t) { notice = t; }
-
-/* ---------- timer di recupero ---------- */
-const restEl = document.getElementById('rest'), restT = document.getElementById('restT'), restLbl = document.getElementById('restLbl'), meter = document.getElementById('meter');
-let restEnd = 0, restTot = 0, restTick = null, actx = null, beepAt = null;
-function beep(at) {
-  try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    if (actx.state === 'suspended') actx.resume();
-    const t0 = actx.currentTime + Math.max(0, at);
-    [0, 0.25, 0.5].forEach((d) => {
-      const o = actx.createOscillator(), g = actx.createGain();
-      o.frequency.value = 880; g.gain.setValueAtTime(0.0001, t0 + d);
-      g.gain.exponentialRampToValueAtTime(0.25, t0 + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.18);
-      o.connect(g).connect(actx.destination); o.start(t0 + d); o.stop(t0 + d + 0.2);
-      beepAt = beepAt || []; beepAt.push(o);
-    });
-  } catch (e) {}
-}
-function cancelBeep() { (beepAt || []).forEach((o) => { try { o.stop(); } catch (e) {} }); beepAt = null; }
-function startRest(sec, label) {
-  if (!sec) return;
-  cancelBeep();
-  restTot = sec; restEnd = Date.now() + sec * 1000;
-  restLbl.textContent = label || 'Recupero';
-  restEl.hidden = false; restEl.classList.remove('over');
-  if (session) { session.restEnd = restEnd; session.restTot = restTot; session.restLbl = label || 'Recupero'; saveDraft(); }
-  beep(sec);
-  clearInterval(restTick); restTick = setInterval(tickRest, 250); tickRest();
-}
-function tickRest() {
-  const left = (restEnd - Date.now()) / 1000;
-  if (left <= 0) {
-    restT.textContent = left > -3 ? 'Via!' : 'Via! +' + fmt(-left);
-    restEl.classList.add('over');
-    return;
-  }
-  restT.textContent = fmt(left);
-  meter.style.width = (100 * (1 - left / restTot)) + '%';
-}
-function stopRest() { clearInterval(restTick); restTick = null; cancelBeep(); restEl.hidden = true; if (session && session.restEnd) { session.restEnd = 0; saveDraft(); } }
-document.getElementById('restStop').addEventListener('click', stopRest);
-document.getElementById('restPlus').addEventListener('click', () => {
-  if (restEl.classList.contains('over')) { if (session) { session.allow += 30000; saveDraft(); } return startRest(30, restLbl.textContent); }
-  restEnd += 30000; restTot += 30; if (session) { session.allow += 30000; session.restEnd = restEnd; session.restTot = restTot; saveDraft(); } cancelBeep(); beep((restEnd - Date.now()) / 1000);
-});
-
-/* ---------- timer delle tenute (side plank, Sorensen) ---------- */
-let holdTick = null;
-function hold(ei, si, btn) {
-  const set = session.ex[ei].sets[si];
-  const sec = num(set.sec) || 30;
-  clearInterval(holdTick);
-  const end = Date.now() + sec * 1000;
-  beep(sec);
-  btn.textContent = sec;
-  holdTick = setInterval(() => {
-    const left = Math.ceil((end - Date.now()) / 1000);
-    if (left <= 0) { clearInterval(holdTick); btn.textContent = '▶'; markDone(ei, si, true); return; }
-    btn.textContent = left;
-  }, 200);
-}
-
-/* ---------- serie fatta ---------- */
-function markDone(ei, si, force) {
-  const e = session.ex[ei], s = e.sets[si];
-  s.done = force ? true : !s.done;
-  if (s.done && s.t0 && !s.t1) s.t1 = Date.now();
-  if (!s.done) s.t1 = null;
-  if (s.done) {
-    if (e.unit === 'check') { checkpoint(2 * 60000); }
-    else if (session.circuit) {
-      const t = TPL[session.tpl];
-      const lastEx = ei === session.ex.length - 1;
-      const rest = lastEx ? t.restRound : t.restEx;
-      checkpoint((rest + 60) * 1000);
-      if (!(lastEx && si === e.sets.length - 1)) startRest(rest, lastEx ? 'Fine giro · recupero' : 'Prossimo: ' + session.ex[ei + 1].name);
-    } else {
-      const ex = session.ex;
-      const a = e.ss ? ei : (ex[ei - 1] && ex[ei - 1].ss ? ei - 1 : null);
-      const group = a != null && ex[a + 1] ? [ex[a], ex[a + 1]] : [e];
-      const partner = group.length === 2 ? (group[0] === e ? group[1] : group[0]) : null;
-      const isA = partner && group[0] === e;
-      const needKg = (x) => x.unit === 'kg' && !x.kgPerSet && !x.kgOk;
-      const groupDone = group.every((x) => x.sets.every((y) => y.done));
-      if (isA && partner.sets[si] && !partner.sets[si].done) {
-        checkpoint(15000 + SET_ALLOW);
-        startRest(15, 'Subito: ' + partner.name + ' · serie ' + (si + 1));
-      } else if (!groupDone) {
-        const rest = Math.max(e.rest || 0, partner ? partner.rest || 0 : 0);
-        const target = group.find((x) => x.sets.some((y) => !y.done));
-        checkpoint(rest * 1000 + SET_ALLOW);
-        startRest(rest, 'Prossimo: ' + target.name + ' · serie ' + (target.sets.findIndex((y) => !y.done) + 1));
-      } else {
-        const now = Date.now();
-        group.forEach((x) => { if (!needKg(x) && !x.endTs) x.endTs = now; });
-        checkpoint((group.some(needKg) ? KG_ALLOW : 0) + (e.rest || 0) * 1000);
-        const lastIdx = ex.indexOf(group[group.length - 1]);
-        const next = ex.slice(lastIdx + 1).find((x) => !x.endTs);
-        if (next) startRest(e.rest, 'Prossimo: ' + next.name);
-      }
-    }
-  }
-  saveDraft();
-  render();
-}
-
-/* ---------- disegno ---------- */
-function goBtn(ei, s, si) {
-  if (s.done) return '<button type="button" class="go fin" disabled aria-label="Durata della serie">' + (s.t0 && s.t1 ? fmt((s.t1 - s.t0) / 1000) : '–') + '</button>';
-  if (s.t0) return '<button type="button" class="go run" data-a="setgo" data-e="' + ei + '" data-s="' + si + '" data-run="' + s.t0 + '" aria-label="Serie in corso: tocca ✓ alla fine">' + fmt((Date.now() - s.t0) / 1000) + '</button>';
-  return '<button type="button" class="go" data-a="setgo" data-e="' + ei + '" data-s="' + si + '" aria-label="Inizio serie">▶</button>';
-}
-function setRow(e, ei, s, si, label) {
-  const lab = '<span class="n">' + esc(label) + '</span>';
-  const go = session.circuit ? '' : goBtn(ei, s, si);
-  const pl = go ? ' pl' : '';
-  const chk = '<button type="button" class="chk' + (s.done ? ' on' : '') + '" data-a="chk" data-e="' + ei + '" data-s="' + si + '" aria-label="Serie fatta" aria-pressed="' + s.done + '">✓</button>';
-  if (e.unit === 'check') return '<div class="row one' + (s.done ? ' done' : '') + '"><span class="n">•</span><span class="lab">' + esc(s.label) + '</span>' + chk + '</div>';
-  if (e.unit === 'kg' && e.kgPerSet) return '<div class="row' + pl + (s.done ? ' done' : '') + '">' + lab +
-    '<label><input inputmode="decimal" data-f="kg" data-e="' + ei + '" data-s="' + si + '" value="' + esc(kgFmt(s.kg)) + '" placeholder="kg" aria-label="kg"><span class="unit">' + esc(pesoLab(e)) + '</span></label>' +
-    '<label><input inputmode="numeric" data-f="reps" data-e="' + ei + '" data-s="' + si + '" value="' + esc(s.reps) + '" placeholder="' + esc(e.tgt) + '" aria-label="ripetizioni"><span class="unit">ripetizioni</span></label>' + go + chk + '</div>';
-  if (e.unit === 'kg') return '<div class="row one' + pl + (s.done ? ' done' : '') + '">' + lab +
-    '<label><input inputmode="numeric" data-f="reps" data-e="' + ei + '" data-s="' + si + '" value="' + esc(s.reps) + '" placeholder="' + esc(e.tgt) + '" aria-label="ripetizioni"><span class="unit">ripetizioni</span></label>' + go + chk + '</div>';
-  if (e.unit === 'sec') return '<div class="row sec' + (s.done ? ' done' : '') + '">' + lab +
-    '<label><input inputmode="numeric" data-f="sec" data-e="' + ei + '" data-s="' + si + '" value="' + esc(s.sec) + '" placeholder="sec" aria-label="secondi"><span class="unit">secondi</span></label>' +
-    '<button type="button" class="play" data-a="hold" data-e="' + ei + '" data-s="' + si + '" aria-label="Avvia tenuta">▶</button>' + chk + '</div>';
-  return '<div class="row one' + pl + (s.done ? ' done' : '') + '">' + lab +
-    '<label><input inputmode="numeric" data-f="reps" data-e="' + ei + '" data-s="' + si + '" value="' + esc(s.reps) + '" placeholder="' + esc(e.tgt) + '" aria-label="ripetizioni"><span class="unit">ripetizioni</span></label>' + go + chk + '</div>';
-}
-
-function renderSession() {
-  const s = session;
-  const done = s.ex.reduce((a, e) => a + e.sets.filter((x) => x.done).length, 0);
-  const tot = s.ex.reduce((a, e) => a + e.sets.length, 0);
-  let body = '';
-  if (s.circuit) {
-    const n = s.ex[0].sets.length;
-    for (let r = 0; r < n; r++) {
-      body += '<div class="round">Giro ' + (r + 1) + ' di ' + n + '</div>';
-      s.ex.forEach((e, ei) => {
-        body += '<section class="ex"><header><h3>' + esc(e.name) + '</h3><span class="tgt">' + esc(e.tgt) + '</span></header>' +
-          (r === 0 ? '<p class="last">' + esc(lastText(e)) + '</p>' : '') + setRow(e, ei, e.sets[r], r, '') + '</section>';
-      });
-    }
-  } else {
-    s.ex.forEach((e, ei) => {
-      const chk = e.unit === 'check';
-      const allDone = e.sets.length && e.sets.every((x) => x.done);
-      const stato = e.endTs ? ' ex-done' : e.started ? ' ex-on' : '';
-      let inner = '';
-      const ssB = s.ex[ei - 1] && s.ex[ei - 1].ss;
-      if (!e.started && ssB) {
-        inner = '<p class="note">Parte insieme a ' + esc(s.ex[ei - 1].name) + ' (superserie).</p>';
-      } else if (!e.started) {
-        inner = '<button type="button" class="primary startex" data-a="exstart" data-e="' + ei + '">Inizia ' + (e.ss ? 'superserie' : 'esercizio') + '</button>';
-      } else {
-        inner = e.sets.map((x, si) => setRow(e, ei, x, si, si + 1)).join('');
-        if (e.unit === 'kg' && !e.kgPerSet) {
-          const txt = isTxt(e);
-          const val = txt ? esc(e.kg || '–') : esc(kgFmt(e.kg) || '0') + ' kg';
-          inner += e.kgOk
-            ? '<div class="kgline">' + (txt ? 'Elastico' : 'Peso usato') + ': <strong>' + val + '</strong> <span class="mute small">' + (txt ? '' : esc(pesoLab(e))) + '</span> ✓ <button type="button" class="ghost small" data-a="kgedit" data-e="' + ei + '">modifica</button></div>'
-            : '<div class="kgbox' + (allDone ? ' ask' : '') + '"><label class="kglab">' + (allDone ? (txt ? 'Fine esercizio: che elastico hai usato?' : 'Fine esercizio: che peso hai usato?') : (txt ? 'Elastico' : 'Peso usato') + ' (lo confermi a fine esercizio)') +
-              '<span class="small mute" style="display:block">' + esc(txt ? 'colore o nessuno' : pesoLab(e)) + '</span>' +
-              '<input ' + (txt ? 'inputmode="text"' : 'inputmode="decimal"') + ' data-f="kgex" data-e="' + ei + '" value="' + esc(txt ? (e.kg || '') : kgFmt(e.kg)) + '" placeholder="' + (txt ? 'viola' : 'kg') + '"></label>' +
-              (allDone ? '<button type="button" class="primary" data-a="kgok" data-e="' + ei + '">Conferma</button>' : '') + '</div>';
-        }
-        if (!chk && !e.endTs) inner += '<button type="button" class="ghost small" style="margin-top:10px;min-height:40px" data-a="addset" data-e="' + ei + '">+ serie</button>';
-        if (e.endTs && e.startTs) inner += '<p class="note">Esercizio completato in ' + fmt((e.endTs - e.startTs) / 1000) + '.</p>';
-      }
-      const ssTag = (e.ss || ssB) ? '<span class="sstag">Superserie ' + (e.ss ? 'A' : 'B') + '</span>' : '';
-      body += '<section class="ex' + stato + ((e.ss || ssB) ? ' ss' : '') + '"><header><h3>' + ssTag + esc(e.name) + '</h3><span class="tgt">' + (chk ? esc(e.tgt) : e.sets.length + ' × ' + esc(e.tgt) + (e.rest ? ' · rec ' + fmt(e.rest) : '')) + '</span></header>' +
-        (chk ? '' : '<p class="last">' + esc(lastText(e)) + '</p>') + (e.note ? '<p class="note" style="margin:-4px 0 6px">' + esc(e.note) + '</p>' : '') +
-        inner + '</section>';
-    });
-  }
-  return '<div class="top"><div class="in"><div><div class="small mute">' + esc(s.title) + ' · ' + done + ' di ' + tot + ' serie</div><div class="clock"><span id="clock">' + fmt((Date.now() - s.start) / 1000) + '</span> <span class="perso">perso <span id="perso">' + fmt(persoLive() / 1000) + '</span></span></div></div>' +
-    '<button type="button" class="primary" data-a="finish" id="finBtn">Fine seduta</button></div></div>' +
-    '<div class="wrap">' + body +
-    (s.circuit ? '' : '<form class="add" id="addEx"><input id="addName" placeholder="Aggiungi esercizio (es. curl con manubri)" aria-label="Nome esercizio" maxlength="60"><button type="submit">Aggiungi</button></form>') +
-    '<div class="fin"><button type="button" class="primary" data-a="finish">Fine seduta e salva</button><button type="button" class="ghost" data-a="discard">Annulla seduta</button></div></div>';
-}
-
-function renderHome() {
-  const tpls = Object.entries(TPL).map(([k, t]) => '<button type="button" class="tpl" data-a="start" data-k="' + k + '"><span class="bar"></span><span><strong>' + esc(t.title) + '</strong><span class="small mute">' + esc(t.sub) + '</span></span><span class="num" style="font-size:26px">›</span></button>').join('');
-  const draft = lsGet(LS_DRAFT);
-  const resume = draft && draft.ex ? '<div class="notice">Hai una seduta "' + esc(draft.title) + '" lasciata a metà (' + esc(giorno(draft.start)) + '). <button type="button" data-a="resume" style="margin-left:6px">Riprendi</button></div>' : '';
-  let hist = '';
-  if (histState === 'loading') hist = '<p class="mute">Carico lo storico…</p>';
-  else if (!history.length) hist = '<p class="mute">Ancora nessuna seduta. Scegli una scheda qui sopra: alla fine trovi qui kg, ripetizioni e tempi.</p>';
-  else hist = '<ul class="hist">' + history.slice(0, 40).map((s, i) => '<li><details><summary><span><strong class="num" style="font-size:20px">' + esc(s.title) + '</strong> <span class="mute small">' + esc(giorno(s.start)) + '</span></span><span class="small mute">' + esc(s.min) + ' min' + (s.persoMin != null ? ' · perso ' + esc(s.persoMin) + ' min' : '') + (s.vol ? ' · ' + esc(s.vol.toLocaleString('it-IT')) + ' kg sollevati' : '') + '</span></summary><table>' +
-    (s.ex || []).map((e) => '<tr><td>' + esc(e.name) + '</td><td>' + (e.unit === 'check' ? '✓ fatto' : e.sets.map((x) => esc(setTxt(e, x))).join(' · ')) + '</td></tr>').join('') +
-    '</table><button type="button" class="ghost del" data-a="del" data-i="' + i + '">Elimina seduta</button></details></li>').join('') + '</ul>';
-  const local = histState === 'local' ? '<div class="notice">Salvataggio solo su questo dispositivo: lo storico online non è disponibile in questa vista.</div>' : '';
-  const nt = notice ? '<div class="notice">' + esc(notice) + '</div>' : '';
-  notice = '';
-  return '<div class="wrap"><h1>Diario palestra</h1><p class="mute" style="margin:6px 0 0">Scegli la seduta: kg, ripetizioni e tempi si salvano mentre ti alleni, con il recupero che parte da solo.</p>' + nt + resume +
-    '<div class="tpls">' + tpls + '</div>' +
-    '<h2>Progressi</h2><p class="mute small" style="margin:-4px 0 10px">Carico massimo raggiunto rispetto al target per l\'Octopus (da raggiungere entro maggio, poi si mantiene). La tacca segna da dove sei partito.</p>' +
-    (histState === 'loading' ? '<p class="mute">Carico lo storico…</p>' : renderProg()) +
-    '<h2>Storico</h2>' + local + hist + '</div>';
-}
-
-/* ---------- progressi verso i target ---------- */
-// rilevanza: 3 = decisiva per la bici (salite lunghe e ore in sella), 2 = utile, 1 = equilibrio generale
-function progStats(p) {
-  const pts = [];
-  for (const s of history) {
-    const es = (s.ex || []).filter((x) => p.nomi.includes(x.name));
-    const sets = es.flatMap((e) => (e.sets || []).filter((x) => x.done !== false));
-    if (!sets.length) continue;
-    let v = null;
-    if (p.txt) v = sets[sets.length - 1].kg || es[0].kg || '';
-    else if (p.sec) v = Math.max(...sets.map((x) => num(x.sec) || 0));
-    else v = Math.max(...sets.map((x) => num(x.kg) ?? -1));
-    pts.push({ when: s.start, v });
-  }
-  pts.sort((a, b) => a.when - b.when);
-  const nums = pts.map((x) => x.v).filter((v) => typeof v === 'number' && v >= 0);
-  return { n: pts.length, first: nums.length ? nums[0] : null, best: nums.length ? Math.max(...nums) : null, last: pts.length ? pts[pts.length - 1] : null };
-}
-function renderProg() {
-  const rows = PROG.map((p) => ({ p, st: progStats(p) })).sort((a, b) => b.p.rel - a.p.rel || b.st.n - a.st.n);
-  const rel = (r) => '<span class="rel"><b>' + '●'.repeat(r) + '</b><span style="opacity:.3">' + '●'.repeat(3 - r) + '</span> ' + ['', 'bassa', 'media', 'alta'][r] + '</span>';
-  return '<ul class="prog">' + rows.map(({ p, st }) => {
-    const volte = st.n === 0 ? 'mai fatto' : st.n === 1 ? '1 volta' : st.n + ' volte';
-    let bar = '', vals = '';
-    if (p.txt) {
-      vals = '<span>Ora: <strong>' + esc(st.last ? 'elastico ' + (st.last.v || '–') : '–') + '</strong></span><span>Target: <strong>' + esc(p.tgtTxt) + '</strong></span>';
-    } else {
-      const u = p.sec ? '"' : ' kg';
-      const best = st.best, pct = best == null ? 0 : Math.min(100, (best / p.tgt) * 100);
-      const mk = st.first != null && st.n > 1 ? '<u style="left:' + Math.min(100, (st.first / p.tgt) * 100) + '%" title="partenza"></u>' : '';
-      bar = '<div class="pbar" role="img" aria-label="' + esc(p.nome + ': ' + (best ?? 0) + ' su ' + p.tgt) + '"><i style="width:' + pct + '%"></i>' + mk + '</div>';
-      const lastV = st.last && typeof st.last.v === 'number' ? kgFmt(st.last.v) + u : '–';
-      vals = '<span>Massimo <strong>' + (best == null ? '–' : kgFmt(best) + u) + '</strong>' + (st.n > 1 ? ' <span class="mute">· ultima ' + lastV + '</span>' : '') + '</span><span>Target <strong>' + kgFmt(p.tgt) + u + '</strong></span>';
-    }
-    return '<li><div class="ph"><span class="pn">' + esc(p.nome) + ' <span class="small mute" style="font-weight:400">· ' + volte + '</span></span>' + rel(p.rel) + '</div>' +
-      '<div class="why">' + esc(p.why) + (p.lab ? ' <span style="opacity:.8">Misura: ' + esc(p.lab) + '.</span>' : '') + '</div>' + bar + '<div class="pv">' + vals + '</div></li>';
-  }).join('') + '</ul>';
-}
-
-let previewKey = null;
-function renderPreview() {
-  const t = TPL[previewKey];
-  if (!t) return renderHome();
-  const info = t.circuit
-    ? t.rounds + ' giri · ' + t.restEx + '" tra un esercizio e l\'altro · ' + fmt(t.restRound) + ' tra i giri'
-    : t.ex.length + ' esercizi · serie normali, 1–2 ripetizioni in riserva';
-  const rows = t.ex.map((e, i) => '<section class="ex' + ((e.ss || (t.ex[i - 1] && t.ex[i - 1].ss)) ? ' ss' : '') + '"><header><h3>' + ((e.ss || (t.ex[i - 1] && t.ex[i - 1].ss)) ? '<span class="sstag">Superserie ' + (e.ss ? 'A' : 'B') + '</span>' : '') + (i + 1) + '. ' + esc(e.name) + '</h3><span class="tgt">' +
-    (t.circuit || e.unit === 'check' ? esc(e.tgt) : e.sets + ' × ' + esc(e.tgt) + (e.rest ? ' · rec ' + fmt(e.rest) : '')) + '</span></header>' +
-    (e.unit === 'check' ? '<ul class="small" style="margin:0;padding-left:18px">' + e.items.map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '<p class="last" style="margin:0">' + esc(lastText(e)) + '</p>') +
-    (e.note ? '<p class="note">' + esc(e.note) + '</p>' : '') + '</section>').join('');
-  return '<div class="top"><div class="in"><button type="button" class="ghost" data-a="back">‹ Schede</button>' +
-    '<button type="button" class="primary" data-a="go">Inizia</button></div></div>' +
-    '<div class="wrap"><h1>' + esc(t.title) + '</h1><p class="mute" style="margin:6px 0 4px">' + esc(t.sub) + '</p><p class="small mute" style="margin:0 0 8px">' + esc(info) + '</p>' +
-    rows + '<div class="fin"><button type="button" class="primary" data-a="go">Inizia la seduta</button><button type="button" class="ghost" data-a="back">Torna alle schede</button></div></div>';
-}
-
-function render() {
-  app.innerHTML = view === 'session' && session ? renderSession() : view === 'preview' ? renderPreview() : renderHome();
-  const f = document.getElementById('addEx');
-  if (f) f.addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    const name = document.getElementById('addName').value.trim();
-    if (!name) return;
-    session.ex.push({ name, tgt: '', rest: 90, unit: 'kg', note: '', sets: [{ kg: '', reps: '', sec: '', done: false }, { kg: '', reps: '', sec: '', done: false }] });
-    saveDraft(); render();
-  });
-}
-
-/* orologio della seduta */
-setInterval(() => {
-  const c = document.getElementById('clock'), p = document.getElementById('perso');
-  if (c && session) c.textContent = fmt((Date.now() - session.start) / 1000);
-  document.querySelectorAll('[data-run]').forEach((x) => { x.textContent = fmt((Date.now() - +x.dataset.run) / 1000); });
-  if (p && session) { const v = persoLive(); p.textContent = fmt(v / 1000); p.parentNode.classList.toggle('alto', v > 5 * 60000); }
-}, 1000);
-
-/* input: aggiorna i dati senza ridisegnare (il cursore resta dov'è) */
-app.addEventListener('input', (ev) => {
-  const el = ev.target;
-  if (!session || !el.dataset.f) return;
-  if (el.dataset.f === 'kgex') session.ex[+el.dataset.e].kg = el.value.trim();
-  else session.ex[+el.dataset.e].sets[+el.dataset.s][el.dataset.f] = el.value.trim();
-  saveDraft();
-});
-
-app.addEventListener('click', async (ev) => {
-  const b = ev.target.closest('[data-a]');
-  if (!b) return;
-  const a = b.dataset.a;
-  if (a === 'start') {
-    if (session) { view = 'session'; render(); return; }
-    const dr = lsGet(LS_DRAFT);
-    if (recente(dr) && dr.tpl === b.dataset.k) { resumeDraft(dr); return; }
-    previewKey = b.dataset.k; view = 'preview'; render(); window.scrollTo(0, 0);
-  } else if (a === 'go') {
-    beep(9999); cancelBeep(); // sblocca l'audio con il tocco
-    start(previewKey);
-  } else if (a === 'back') { view = 'home'; render(); window.scrollTo(0, 0); } else if (a === 'resume') { resumeDraft(lsGet(LS_DRAFT)); }
-  else if (a === 'chk') markDone(+b.dataset.e, +b.dataset.s);
-  else if (a === 'exstart') {
-    const e = session.ex[+b.dataset.e];
-    stopRest();
-    checkpoint(FIRST_SET_ALLOW);
-    e.started = true; e.startTs = Date.now();
-    const bb = session.ex[+b.dataset.e + 1];
-    if (e.ss && bb) { bb.started = true; bb.startTs = e.startTs; }
-    saveDraft(); render();
-  } else if (a === 'kgok') {
-    const e = session.ex[+b.dataset.e];
-    if (!isTxt(e) && num(e.kg) == null) { const inp = document.querySelector('input[data-f="kgex"][data-e="' + b.dataset.e + '"]'); if (inp) inp.focus(); return; }
-    e.kgOk = true; e.endTs = Date.now();
-    checkpoint(Math.max(0, restEnd - Date.now()) + 30000);
-    saveDraft(); render();
-  } else if (a === 'kgedit') { const e = session.ex[+b.dataset.e]; e.kgOk = false; saveDraft(); render(); }
-  else if (a === 'hold') hold(+b.dataset.e, +b.dataset.s, b);
-  else if (a === 'setgo') {
-    const e = session.ex[+b.dataset.e], st = e.sets[+b.dataset.s];
-    if (st.t0) return;   // già partita: si chiude con ✓
-    stopRest();
-    checkpoint(3 * 60000);   // il tempo della serie non è tempo perso
-    if (!e.started) { e.started = true; e.startTs = Date.now(); const bb = session.ex[+b.dataset.e + 1]; if (e.ss && bb && !bb.started) { bb.started = true; bb.startTs = e.startTs; } }
-    st.t0 = Date.now(); st.t1 = null;
-    saveDraft(); render();
-  }
-  else if (a === 'addset') { const e = session.ex[+b.dataset.e]; const l = e.sets[e.sets.length - 1]; e.sets.push({ kg: l ? l.kg : '', reps: '', sec: '', done: false }); saveDraft(); render(); }
-  else if (a === 'finish') finish();
-  else if (a === 'discard') {
-    if (b.dataset.sure) discard();
-    else { b.dataset.sure = '1'; b.textContent = 'Tocca di nuovo per annullare'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Annulla seduta'; } }, 4000); }
-  } else if (a === 'del') {
-    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tocca di nuovo per eliminare'; return; }
-    const s = history[+b.dataset.i];
-    if (!s) return;
-    history = history.filter((x) => x !== s);
-    if (coll) { try { await coll.doc(s.id).delete(); } catch (e) {} }
-    lsSet(LS_HIST, (lsGet(LS_HIST) || []).filter((x) => x.id !== s.id));
-    render();
-  }
-});
-
-/* ---------- collegamento con il resto dell'app ---------- */
-function keyFor(name) {
-  for (const k in TPL) { const m = TPL[k].match; try { if (m && new RegExp(m, 'i').test(String(name || ''))) return k; } catch (e) {} }
-  return null;
-}
-window.GYM = {
-  // sedute fatte, nella forma delle attività di Intervals: in "Oggi" contano come allenamento di palestra
-  sessions: () => history.filter((s) => s.start).map((s) => ({
-    date: iso(new Date(s.start)), type: 'WeightTraining', name: s.title, duration_minutes: s.min || 0,
-    moving_time_seconds: (s.min || 0) * 60, average_power: 0,
-    calories: (typeof cfg !== 'undefined' && cfg ? cfg.params.palestraKcal : 250) + 1.2 * (s.min || 0)
-  })),
-  active: () => session,
-  match: (name) => keyFor(name),
-  openFor(name) {
-    const k = keyFor(name);
-    if (session) view = 'session';
-    else if (k) { previewKey = k; view = 'preview'; }
-    else view = 'home';
-    render();
-    location.hash = 'palestra';
-    window.scrollTo(0, 0);
-  }
-};
-
-/* ---------- avvio: schede da palestra.json, storico in questo browser ---------- */
-(async () => {
-  coll = LocalDB.collection('gym');
-  try {
-    const r = await fetch('palestra.json', { cache: 'no-cache' });
-    if (!r.ok) throw new Error('palestra');
-    const j = await r.json();
-    TPL = j.schede || {}; PROG = j.progressi || [];
-  } catch (e) { showNotice('Non riesco a leggere palestra.json: controlla la connessione e riapri l\'app.'); }
-  try {
-    const snap = await coll.orderBy('start', 'desc').limit(1000).get();
-    const salvate = snap.docs.filter((x) => x.id.startsWith('s_')).map((x) => x.data());
-    // sedute rimaste nel vecchio salvataggio locale: portale nell'archivio
-    const vecchie = (lsGet(LS_HIST) || []).filter((l) => !salvate.some((o) => o.id === l.id));
-    for (const l of vecchie) { try { await coll.doc(l.id).set(l); salvate.push(l); } catch (e) {} }
-    if (vecchie.length) lsSet(LS_HIST, []);
-    history = salvate.sort((a, b) => b.start - a.start);
-  } catch (e) { history = lsGet(LS_HIST) || []; }
-  histState = 'ok';
-  const draft0 = lsGet(LS_DRAFT);
-  if (!(recente(draft0) && resumeDraft(draft0))) render();
-  updateBanner();
-  window.dispatchEvent(new Event('gym-saved'));
-})();
-}
 </script>
 </body>
 </html>
