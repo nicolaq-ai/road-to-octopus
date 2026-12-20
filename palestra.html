@@ -524,12 +524,13 @@ const LocalDB = (() => {
 /* ---------- Intervals.icu: per segnare una seduta non registrata con l'orologio ---------- */
 const ICU = {
   has: () => !!LS.get('rto.key'),
-  async call(path, opt) {
-    const id = (LS.get('rto.athlete') || '0').trim(), k = LS.get('rto.key');
+  call(path, opt) { return ICU.raw('/athlete/' + encodeURIComponent((LS.get('rto.athlete') || '0').trim()) + path, opt); },
+  async raw(path, opt) {
+    const k = LS.get('rto.key');
     if (!k) throw { code: 'nokey' };
     const o = { method: (opt && opt.method) || 'GET', headers: { Authorization: 'Basic ' + btoa('API_KEY:' + k) } };
     if (opt && opt.body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opt.body); }
-    const r = await fetch('https://intervals.icu/api/v1/athlete/' + encodeURIComponent(id) + path, o);
+    const r = await fetch('https://intervals.icu/api/v1' + path, o);
     if (r.status === 401 || r.status === 403) throw { code: 'auth' };
     if (!r.ok) throw { code: 'http', status: r.status };
     return r.json();
@@ -764,7 +765,7 @@ async function finish() {
     catch (e) { ok = false; }
   }
   if (!coll || !ok) { const h = lsGet(LS_HIST) || []; h.unshift(s); lsSet(LS_HIST, h.slice(0, 200)); }
-  if (ok && ICU.has()) showNotice('Seduta salvata. Se non l\'hai registrata con l\'orologio, aprila in Storico e segnala su Intervals.icu: così conta anche nelle altre app.');
+  if (ok && ICU.has()) showNotice('Seduta salvata. Quando il Garmin ha sincronizzato, aprila in Storico e tocca Segna su Intervals.icu: gli esercizi finiscono nell\'attività e contano per l\'aderenza (gambe: bulgari e stacco rumeno). Senza orologio la seduta viene creata da zero.');
   history = [s, ...history.filter((x) => x.id !== s.id)];
   window.dispatchEvent(new Event('gym-saved'));
   lsDel(LS_DRAFT);
@@ -1157,7 +1158,7 @@ function heroStats() {
 
 /* ---------- seduta su Intervals.icu (se l'orologio non l'ha registrata) ---------- */
 function icuBtn(s, i) {
-  if (s.icu === 'garmin') return '<p class="icuok">Su Intervals.icu c\'è già la seduta registrata con l\'orologio.</p>';
+  if (s.icu === 'garmin') return '<p class="icuok">Esercizi scritti nell\'attività registrata con l\'orologio su Intervals.icu.</p>';
   if (s.icu) return '<p class="icuok">Segnata su Intervals.icu.</p>';
   if (!ICU.has()) return '';
   return '<button type="button" class="icu" data-a="icu" data-i="' + i + '">Segna su Intervals.icu</button>';
@@ -1168,10 +1169,16 @@ async function sendIcu(i, btn) {
   const d0 = new Date(s.start), day = iso(d0);
   try {
     const acts = await ICU.call('/activities?oldest=' + day + '&newest=' + day);
-    if ((Array.isArray(acts) ? acts : []).some((a) => /weight|strength/i.test(a.type || ''))) s.icu = 'garmin';
-    else {
-      const p2 = (n) => String(n).padStart(2, '0');
-      const descr = (s.ex || []).map((e) => e.name + ': ' + (e.unit === 'check' ? 'fatto' : e.sets.map((x) => setTxt(e, x)).join(' · '))).join('\n');
+    const p2 = (n) => String(n).padStart(2, '0');
+    const descr = (s.ex || []).map((e) => e.name + ': ' + (e.unit === 'check' ? 'fatto' : e.sets.map((x) => setTxt(e, x)).join(' · '))).join('\n');
+    const g = (Array.isArray(acts) ? acts : []).find((a) => /weight|strength/i.test(a.type || ''));
+    if (g) {
+      // attività già registrata con l'orologio: aggiungo gli esercizi alla sua descrizione
+      const cur = await ICU.raw('/activity/' + encodeURIComponent(g.id));
+      const old = String((cur && cur.description) || '');
+      if (!old.includes('Dall\'app Palestra')) await ICU.raw('/activity/' + encodeURIComponent(g.id), { method: 'PUT', body: { description: (old ? old + '\n\n' : '') + 'Dall\'app Palestra · ' + s.title + (s.vol ? ' · volume ' + s.vol + ' kg' : '') + '\n' + descr } });
+      s.icu = 'garmin';
+    } else {
       const r = await ICU.call('/activities/manual', { method: 'POST', body: {
         start_date_local: day + 'T' + p2(d0.getHours()) + ':' + p2(d0.getMinutes()) + ':00',
         type: 'WeightTraining', name: s.title, moving_time: (s.min || 0) * 60, elapsed_time: (s.min || 0) * 60,
