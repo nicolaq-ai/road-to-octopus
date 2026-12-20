@@ -505,7 +505,7 @@ body.insession main{padding-top:0}
   <div id="viewSet" hidden>
     <section class="card">
       <h3>Intervals.icu</h3>
-      <p class="tip">Serve per gli allenamenti previsti e fatti e per il peso. È la stessa chiave di Road to Octopus: se l'hai già inserita lì, su questo dispositivo c'è già. Su intervals.icu: Settings, poi Developer Settings, API key.</p>
+      <p class="tip">Serve per gli allenamenti previsti e fatti e per il peso. È la stessa chiave che usi in Road to Octopus. Sul telefono ogni app installata sulla schermata Home ha il suo spazio separato, quindi va inserita anche qui. La trovi su intervals.icu: Settings, poi Developer Settings, API key.</p>
       <form id="fIcu">
         <label class="fld">ID atleta (lascia 0 per usare quello della chiave)<input id="sId" autocomplete="off" value="0"></label>
         <label class="fld">API key<input id="sKey" type="password" autocomplete="off" placeholder="incolla la chiave"></label>
@@ -1993,7 +1993,7 @@ $("chatIn").addEventListener("input", () => { const t = $("chatIn"); t.style.hei
 function renderWoError(){
   const box = $("woErr"); box.innerHTML = "";
   if (woState === "approval"){
-    box.appendChild(el("div","err","Per leggere gli allenamenti serve la chiave di Intervals.icu (la stessa di Road to Octopus)."));
+    box.appendChild(el("div","err","Per leggere gli allenamenti serve la chiave di Intervals.icu: inseriscila nelle impostazioni."));
     const b = el("button","linkbtn","Collega Intervals.icu");
     b.addEventListener("click", () => { location.hash = "impostazioni"; });
     box.appendChild(b);
