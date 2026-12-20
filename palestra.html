@@ -388,9 +388,14 @@ body.insession nav.tabs{display:none}
 #viewPal{padding-bottom:110px}
 #gym .icu{margin-top:10px;font-size:14px;min-height:40px}
 #gym .icuok{margin-top:10px;font-size:13px;color:var(--okc)}
+.bkbar{display:block;width:100%;border:0;border-radius:0;background:#c0322b;color:#fff;font:700 18px/1.2 var(--hd);letter-spacing:.02em;text-align:center;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));cursor:pointer}
+.bkbar small{display:block;font:500 13px Barlow,sans-serif;opacity:.9;letter-spacing:0;margin-top:2px}
+.bkbar:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+body.insession .bkbar{display:none}
 </style>
 </head>
 <body>
+<div id="bkBanner"></div>
 <header class="hero"><div class="wrap">
   <div class="hbar"><h1>Palestra</h1><button class="gear" id="bSet" aria-label="Impostazioni">⚙</button></div>
   <p id="heroSub">Schede, recuperi e progressi verso i target per l'Octopus.</p>
@@ -539,14 +544,41 @@ document.getElementById('bIcuClear').addEventListener('click', () => { LS.set('r
 keyStatus();
 
 /* ---------- backup ---------- */
-document.getElementById('bExp').addEventListener('click', () => {
-  const out = { format: 'palestra', v: 1, esportato: new Date().toISOString(), data: LocalDB.all() };
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' }));
-  a.download = 'backup-palestra-' + iso(new Date()) + '.json';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-});
+/* ---------- backup: promemoria settimanale in alto, file salvato con Condividi (Salva in File) ---------- */
+const BK = (() => {
+  const K = 'bk.last.palestra', WEEK = 7 * 86400000;
+  async function save() {
+    const name = 'backup-palestra-' + iso(new Date()) + '.json';
+    const blob = new Blob([JSON.stringify({ format: 'palestra', v: 1, esportato: new Date().toISOString(), data: LocalDB.all() })], { type: 'application/json' });
+    let done = false;
+    try {
+      const f = new File([blob], name, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); done = true; }
+    } catch (e) { if (e && e.name === 'AbortError') return false; }
+    if (!done) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    LS.set(K, String(Date.now()));
+    banner();
+    return true;
+  }
+  function banner() {
+    const box = document.getElementById('bkBanner'); if (!box) return;
+    const last = +LS.get(K) || 0;
+    let has = false; try { has = Object.keys(LocalDB.all()).some((k) => k.startsWith('gym/s_')); } catch (e) {}
+    if (!has || Date.now() - last < WEEK) { box.innerHTML = ''; return; }
+    const gg = last ? Math.floor((Date.now() - last) / 86400000) : 0;
+    box.innerHTML = '<button type="button" class="bkbar" id="bkGo">Eseguire backup<small>' + (last ? 'ultimo ' + gg + ' giorni fa' : 'mai fatto') + ' · tocca e scegli Salva in File</small></button>';
+    document.getElementById('bkGo').addEventListener('click', save);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) banner(); });
+  setTimeout(banner, 1500);
+  return { save, banner };
+})();
+document.getElementById('bExp').addEventListener('click', () => BK.save());
 document.getElementById('fImp').addEventListener('change', async (e) => {
   const st = document.getElementById('bkSt');
   const f = e.target.files && e.target.files[0]; if (!f) return;

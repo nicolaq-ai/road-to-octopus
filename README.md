@@ -33,3 +33,7 @@ Il piano sta in `dieta.json` (alimenti, pasti, rotazione delle proteine, paramet
 Terza app, `palestra.html`, installabile a parte (icona con il manubrio), con tre sezioni: **Allenamenti** (scegli la scheda e la segui con timer di recupero, superserie, tempo perso e ultima volta) **Progressi** (massimo per esercizio rispetto al target) e **Storico** (le sedute fatte, con il tasto per segnarle su Intervals.icu). Le schede e i target stanno in `palestra.json`.
 
 Le sedute restano nel browser (backup dalle impostazioni; si può importare anche un backup della vecchia app Pasti e palestra). Con la chiave di Intervals.icu, una seduta non registrata con l'orologio si può segnare su Intervals dallo storico, così conta anche in Road to Octopus e in Pasti.
+
+## Backup
+
+Pasti e Palestra tengono i dati nel browser. Se l'ultimo backup ha più di 7 giorni, in alto compare una striscia rossa "Eseguire backup": toccandola si apre Condividi, e con "Salva in File" il backup va in iCloud Drive. Per ripristinarlo: ⚙ → Importa backup.
