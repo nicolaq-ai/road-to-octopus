@@ -172,13 +172,19 @@ body.mese .wrap{max-width:1180px}
     <ul class="days" id="giorni"></ul>
   </div>
   <div class="card">
-    <h2>Aderenza</h2>
+    <h2>Aderenza al piano</h2>
     <div class="row2">
-      <div><div class="big" id="ader">—</div><div class="lab" id="aderSub">sedute fatte dal 23 novembre</div></div>
-      <div><div class="big" id="serie">—</div><div class="lab">settimane di fila all'85% o più</div></div>
+      <div><div class="big" id="ader">—</div><div class="lab">modulata: come da piano + trasformate in Z2</div></div>
+      <div><div class="big" id="aderS">—</div><div class="lab">stretta: solo come da piano</div></div>
     </div>
-    <div class="bars" id="bars" aria-label="Aderenza settimana per settimana"></div>
-    <p class="tip">Una seduta fatta il giorno prima o dopo conta come spostata. Sci e scialpinismo valgono come bici.</p>
+    <div class="kv" style="margin-top:10px"><span>Fatte come da piano</span><span id="nOk">—</span></div>
+    <div class="kv"><span>Trasformate in Z2 (stanchezza o malessere)</span><span id="nZ2">—</span></div>
+    <div class="kv"><span>Perse per malattia o malessere</span><span id="nMal">—</span></div>
+    <div class="kv"><span>Perse per altri motivi</span><span id="nPer">—</span></div>
+    <div class="kv"><span>Settimane di fila all'85% (modulata)</span><span id="serie">—</span></div>
+    <div class="bars" id="bars" aria-label="Aderenza modulata settimana per settimana"></div>
+    <p class="tip" id="aderSub"></p>
+    <p class="tip">Una seduta vale se la fai in qualunque giorno della sua settimana (lunedì–domenica): a settimana chiusa quello che manca è perso, anche se eri malato. Le sedute annullate per prontezza o malattia contano come previste. Sci e scialpinismo valgono come bici.</p>
   </div>
 </section>
 
@@ -187,7 +193,7 @@ body.mese .wrap{max-width:1180px}
     <div class="wk"><button class="nb" id="mPrev" aria-label="Mese precedente">‹</button><h2 id="mTit" style="margin:0"></h2><button class="nb" id="mNext" aria-label="Mese successivo">›</button></div>
     <div id="mFasi"></div>
     <div class="cal"><div class="mg" id="mGrid"></div></div>
-    <div class="leg"><span><i class="sw bici"></i>bici</span><span><i class="sw palestra"></i>palestra</span><span><i class="sw neve"></i>sci</span><span><i class="sw st-ok"></i>fatta</span><span><i class="sw st-warn"></i>spostata</span><span><i class="sw st-bad"></i>saltata</span></div>
+    <div class="leg"><span><i class="sw bici"></i>bici</span><span><i class="sw palestra"></i>palestra</span><span><i class="sw neve"></i>sci</span><span><i class="sw st-ok"></i>fatta</span><span><i class="sw st-warn"></i>in Z2</span><span><i class="sw st-bad"></i>persa</span></div>
     <p class="lab" id="mSum"></p>
   </div>
   <div class="card" id="mDet" hidden></div>
@@ -246,7 +252,7 @@ const step = (pts, s) => { let v = pts[0][1]; for (const [d, x] of pts) if (s >=
 const fam = (t) => /Ride|Cyclocross|Velomobile|Handcycle/.test(t) ? 'bici' : /Ski|Snowshoe|Snowboard/.test(t) ? 'neve' : /Run/.test(t) ? 'corsa' : t === 'WeightTraining' ? 'palestra' : t;
 const faseDi = (s) => FASI.findIndex((f) => s >= f.da && s <= f.a);
 
-const D = { note: [], eventi: null, att: null, well: null, fit: null, prof: null };
+const D = { note: [], sick: [], eventi: null, att: null, well: null, fit: null, prof: null };
 let wkOff = 0, mOff = 0, stored = null;
 const MESIL = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
 
@@ -279,11 +285,11 @@ function drawRoad() {
 /* ---------- parsing ---------- */
 const P = {
   eventi: (a) => {
-    const all = (Array.isArray(a) ? a : []).map((e) => ({ cat: e.category || '', data: String(e.start_date_local || '').slice(0, 10), tipo: e.type || '', nome: e.name || '', min: e.moving_time ? e.moving_time / 60 : null, tss: e.icu_training_load ?? null, descr: String(e.description || '') }));
-    D.note = all.filter((e) => e.cat === 'NOTE');
+    const all = (Array.isArray(a) ? a : []).map((e) => ({ cat: e.category || '', data: String(e.start_date_local || '').slice(0, 10), tipo: e.type || '', nome: e.name || '', min: e.moving_time ? e.moving_time / 60 : null, tss: e.icu_training_load ?? null, descr: String(e.description || ''), tags: e.tags || [], fine: String(e.end_date_local || '').slice(0, 10) }));
+    D.note = all.filter((e) => e.cat === 'NOTE'); D.sick = all.filter((e) => e.cat === 'SICK' || e.cat === 'INJURED');
     return all.filter((e) => e.cat === 'WORKOUT');
   },
-  att: (a) => (Array.isArray(a) ? a : []).filter((x) => x.type).map((x) => ({ data: String(x.start_date_local || '').slice(0, 10), tipo: x.type, nome: x.name || '', min: x.moving_time ? x.moving_time / 60 : null, mov: x.moving_time ?? null, tss: x.icu_training_load ?? null })),
+  att: (a) => (Array.isArray(a) ? a : []).filter((x) => x.type).map((x) => ({ data: String(x.start_date_local || '').slice(0, 10), tipo: x.type, nome: x.name || '', min: x.moving_time ? x.moving_time / 60 : null, mov: x.moving_time ?? null, tss: x.icu_training_load ?? null, np: x.icu_weighted_avg_watts ?? x.weighted_average_watts ?? null })),
   well: (a) => (Array.isArray(a) ? a : []).map((r) => {
     const t = String(r.comments || ''), m = (re) => { const k = t.match(re); return k ? Number(k[1].replace(',', '.')) : null; };
     const mal = t.match(/malessere\s+(\w+)/i);
@@ -293,24 +299,56 @@ const P = {
 };
 
 /* ---------- calcoli ---------- */
+/* Aderenza a settimana: una seduta vale se fatta in qualunque giorno della sua settimana (lun–dom).
+   A settimana chiusa, quello che manca è perso, anche per malattia. */
+const RX_Z2 = /solo (z2 )?facile|solo z2|in z2 per|niente (sfr|tempo|qualità|intensità|lavori)|trasformat[ao] in z2|declassat|modulat/i;
+const RX_ANN = /sospes|rinviat|annullat|saltat/i;
+const RX_MAL = /febbre|malat|influenz|tosse|raffreddor|prontezza|malessere (medio|alto)|mal di testa/i;
+const famNota = (n) => { const s = n.nome + ' ' + n.descr; return /forza|palestra|full body|upper|pesi|core\b/i.test(s) ? 'palestra' : /scialp|sci\b/i.test(s) ? 'neve' : /z2|rulli|bici|tempo|qualità|lungo|mtb|giro/i.test(s) ? 'bici' : null; };
+const notaPersa = (n) => (n.cat === 'NOTE' || n.cat === 'SICK') && n.data >= RT.inizio && (RX_ANN.test(n.nome) || /\(prontezza\)/i.test(n.nome) || /annullat|saltat|sospes|nota originale/i.test(n.descr)) && !(n.cat === 'SICK' && n.fine && diff(n.data, n.fine) > 1);
+function malato(d, testo) {
+  if ((D.sick || []).some((s) => d >= s.data && d < (s.fine && s.fine > s.data ? s.fine : add(s.data, 1)))) return true;
+  const w = (D.well || []).find((r) => r.data === d);
+  if (w && (w.mal === 'medio' || w.mal === 'alto' || /malessere (medio|alto)|febbre|malato/i.test(w.nota || ''))) return true;
+  return RX_MAL.test(testo || '');
+}
+function intenso(e) { let mx = 0; for (const m of String(e.descr).matchAll(/(\d{2,3})%/g)) mx = Math.max(mx, +m[1]); return mx >= 76 || /tempo|soglia|sweet|vo2|sfr|×/i.test(e.nome); }
 function esiti() {
   if (!D.eventi || !D.att) return null;
   const libere = D.att.map((a) => ({ ...a, f: fam(a.tipo), usata: false }));
+  const ok = (f, a) => f && (a.f === f || (f === 'bici' && a.f === 'neve') || (f === 'neve' && a.f === 'bici'));
   const ev = D.eventi.filter((e) => e.data >= RT.inizio).sort((a, b) => (a.data < b.data ? -1 : 1));
-  const trova = (e, d) => { const f = fam(e.tipo), g = add(e.data, d); return libere.find((a) => !a.usata && a.data === g && (a.f === f || (f === 'bici' && a.f === 'neve'))); };
-  const out = ev.map((e) => ({ e, a: trova(e, 0), sp: false }));
-  out.forEach((x) => { if (x.a) x.a.usata = true; });
-  out.forEach((x) => { if (!x.a && x.e.data <= OGGI) { x.a = trova(x.e, -1) || trova(x.e, 1); if (x.a) { x.a.usata = true; x.sp = true; } } });
-  return { out, extra: libere.filter((a) => !a.usata) };
+  const out = ev.map((e) => ({ e, a: null, sp: false, f: fam(e.tipo) }));
+  const ann = (D.note || []).concat(D.sick || []).filter(notaPersa).map((n) => ({ e: n, a: null, sp: false, f: famNota(n), nota: true }));
+  const stessa = (x) => libere.find((a) => !a.usata && a.data === x.e.data && ok(x.f, a));
+  const vicina = (x) => { const L = lun(x.e.data), F = add(L, 6); return libere.filter((a) => !a.usata && a.data >= L && a.data <= F && ok(x.f, a)).sort((p, q) => Math.abs(diff(x.e.data, p.data)) - Math.abs(diff(x.e.data, q.data)))[0]; };
+  const lega = (x, a, sp) => { if (a) { x.a = a; a.usata = true; x.sp = sp; } };
+  out.forEach((x) => lega(x, stessa(x), false));
+  out.forEach((x) => { if (!x.a) lega(x, vicina(x), true); });
+  ann.forEach((x) => { if (x.f) lega(x, vicina(x), true); });
+  const ftp = (a) => (/Virtual/.test(a.tipo) ? D.prof?.ftpIn || D.prof?.ftp : D.prof?.ftp || D.prof?.ftpIn);
+  for (const x of out.concat(ann)) {
+    const chiusa = add(lun(x.e.data), 6) < OGGI, testo = x.e.nome + ' ' + x.e.descr;
+    if (x.a) {
+      const iF = x.a.np && ftp(x.a) ? x.a.np / ftp(x.a) : null;
+      x.z2 = !x.nota && ((x.e.tags || []).some((t) => /z2|modulat/i.test(t)) || RX_Z2.test(testo) || (intenso(x.e) && iF != null && iF < 0.75));
+      x.esito = x.z2 ? 'z2' : 'ok';
+    } else if (x.nota ? x.e.data <= OGGI && chiusa : chiusa) {
+      x.esito = malato(x.e.data, testo) ? 'mal' : 'perso';
+    } else x.esito = x.nota ? 'annullata' : 'attesa';
+  }
+  return { out, ann, extra: libere.filter((a) => !a.usata) };
 }
 function settimane(es) {
-  const ieri = add(OGGI, -1), m = new Map();
-  for (const { e, a } of es.out) {
-    if (e.data > OGGI || (!a && e.data >= ieri)) continue;
-    const k = lun(e.data), r = m.get(k) || { k, p: 0, f: 0 }; r.p++; if (a) r.f++; m.set(k, r);
+  const m = new Map();
+  for (const x of es.out.concat(es.ann)) {
+    if (x.esito === 'attesa' || x.esito === 'annullata') continue;
+    const k = lun(x.e.data), r = m.get(k) || { k, p: 0, ok: 0, z2: 0, mal: 0, perso: 0 };
+    r.p++; r[x.esito]++; m.set(k, r);
   }
-  return [...m.values()].sort((a, b) => (a.k < b.k ? -1 : 1)).map((r) => ({ ...r, pct: Math.round(100 * r.f / r.p) }));
+  return [...m.values()].sort((a, b) => (a.k < b.k ? -1 : 1)).map((r) => ({ ...r, f: r.ok + r.z2, pct: Math.round(100 * (r.ok + r.z2) / r.p), pctS: Math.round(100 * r.ok / r.p), chiusa: add(r.k, 6) < OGGI }));
 }
+const STATO = (x) => ({ ok: ['ok', x.sp && x.a ? `fatta ${GG[pu(x.a.data).getUTCDay()]}` : 'fatta'], z2: ['warn', 'in Z2'], mal: ['bad', 'persa · malattia'], perso: ['bad', 'persa'], attesa: ['', x.e.data < OGGI ? 'da recuperare' : 'da fare'], annullata: ['', 'annullata'] })[x.esito];
 function mattino() {
   if (!D.well) return null;
   const H = D.well.filter((r) => r.hrv != null), R = D.well.filter((r) => r.rhr != null);
@@ -425,23 +463,25 @@ function renderSett() {
   let h = '';
   for (let i = 0; i < 7; i++) {
     const g = add(L, i), ev = es.out.filter((x) => x.e.data === g), ex = es.extra.filter((a) => a.data === g);
-    const righe = ev.map(({ e, a, sp }) => {
-      const st = a ? (sp ? ['warn', 'spostata'] : ['ok', 'fatta']) : g > OGGI || (g >= add(OGGI, -1) && !a) ? ['', 'da fare'] : ['bad', 'saltata'];
+    const righe = ev.map((x) => {
+      const { e, a } = x, st = STATO(x);
       return `<div class="it"><b>${esc(e.nome)}</b> <span class="pill ${st[0]}">${st[1]}</span>${a ? `<span class="lab">fatto: ${esc(a.nome)}${a.min ? ` · ${Math.round(a.min)}'` : ''}${a.tss ? ` · ${Math.round(a.tss)} TSS` : ''}</span>` : ''}</div>`;
     }).concat(ex.map((a) => `<div class="it">${esc(a.nome)} <span class="pill">extra</span><span class="lab">${a.min ? Math.round(a.min) + "'" : ''}${a.tss ? ` · ${Math.round(a.tss)} TSS` : ''}</span></div>`));
-    righe.push(...(D.note || []).filter((n) => n.data === g).map((n) => `<div class="it lab nt">${esc(n.nome)}</div>`));
+    righe.push(...(D.note || []).concat(D.sick || []).filter((n) => n.data === g).map((n) => { const x = es.ann.find((y) => y.e === n), st = x && STATO(x); return `<div class="it lab nt">${esc(n.nome)}${st ? ` <span class="pill ${st[0]}">${x.esito === 'ok' ? 'recuperata ' + GG[pu(x.a.data).getUTCDay()] : st[1]}</span>` : ''}</div>`; }));
     const tss = ev.reduce((s, x) => s + (x.e.tss || 0), 0);
     h += `<li class="${g === OGGI ? 'today' : ''}"><div class="dn">${pu(g).getUTCDate()}<small>${GG[pu(g).getUTCDay()]}</small></div><div>${righe.join('') || '<span class="lab">riposo</span>'}</div><div class="lab">${tss ? Math.round(tss) + ' TSS' : ''}</div></li>`;
   }
   $('giorni').innerHTML = h;
-  const S = settimane(es), f = S.reduce((s, r) => s + r.f, 0), p = S.reduce((s, r) => s + r.p, 0);
-  const pct = p ? Math.round(100 * f / p) : null;
-  $('ader').textContent = pct == null ? '—' : pct + '%'; $('ader').className = 'big ' + (pct == null ? '' : pct >= 85 ? 'ok' : pct >= 60 ? 'warn' : 'bad');
-  $('aderSub').textContent = `${f} sedute fatte su ${p} dal 23 novembre`;
-  const chiuse = S.filter((r) => r.k < lun(OGGI)); let c = 0;
+  const S = settimane(es), T = S.reduce((s, r) => ({ p: s.p + r.p, ok: s.ok + r.ok, z2: s.z2 + r.z2, mal: s.mal + r.mal, perso: s.perso + r.perso }), { p: 0, ok: 0, z2: 0, mal: 0, perso: 0 });
+  const pct = T.p ? Math.round(100 * (T.ok + T.z2) / T.p) : null, pctS = T.p ? Math.round(100 * T.ok / T.p) : null, cl = (v) => 'big ' + (v == null ? '' : v >= 85 ? 'ok' : v >= 60 ? 'warn' : 'bad');
+  $('ader').textContent = pct == null ? '—' : pct + '%'; $('ader').className = cl(pct);
+  $('aderS').textContent = pctS == null ? '—' : pctS + '%'; $('aderS').className = cl(pctS);
+  $('nOk').textContent = T.ok; $('nZ2').textContent = T.z2; $('nMal').textContent = T.mal; $('nPer').textContent = T.perso;
+  $('aderSub').textContent = `${T.p} sedute contate dal ${dIt(RT.inizio)}. Quelle della settimana in corso entrano quando le fai o quando la settimana si chiude.`;
+  const chiuse = S.filter((r) => r.chiusa); let c = 0;
   for (let i = chiuse.length - 1; i >= 0 && chiuse[i].pct >= 85; i--) c++;
   $('serie').textContent = c;
-  $('bars').innerHTML = S.map((r) => `<i class="${r.pct >= 85 ? 'ok' : r.pct >= 60 ? 'warn' : 'bad'}" style="height:${Math.max(4, r.pct)}%" title="${dIt(r.k)}: ${r.f}/${r.p}"></i>`).join('');
+  $('bars').innerHTML = S.map((r) => `<i class="${r.pct >= 85 ? 'ok' : r.pct >= 60 ? 'warn' : 'bad'}" style="height:${Math.max(4, r.pct)}%" title="${dIt(r.k)}: ${r.pct}% modulata, ${r.pctS}% stretta · ${r.ok} da piano, ${r.z2} in Z2, ${r.mal} perse per malattia, ${r.perso} perse"></i>`).join('');
 }
 let mSel = null;
 function renderPiano() {
@@ -468,7 +508,7 @@ function renderPiano() {
     for (let g = L; g <= F; g = add(g, 1)) {
       const fi = faseDi(g), ev = out.filter((x) => x.e.data === g), ex = extra.filter((a) => a.data === g), nt = (D.note || []).filter((n) => n.data === g), gr = gara(g);
       const chips = ev.map((x) => {
-        const e = x.e, a = x.a, st = a ? (x.sp ? 'st-warn' : 'st-ok') : e.data < add(OGGI, -1) ? 'st-bad' : '';
+        const e = x.e, a = x.a, st = { ok: 'st-ok', z2: 'st-warn', mal: 'st-bad', perso: 'st-bad' }[x.esito] || '';
         pMin += e.min || 0; pT += e.tss || 0; if (a) { fMin += a.min || 0; fT += a.tss || 0; }
         const dur = a ? min(a.min) : min(e.min), tss = a ? a.tss : e.tss;
         return `<div class="wo ${famE(e.tipo)} ${st}"><b>${esc(e.nome)}</b><span>${[dur, tss ? Math.round(tss) + ' TSS' : ''].filter(Boolean).join(' · ')}</span></div>`;
@@ -487,8 +527,8 @@ function dettaglio(es) {
   const box = $('mDet');
   if (!mSel || !es) { box.hidden = true; return; }
   const g = mSel, ev = es.out.filter((x) => x.e.data === g), ex = es.extra.filter((a) => a.data === g), nt = (D.note || []).filter((n) => n.data === g);
-  const righe = ev.map(({ e, a, sp }) => {
-    const st = a ? (sp ? ['warn', 'spostata'] : ['ok', 'fatta']) : g > OGGI || g >= add(OGGI, -1) ? ['', 'da fare'] : ['bad', 'saltata'];
+  const righe = ev.map((x) => {
+    const { e, a } = x, st = STATO(x);
     return `<div class="ses"><b>${esc(e.nome)}</b> <span class="pill ${st[0]}">${st[1]}</span><div class="lab">${[e.min ? Math.round(e.min) + "'" : '', e.tss ? Math.round(e.tss) + ' TSS' : ''].filter(Boolean).join(' · ')}${a ? ` · fatto: ${esc(a.nome)}${a.min ? ' · ' + Math.round(a.min) + "'" : ''}${a.tss ? ' · ' + Math.round(a.tss) + ' TSS' : ''}` : ''}</div>${e.descr ? `<div class="desc">${esc(e.descr)}</div>` : ''}</div>`;
   }).concat(ex.map((a) => `<div class="ses"><b>${esc(a.nome)}</b> <span class="pill">extra</span><div class="lab">${a.min ? Math.round(a.min) + "'" : ''}${a.tss ? ' · ' + Math.round(a.tss) + ' TSS' : ''}</div></div>`)).concat(nt.map((n) => `<div class="nota"><b>${esc(n.nome)}</b>${n.descr ? `<div class="desc">${esc(n.descr)}</div>` : ''}</div>`));
   box.innerHTML = `<h2>${GG[pu(g).getUTCDay()]} ${dIt(g)}</h2>${righe.join('') || '<p class="lab">Riposo.</p>'}`;
@@ -582,7 +622,7 @@ async function load() {
     const [ev, att, well, prof] = await Promise.all([
       api('/events', { oldest: RT.inizio, newest: RT.fine }),
       api('/activities', { oldest: add(RT.inizio, -2), newest: OGGI }),
-      api('/wellness', { oldest: add(OGGI, -35), newest: OGGI }),
+      api('/wellness', { oldest: RT.inizio < add(OGGI, -35) ? RT.inizio : add(OGGI, -35), newest: OGGI }),
       api('')
     ]);
     D.eventi = P.eventi(ev); D.att = P.att(att); D.well = P.well(well); D.prof = P.prof(prof);
