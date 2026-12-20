@@ -57,6 +57,7 @@ section.view{display:none;padding:18px 0 8px}section.view.on{display:block}
 .ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
 .row2>.card{margin-bottom:0}.row2+.row2,.row2+.card{margin-top:14px}
+#oAderMesi .ok{color:var(--ok)}#oAderMesi .warn{color:var(--warn)}#oAderMesi .bad{color:var(--bad)}
 .fam{margin-top:6px}.fam .lab{margin:-4px 0 6px}.fam b.ok{color:var(--ok,#1f7a4d)}.fam b.warn{color:var(--warn,#a86400)}.fam b.bad{color:var(--bad,#c0322b)}
 .kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
 .kv:first-of-type{border-top:0}
@@ -300,13 +301,14 @@ body.mese .wrap{max-width:1180px}
 </section>
 
 <section class="view" id="v-obiettivi">
-  <div class="card" id="c-ader"><h2>Aderenza al piano</h2>
+  <div class="card" id="c-ader"><h2 id="oAderTit">Aderenza al piano del mese</h2>
     <div class="row2">
       <div><div class="big" id="oAder">—</div><div class="lab">modulata (con le Z2)</div></div>
       <div><div class="big" id="oAderS">—</div><div class="lab">stretta</div></div>
     </div>
     <div id="oAderFam"></div>
-    <p class="tip"><a href="#settimana" style="color:inherit">Dettaglio nella scheda Settimana</a></p>
+    <table class="chk" id="oAderMesi"></table>
+    <p class="tip">Una seduta vale se la fai entro la sua settimana (lunedì–domenica) e conta nel mese della data in piano. <a href="#settimana" style="color:inherit">Dettaglio nella scheda Settimana</a></p>
   </div>
   <div class="card" id="o-wk"></div>
   <div class="card" id="o-mo"></div>
@@ -611,7 +613,7 @@ function perFam(es, solo) {
   for (const x of es.out.concat(es.ann)) {
     const f = x.f === 'neve' ? 'bici' : x.f, r = R[f];
     if (!r || x.esito === 'facolt' || x.esito === 'coperta') continue;
-    if (solo && lun(x.e.data) !== solo) continue;
+    if (solo && !(typeof solo === 'function' ? solo(x) : lun(x.e.data) === solo)) continue;
     if (x.esito === 'attesa' || x.esito === 'annullata') { if (x.esito === 'attesa') r.fare++; continue; }
     r.p++; r[x.esito]++;
   }
@@ -628,12 +630,22 @@ function famHtml(R, sett) {
     return `<div class="fam"><div class="kv"><span><b style="color:var(--ink)">${nomi[k]}</b></span><span>${num}</span></div>${det ? `<div class="lab">${det}</div>` : ''}${ora}</div>`;
   }).join('');
 }
-function renderAderOggi(es, S) {
-  const T = S.reduce((s, r) => ({ p: s.p + r.p, ok: s.ok + r.ok, z2: s.z2 + r.z2 }), { p: 0, ok: 0, z2: 0 });
-  const pct = T.p ? Math.round(100 * (T.ok + T.z2) / T.p) : null, pctS = T.p ? Math.round(100 * T.ok / T.p) : null, cl = (v) => 'big ' + (v == null ? '' : v >= 85 ? 'ok' : v >= 60 ? 'warn' : 'bad');
-  $('oAder').textContent = pct == null ? '—' : pct + '%'; $('oAder').className = cl(pct);
-  $('oAderS').textContent = pctS == null ? '—' : pctS + '%'; $('oAderS').className = cl(pctS);
-  $('oAderFam').innerHTML = famHtml(perFam(es), perFam(es, lun(OGGI)));
+/* aderenza del mese (in Obiettivi): le sedute contano nel mese della loro data in piano */
+function renderAderOggi(es) {
+  const tot = (R) => { const t = { p: 0, ok: 0, z2: 0 }; for (const k in R) { t.p += R[k].p; t.ok += R[k].ok; t.z2 += R[k].z2; } t.pct = t.p ? Math.round(100 * (t.ok + t.z2) / t.p) : null; t.pctS = t.p ? Math.round(100 * t.ok / t.p) : null; return t; };
+  const delMese = (m) => (x) => x.e.data.slice(0, 7) === m;
+  const mese = OGGI.slice(0, 7), R = perFam(es, delMese(mese)), T = tot(R);
+  const cl = (v) => (v == null ? '' : v >= 85 ? 'ok' : v >= 60 ? 'warn' : 'bad');
+  $('oAderTit').textContent = 'Aderenza al piano · ' + MESIL[+mese.slice(5) - 1].toLowerCase();
+  $('oAder').textContent = T.pct == null ? '—' : T.pct + '%'; $('oAder').className = 'big ' + cl(T.pct);
+  $('oAderS').textContent = T.pctS == null ? '—' : T.pctS + '%'; $('oAderS').className = 'big ' + cl(T.pctS);
+  $('oAderFam').innerHTML = famHtml(R, perFam(es, lun(OGGI)));
+  const mesi = []; for (let m = RT.inizio.slice(0, 7); m < mese; m = add(m + '-01', 32).slice(0, 7)) mesi.push(m);
+  const cella = (v, s) => (v == null ? '—' : `<span class="${cl(v)}">${v}%</span>` + (s != null ? ` <span style="color:var(--mut);font-weight:400">/ ${s}%</span>` : ''));
+  $('oAderMesi').innerHTML = mesi.length ? '<tr><td>Mesi precedenti</td><td>totale</td><td>bici</td><td>palestra</td></tr>' + mesi.reverse().map((m) => {
+    const Rm = perFam(es, delMese(m)), Tm = tot(Rm);
+    return `<tr><td>${MESIL[+m.slice(5) - 1]} ${m.slice(0, 4)}</td><td>${cella(Tm.pct, Tm.pctS)}</td><td>${cella(Rm.bici.pct)}</td><td>${cella(Rm.palestra.pct)}</td></tr>`;
+  }).join('') : '';
 }
 function renderSett() {
   const es = esiti(); if (!es) return;
@@ -660,7 +672,7 @@ function renderSett() {
   const chiuse = S.filter((r) => r.chiusa); let c = 0;
   for (let i = chiuse.length - 1; i >= 0 && chiuse[i].pct >= 85; i--) c++;
   $('serie').textContent = c;
-  try { $('aderFam').innerHTML = famHtml(perFam(es), perFam(es, lun(OGGI))); renderAderOggi(es, S); } catch (e) { console.error(e); }
+  try { $('aderFam').innerHTML = famHtml(perFam(es), perFam(es, lun(OGGI))); renderAderOggi(es); } catch (e) { console.error(e); }
   $('bars').innerHTML = S.map((r) => `<i class="${r.pct >= 85 ? 'ok' : r.pct >= 60 ? 'warn' : 'bad'}" style="height:${Math.max(4, r.pct)}%" title="${dIt(r.k)}: ${r.pct}% modulata, ${r.pctS}% stretta · ${r.ok} da piano, ${r.z2} in Z2, ${r.mal} perse per malattia, ${r.perso} perse"></i>`).join('');
 }
 let mSel = null;
