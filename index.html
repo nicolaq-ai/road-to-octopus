@@ -287,7 +287,7 @@ body.mese .wrap{max-width:1180px}
     <div id="aderFam"></div>
     <div class="bars" id="bars" aria-label="Aderenza modulata settimana per settimana"></div>
     <p class="tip" id="aderSub"></p>
-    <p class="tip">Una seduta vale se la fai in qualunque giorno della sua settimana (lunedì–domenica): a settimana chiusa quello che manca è perso, anche se eri malato. Le sedute annullate per prontezza o malattia contano come previste. Sci e scialpinismo valgono come bici. In palestra conta solo una seduta con le gambe a settimana, con almeno bulgari e stacco rumeno: le sedute di sola parte alta e le altre con le gambe sono facoltative.</p>
+    <p class="tip">Una seduta vale se la fai in qualunque giorno della sua settimana (lunedì–domenica): a settimana chiusa quello che manca è perso, anche se eri malato. Le sedute annullate per prontezza o malattia contano come previste. Sci e scialpinismo valgono come bici. In palestra conta solo una seduta con le gambe a settimana, con almeno bulgari e stacco rumeno scritti nell'attività (li aggiunge l'app Palestra quando segni la seduta su Intervals.icu; senza elenco non vale): le sedute di sola parte alta e le altre con le gambe sono facoltative.</p>
   </div>
 </section>
 
@@ -456,9 +456,9 @@ function malato(d, testo) {
 }
 // seduta di palestra con le gambe: tutte tranne quelle di sola parte alta e core
 const gambeEv = (e) => /gamb/i.test(e.nome) || !/parte alta|upper|\bcore\b/i.test(e.nome);
-// esercizi scritti nella descrizione dell'attività (dall'app Palestra): se ci sono, servono bulgari e stacco rumeno
+// regola severa: la seduta gambe vale solo se nella descrizione dell'attività (scritta dall'app Palestra) ci sono bulgari e stacco rumeno
 const dettPal = (a) => /bulgar|stacco|squat|pressa|lat machine|panca|rematore|plank|trazion/i.test(a.descr || '');
-const gambeOk = (a) => !dettPal(a) || (/bulgar/i.test(a.descr) && /stacco rumeno|\brdl\b|romanian/i.test(a.descr));
+const gambeOk = (a) => /bulgar/i.test(a.descr || '') && /stacco rumeno|\brdl\b|romanian/i.test(a.descr || '');
 function intenso(e) { let mx = 0; for (const m of String(e.descr).matchAll(/(\d{2,3})%/g)) mx = Math.max(mx, +m[1]); return mx >= 76 || /tempo|soglia|sweet|vo2|sfr|×/i.test(e.nome); }
 function esiti() {
   if (!D.eventi || !D.att) return null;
@@ -513,7 +513,7 @@ function settimane(es) {
   }
   return [...m.values()].sort((a, b) => (a.k < b.k ? -1 : 1)).map((r) => ({ ...r, f: r.ok + r.z2, pct: Math.round(100 * (r.ok + r.z2) / r.p), pctS: Math.round(100 * r.ok / r.p), chiusa: add(r.k, 6) < OGGI }));
 }
-const statoDi = (x) => ({ ok: ['ok', (x.sp && x.a ? `fatta ${GG[pu(x.a.data).getUTCDay()]}` : 'fatta') + (x.verif ? ' · gambe ✓' : '')], z2: ['warn', 'in Z2'], mal: ['bad', 'persa · malattia'], perso: ['bad', x.noGambe ? 'persa · senza bulgari e stacco' : 'persa'], facolt: [x.a ? 'ok' : '', x.a ? 'fatta · facoltativa' : 'facoltativa'], coperta: [x.a ? 'ok' : '', x.a ? 'fatta' : 'non serve · gambe già fatte'], attesa: ['', x.e.data < OGGI ? 'da recuperare' : 'da fare'], annullata: ['', 'annullata'] })[x.esito];
+const statoDi = (x) => ({ ok: ['ok', (x.sp && x.a ? `fatta ${GG[pu(x.a.data).getUTCDay()]}` : 'fatta') + (x.verif ? ' · gambe ✓' : '')], z2: ['warn', 'in Z2'], mal: ['bad', 'persa · malattia'], perso: ['bad', x.noGambe ? 'persa · mancano bulgari e stacco' : 'persa'], facolt: [x.a ? 'ok' : '', x.a ? 'fatta · facoltativa' : 'facoltativa'], coperta: [x.a ? 'ok' : '', x.a ? 'fatta' : 'non serve · gambe già fatte'], attesa: ['', x.e.data < OGGI ? 'da recuperare' : 'da fare'], annullata: ['', 'annullata'] })[x.esito];
 function mattino() {
   if (!D.well) return null;
   const H = D.well.filter((r) => r.hrv != null), R = D.well.filter((r) => r.rhr != null);
