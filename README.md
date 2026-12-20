@@ -17,3 +17,14 @@ App di allenamento verso l'Octopus Gravel (Andermatt, 26 giugno 2027), con la No
 Il repository contiene solo il codice e il piano (`piano.json`). I dati di allenamento e di salute non stanno qui: l'app li legge da Intervals.icu ogni volta che si apre.
 
 Per cambiare il piano basta modificare `piano.json`: l'app lo rilegge a ogni apertura.
+
+## Pasti e palestra
+
+Seconda app, `pasti.html`, installabile a parte (icona con piatto e manubrio). Usa la stessa chiave di Intervals.icu di Road to Octopus.
+
+- **Oggi**: calorie e macro del giorno calcolate sugli allenamenti previsti e fatti, pasti con porzioni adattate da spuntare, giorni e pasti off, chat per scrivere a parole cosa hai mangiato, peso. Dalla seduta di palestra in calendario si apre la scheda giusta.
+- **Spesa**: lista dei prossimi 7 giorni calcolata sui pasti, cibo per la bici compreso, e alimenti nuovi da valutare.
+- **Palestra**: schede con timer di recupero, superserie, tempo perso, ultima volta e progressi verso i target. Una seduta finita conta subito tra gli allenamenti del giorno.
+- **Andamento**: bilancio calorico con il peso, giorni senza dolci, proteine per settimana.
+
+Il piano sta in `dieta.json` (alimenti, pasti, rotazione delle proteine, parametri) e `palestra.json` (schede e target). Per la chat serve una API key di Claude, inserita nelle impostazioni (⚙): resta nel browser e va solo ad api.anthropic.com. Pasti segnati, chat e sedute restano nel browser: dalle impostazioni si esporta e si importa un backup.

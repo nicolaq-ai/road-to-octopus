@@ -1,0 +1,997 @@
+{
+ "nota": "Piano pasti: alimenti, struttura dei pasti, rotazione settimanale delle proteine e parametri del calcolo calorico. Modificabile: l'app legge questo file a ogni apertura. 'candidati' sono gli alimenti proposti: quelli con comprato=true entrano nei pasti.",
+ "foods": {
+  "albumi": {
+   "c": 0.7,
+   "f": 0.2,
+   "kcal": 48,
+   "nome": "Albumi (anche in brick, pastorizzati)",
+   "p": 11,
+   "unit": "g"
+  },
+  "avena": {
+   "c": 60,
+   "f": 7,
+   "kcal": 372,
+   "nome": "Fiocchi d'avena",
+   "p": 13,
+   "unit": "g"
+  },
+  "bresaola": {
+   "c": 0.4,
+   "f": 2.6,
+   "kcal": 151,
+   "nome": "Bresaola",
+   "p": 32,
+   "unit": "g"
+  },
+  "burro": {
+   "c": 0.5,
+   "f": 82,
+   "kcal": 740,
+   "nome": "Burro",
+   "p": 0.8,
+   "unit": "g"
+  },
+  "filetto": {
+   "c": 0,
+   "f": 5,
+   "kcal": 130,
+   "nome": "Filetto di manzo",
+   "p": 21,
+   "unit": "g"
+  },
+  "hamburger": {
+   "c": 0,
+   "f": 16,
+   "kcal": 220,
+   "nome": "Hamburger di manzo",
+   "p": 18,
+   "unit": "g"
+  },
+  "kefir": {
+   "c": 4.5,
+   "f": 3,
+   "kcal": 60,
+   "nome": "Kefir",
+   "p": 3.5,
+   "unit": "g"
+  },
+  "legumi": {
+   "c": 45,
+   "f": 2.5,
+   "kcal": 300,
+   "nome": "Legumi misti (peso secco)",
+   "p": 20,
+   "unit": "g"
+  },
+  "mela": {
+   "c": 25,
+   "f": 0.3,
+   "kcal": 95,
+   "nome": "Mela",
+   "p": 0.5,
+   "pzLabel": [
+    "intera",
+    "intere"
+   ],
+   "unit": "pz"
+  },
+  "miele": {
+   "c": 82,
+   "f": 0,
+   "kcal": 304,
+   "nome": "Miele",
+   "p": 0.3,
+   "unit": "g"
+  },
+  "muesli_naturale": {
+   "c": 64,
+   "f": 8,
+   "kcal": 380,
+   "nome": "Muesli naturale",
+   "p": 12,
+   "unit": "g"
+  },
+  "nocciole": {
+   "c": 9,
+   "f": 61,
+   "kcal": 630,
+   "nome": "Nocciole",
+   "p": 15,
+   "unit": "g"
+  },
+  "noci": {
+   "c": 7,
+   "f": 65,
+   "kcal": 650,
+   "nome": "Noci",
+   "p": 15,
+   "unit": "g"
+  },
+  "olio": {
+   "c": 0,
+   "f": 100,
+   "kcal": 884,
+   "nome": "Olio extravergine",
+   "p": 0,
+   "unit": "g"
+  },
+  "pane": {
+   "c": 50,
+   "f": 3,
+   "kcal": 260,
+   "nome": "Pane",
+   "p": 8.5,
+   "unit": "g"
+  },
+  "pasta": {
+   "c": 72,
+   "f": 1.5,
+   "kcal": 355,
+   "nome": "Pasta (peso crudo)",
+   "p": 12.5,
+   "unit": "g"
+  },
+  "pera": {
+   "c": 26,
+   "f": 0.2,
+   "kcal": 100,
+   "nome": "Pera",
+   "p": 0.6,
+   "pzLabel": [
+    "intera",
+    "intere"
+   ],
+   "unit": "pz"
+  },
+  "pesce_magro": {
+   "c": 0,
+   "f": 1,
+   "kcal": 80,
+   "nome": "Pesce bianco surgelato (merluzzo, nasello)",
+   "p": 18,
+   "unit": "g"
+  },
+  "pollo": {
+   "c": 0,
+   "f": 1.5,
+   "kcal": 110,
+   "nome": "Petto di pollo",
+   "p": 23,
+   "unit": "g"
+  },
+  "proteine_pisello": {
+   "c": 3,
+   "f": 6,
+   "kcal": 380,
+   "nome": "Naked Pea",
+   "p": 80,
+   "unit": "g"
+  },
+  "riso": {
+   "c": 79,
+   "f": 0.6,
+   "kcal": 355,
+   "nome": "Riso (peso crudo)",
+   "p": 7,
+   "unit": "g"
+  },
+  "salmone": {
+   "c": 0,
+   "f": 13,
+   "kcal": 200,
+   "nome": "Salmone (anche surgelato)",
+   "p": 20,
+   "unit": "g"
+  },
+  "sgombro": {
+   "c": 0,
+   "f": 9,
+   "kcal": 160,
+   "nome": "Sgombro al naturale (scatola, sgocciolato)",
+   "p": 21,
+   "unit": "g"
+  },
+  "tacchino": {
+   "c": 0,
+   "f": 1,
+   "kcal": 107,
+   "nome": "Petto di tacchino",
+   "p": 24,
+   "unit": "g"
+  },
+  "tonno": {
+   "c": 0,
+   "f": 1,
+   "kcal": 105,
+   "nome": "Tonno al naturale (scatola, sgocciolato)",
+   "p": 25,
+   "unit": "g"
+  },
+  "uova": {
+   "c": 0.4,
+   "f": 5,
+   "kcal": 75,
+   "nome": "Uova",
+   "p": 6.5,
+   "pzLabel": [
+    "uovo",
+    "uova"
+   ],
+   "unit": "pz"
+  },
+  "uova_sbattute": {
+   "c": 26,
+   "f": 10,
+   "kcal": 215,
+   "nome": "Uova sbattute (2 tuorli + 25 g zucchero)",
+   "p": 6,
+   "pzLabel": [
+    "porzione",
+    "porzioni"
+   ],
+   "unit": "pz"
+  },
+  "uvetta": {
+   "c": 72,
+   "f": 0.5,
+   "kcal": 300,
+   "nome": "Uvetta",
+   "p": 3,
+   "unit": "g"
+  },
+  "verdure": {
+   "c": 3,
+   "f": 0.3,
+   "kcal": 20,
+   "nome": "Verdure di stagione",
+   "p": 1.5,
+   "unit": "g"
+  },
+  "vitello": {
+   "c": 0,
+   "f": 2.5,
+   "kcal": 110,
+   "nome": "Vitello magro (fettine)",
+   "p": 21,
+   "unit": "g"
+  }
+ },
+ "mealOrder": [
+  "colazione",
+  "pranzo",
+  "cena",
+  "sera"
+ ],
+ "meals": {
+  "cena": {
+   "nome": "Cena",
+   "slots": [
+    {
+     "options": [
+      {
+       "id": "filetto",
+       "q": 200
+      },
+      {
+       "id": "vitello",
+       "q": 200
+      },
+      {
+       "id": "pollo",
+       "q": 200
+      },
+      {
+       "id": "hamburger",
+       "q": 160
+      },
+      {
+       "id": "uova",
+       "q": 3,
+       "with": [
+        {
+         "id": "albumi",
+         "q": 100
+        }
+       ]
+      },
+      {
+       "id": "albumi",
+       "q": 250
+      },
+      {
+       "id": "tacchino",
+       "q": 200
+      },
+      {
+       "id": "pesce_magro",
+       "q": 250
+      },
+      {
+       "id": "salmone",
+       "q": 150
+      },
+      {
+       "id": "sgombro",
+       "q": 125
+      },
+      {
+       "id": "legumi",
+       "q": 90
+      }
+     ],
+     "role": "proteina"
+    },
+    {
+     "options": [
+      {
+       "id": "verdure",
+       "q": 250
+      }
+     ],
+     "role": "verdure"
+    },
+    {
+     "options": [
+      {
+       "id": "olio",
+       "q": 10
+      }
+     ],
+     "role": "condimento"
+    },
+    {
+     "options": [
+      {
+       "id": "pane",
+       "max": 150,
+       "min": 40
+      }
+     ],
+     "role": "carbo",
+     "scale": {
+      "w": 0.3
+     }
+    },
+    {
+     "options": [
+      {
+       "id": "mela",
+       "q": 1
+      }
+     ],
+     "role": "frutta"
+    }
+   ]
+  },
+  "colazione": {
+   "nome": "Colazione",
+   "slots": [
+    {
+     "options": [
+      {
+       "id": "kefir",
+       "q": 300
+      },
+      {
+       "id": "uova_sbattute",
+       "q": 1
+      }
+     ],
+     "role": "latte"
+    },
+    {
+     "options": [
+      {
+       "id": "proteine_pisello",
+       "q": 25
+      }
+     ],
+     "role": "proteina"
+    },
+    {
+     "options": [
+      {
+       "id": "avena",
+       "max": 120,
+       "min": 40,
+       "with": [
+        {
+         "id": "uvetta",
+         "q": 20
+        },
+        {
+         "id": "noci",
+         "q": 15
+        }
+       ]
+      },
+      {
+       "id": "pane",
+       "max": 150,
+       "min": 50,
+       "with": [
+        {
+         "id": "burro",
+         "q": 10
+        },
+        {
+         "id": "miele",
+         "q": 15
+        }
+       ]
+      },
+      {
+       "id": "muesli_naturale",
+       "max": 80,
+       "min": 30
+      }
+     ],
+     "role": "carbo",
+     "scale": {
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  "pranzo": {
+   "nome": "Pranzo",
+   "slots": [
+    {
+     "options": [
+      {
+       "id": "pasta",
+       "max": 180,
+       "min": 60
+      },
+      {
+       "id": "riso",
+       "max": 180,
+       "min": 60
+      }
+     ],
+     "role": "carbo",
+     "scale": {
+      "w": 0.45
+     }
+    },
+    {
+     "options": [
+      {
+       "id": "pollo",
+       "q": 180
+      },
+      {
+       "id": "uova",
+       "q": 3,
+       "with": [
+        {
+         "id": "albumi",
+         "q": 100
+        }
+       ]
+      },
+      {
+       "id": "albumi",
+       "q": 250
+      },
+      {
+       "id": "legumi",
+       "q": 90
+      },
+      {
+       "id": "vitello",
+       "q": 180
+      },
+      {
+       "id": "filetto",
+       "q": 180
+      },
+      {
+       "id": "tacchino",
+       "q": 180
+      },
+      {
+       "id": "pesce_magro",
+       "q": 220
+      },
+      {
+       "id": "tonno",
+       "q": 160
+      },
+      {
+       "id": "sgombro",
+       "q": 125
+      }
+     ],
+     "role": "proteina"
+    },
+    {
+     "options": [
+      {
+       "id": "verdure",
+       "q": 200
+      }
+     ],
+     "role": "verdure"
+    },
+    {
+     "options": [
+      {
+       "id": "olio",
+       "q": 10
+      }
+     ],
+     "role": "condimento"
+    },
+    {
+     "options": [
+      {
+       "id": "mela",
+       "q": 1
+      }
+     ],
+     "role": "frutta"
+    }
+   ]
+  },
+  "sera": {
+   "nome": "Spuntino serale",
+   "slots": [
+    {
+     "options": [
+      {
+       "id": "pane",
+       "q": 35
+      }
+     ],
+     "role": "carbo"
+    },
+    {
+     "options": [
+      {
+       "id": "burro",
+       "q": 3
+      }
+     ],
+     "role": "condimento"
+    },
+    {
+     "options": [
+      {
+       "id": "miele",
+       "q": 7
+      }
+     ],
+     "role": "dolce"
+    }
+   ]
+  }
+ },
+ "params": {
+  "altroKcalMin": 6,
+  "base": 2000,
+  "corsaKcalMin": 10,
+  "ftp": 240,
+  "fuelCarbH": 60,
+  "fuelNota": "Dalla tua lista: uvetta, panini con miele. Bevi regolarmente.",
+  "fuelSopraMin": 90,
+  "palestraKcal": 250,
+  "recupero": 0.8
+ },
+ "protCat": {
+  "albumi": "uova",
+  "bresaola": "lavorata",
+  "filetto": "rossa",
+  "hamburger": "rossa",
+  "legumi": "legumi",
+  "pesce_magro": "pesce",
+  "pollo": "bianca",
+  "salmone": "pesce",
+  "sgombro": "pesce",
+  "tacchino": "bianca",
+  "tonno": "pesce",
+  "uova": "uova",
+  "vitello": "rossa"
+ },
+ "weekPlan": {
+  "cena": [
+   "rossa",
+   "pesce",
+   "uova",
+   "rossa",
+   "bianca",
+   "rossa",
+   "pesce"
+  ],
+  "pranzo": [
+   "uova",
+   "legumi",
+   "bianca",
+   "legumi",
+   "pesce",
+   "legumi",
+   "bianca"
+  ]
+ },
+ "candidati": [
+  {
+   "added": 1797076271946,
+   "c": 64,
+   "comprato": true,
+   "f": 8,
+   "id": "muesli_naturale",
+   "kcal": 380,
+   "latticino": false,
+   "nome": "Muesli naturale",
+   "p": 12,
+   "places": [
+    {
+     "max": 80,
+     "meal": "colazione",
+     "min": 30,
+     "role": "carbo"
+    }
+   ],
+   "pzLabel": null,
+   "unit": "g",
+   "use": "A colazione come carboidrato, tra 30 e 80 g, in alternativa a fiocchi d'avena o pane, ad esempio nel kefir.",
+   "why": "Cereali integrali con fibre e carboidrati a rilascio medio, utili per l'energia in bici; tieni d'occhio le porzioni perché è più calorico dell'avena a parità di volume."
+  },
+  {
+   "added": 1796633153972,
+   "c": 80,
+   "comprato": false,
+   "f": 0,
+   "id": "miele_2",
+   "kcal": 320,
+   "latticino": false,
+   "nome": "Miele",
+   "p": 0,
+   "places": [
+    {
+     "max": 15,
+     "meal": "sera",
+     "min": 10,
+     "role": "dolce"
+    }
+   ],
+   "pzLabel": null,
+   "unit": "g",
+   "use": "Già presente nel piano come dolce della sera: 10-15 g, cioè 2-3 cucchiaini, meglio che a colazione dove ci sono già carboidrati e zucchero.",
+   "why": "È zucchero quasi puro (circa 48 kcal ogni 15 g), quindi va tenuto a piccole dosi per non pesare sul deficit calorico."
+  },
+  {
+   "added": 1796629640914,
+   "c": 20,
+   "comprato": false,
+   "f": 0,
+   "id": "pera_media",
+   "kcal": 85,
+   "latticino": false,
+   "nome": "Pera media",
+   "p": 1,
+   "places": [
+    {
+     "meal": "cena",
+     "q": 1,
+     "role": "frutta"
+    }
+   ],
+   "pzLabel": [
+    "intera",
+    "intere"
+   ],
+   "unit": "pz",
+   "use": "A cena al posto della mela, 1 pera media intera.",
+   "why": "Frutta povera di calorie, ricca di acqua e fibre, che aiuta la sazietà; tieni d'occhio il contenuto di zuccheri se ne aggiungi più di una al giorno."
+  },
+  {
+   "added": 1796629457550,
+   "c": 65,
+   "comprato": false,
+   "f": 6,
+   "id": "muesli_senza_zuccheri_aggiunti",
+   "kcal": 365,
+   "latticino": false,
+   "nome": "Muesli (senza zuccheri aggiunti)",
+   "p": 10,
+   "places": [
+    {
+     "max": 90,
+     "meal": "colazione",
+     "min": 40,
+     "role": "carbo"
+    }
+   ],
+   "pzLabel": null,
+   "unit": "g",
+   "use": "A colazione al posto dei fiocchi d'avena o del pane, 40-90 g, ad esempio nel kefir insieme alle proteine di pisello.",
+   "why": "Fornisce carboidrati e fibre utili per allenarsi, ma molti muesli contengono zuccheri aggiunti, frutta secca zuccherata o cioccolato che alzano le calorie: scegli una versione semplice e controlla l'e"
+  },
+  {
+   "added": 1796629440782,
+   "c": 4.3,
+   "comprato": false,
+   "f": 2.9,
+   "id": "kefir_2",
+   "kcal": 60,
+   "latticino": false,
+   "nome": "Kefir",
+   "p": 3.6,
+   "places": [
+    {
+     "meal": "cena",
+     "q": 140,
+     "role": "proteina"
+    }
+   ],
+   "pzLabel": null,
+   "unit": "g",
+   "use": "A cena come aggiunta da 140 g (circa 84 kcal), insieme alla proteina principale del pasto.",
+   "why": "Il kefir è ammesso e porta proteine e probiotici con poche calorie, ma da solo copre poca proteina, quindi va abbinato a un'altra fonte."
+  },
+  {
+   "added": 1796481604625,
+   "c": 0,
+   "comprato": false,
+   "f": 10.7,
+   "id": "coscia_di_pollo",
+   "kcal": 170,
+   "latticino": false,
+   "nome": "Coscia di pollo",
+   "p": 18,
+   "places": [
+    {
+     "meal": "cena",
+     "q": 150,
+     "role": "proteina"
+    }
+   ],
+   "pzLabel": null,
+   "unit": "g",
+   "use": "A cena come proteina, in porzione fissa da 150 g, con verdure e un filo d'olio ridotto.",
+   "why": "È una buona fonte di proteine, ma ha più grassi del petto di pollo (circa 16 g per porzione), quindi conviene tenere d'occhio l'olio di condimento."
+  },
+  {
+   "added": 1796460083319,
+   "c": 19,
+   "comprato": false,
+   "f": 0,
+   "id": "mela_intera",
+   "kcal": 80,
+   "latticino": false,
+   "nome": "Mela intera",
+   "p": 0,
+   "places": [
+    {
+     "meal": "pranzo",
+     "q": 1,
+     "role": "frutta"
+    },
+    {
+     "meal": "cena",
+     "q": 1,
+     "role": "frutta"
+    }
+   ],
+   "pzLabel": [
+    "intera",
+    "intere"
+   ],
+   "unit": "pz",
+   "use": "1 mela intera a pranzo e 1 a cena come frutta, perché a colazione non esiste un ruolo frutta nel piano.",
+   "why": "Frutta povera di calorie e ricca di fibre, che aiuta la sazietà durante la dieta; la mela è già presente nel piano."
+  },
+  {
+   "added": 1796118650372,
+   "c": 53.3,
+   "comprato": false,
+   "f": 1.3,
+   "id": "pane_2",
+   "kcal": 260,
+   "latticino": false,
+   "nome": "Pane",
+   "p": 8,
+   "places": [
+    {
+     "max": 150,
+     "meal": "pranzo",
+     "min": 60,
+     "role": "carbo"
+    }
+   ],
+   "pzLabel": null,
+   "unit": "g",
+   "use": "A pranzo come alternativa a pasta o riso, in porzioni da 60 a 150 g (la tua porzione da 75 g rientra), insieme a proteina, verdure e olio.",
+   "why": "Il pane è già nel piano come carbo a colazione, cena e sera, quindi basta tenere d'occhio la porzione totale giornaliera per non superare le kcal."
+  },
+  {
+   "c": 0,
+   "comprato": false,
+   "f": 11,
+   "id": "salmone",
+   "kcal": 185,
+   "nome": "Salmone",
+   "p": 20,
+   "places": [
+    {
+     "meal": "cena",
+     "q": 150,
+     "role": "proteina"
+    }
+   ],
+   "unit": "g",
+   "use": "Cena, 150 g al posto della carne.",
+   "why": "Omega-3 e proteine, al forno in 15 minuti."
+  },
+  {
+   "c": 0,
+   "comprato": false,
+   "f": 0.7,
+   "id": "merluzzo",
+   "kcal": 82,
+   "nome": "Merluzzo",
+   "p": 18,
+   "places": [
+    {
+     "meal": "cena",
+     "q": 220,
+     "role": "proteina"
+    }
+   ],
+   "unit": "g",
+   "use": "Cena, 220 g: lascia spazio a più pane.",
+   "why": "Pesce magro: tante proteine e poche calorie."
+  },
+  {
+   "c": 0,
+   "comprato": false,
+   "f": 1,
+   "id": "tonno",
+   "kcal": 105,
+   "nome": "Tonno al naturale",
+   "p": 25,
+   "places": [
+    {
+     "meal": "pranzo",
+     "q": 120,
+     "role": "proteina"
+    }
+   ],
+   "unit": "g",
+   "use": "Pranzo, 120 g sgocciolato con riso o pasta.",
+   "why": "Proteine pronte da dispensa, per i pranzi in ufficio."
+  },
+  {
+   "c": 0,
+   "comprato": false,
+   "f": 2.6,
+   "id": "bresaola",
+   "kcal": 150,
+   "nome": "Bresaola",
+   "p": 32,
+   "places": [
+    {
+     "meal": "pranzo",
+     "q": 80,
+     "role": "proteina"
+    }
+   ],
+   "unit": "g",
+   "use": "Pranzo veloce, 80 g.",
+   "why": "L'affettato più proteico, quasi senza grassi."
+  },
+  {
+   "c": 0,
+   "comprato": false,
+   "f": 1.2,
+   "id": "tacchino",
+   "kcal": 107,
+   "nome": "Fesa di tacchino",
+   "p": 24,
+   "places": [
+    {
+     "meal": "pranzo",
+     "q": 180,
+     "role": "proteina"
+    },
+    {
+     "meal": "cena",
+     "q": 200,
+     "role": "proteina"
+    }
+   ],
+   "unit": "g",
+   "use": "Pranzo o cena, stesse dosi del pollo.",
+   "why": "Alternativa al pollo per variare."
+  },
+  {
+   "c": 17,
+   "comprato": false,
+   "f": 0.1,
+   "id": "patate",
+   "kcal": 77,
+   "nome": "Patate",
+   "p": 2,
+   "places": [
+    {
+     "max": 500,
+     "meal": "cena",
+     "min": 150,
+     "role": "carbo"
+    }
+   ],
+   "unit": "g",
+   "use": "Cena, al posto del pane (300 g ≈ 100 g di pane).",
+   "why": "Saziano più del pane a parità di calorie."
+  },
+  {
+   "c": 67,
+   "comprato": false,
+   "f": 2.5,
+   "id": "farro",
+   "kcal": 335,
+   "nome": "Farro (peso crudo)",
+   "p": 14,
+   "places": [
+    {
+     "max": 180,
+     "meal": "pranzo",
+     "min": 60,
+     "role": "carbo"
+    }
+   ],
+   "unit": "g",
+   "use": "Pranzo, al posto di riso o pasta.",
+   "why": "Più fibre e proteine del riso."
+  },
+  {
+   "c": 27,
+   "comprato": false,
+   "f": 0.4,
+   "id": "banana",
+   "kcal": 105,
+   "nome": "Banana",
+   "p": 1.3,
+   "places": [],
+   "pzLabel": [
+    "intera",
+    "intere"
+   ],
+   "unit": "pz",
+   "use": "In tasca nelle uscite in bici: non entra nei pasti, a fine pasto resta la mela.",
+   "why": "Carboidrati facili da digerire."
+  },
+  {
+   "c": 0,
+   "comprato": false,
+   "f": 28,
+   "id": "parmigiano",
+   "kcal": 390,
+   "nome": "Parmigiano Reggiano",
+   "p": 33,
+   "places": [
+    {
+     "meal": "pranzo",
+     "role": "carbo",
+     "with": 20
+    }
+   ],
+   "unit": "g",
+   "use": "20 g su pasta o riso a pranzo.",
+   "why": "Unico latticino ammesso: stagionato, praticamente senza lattosio."
+  }
+ ],
+ "aggiust": {
+  "2026-11-25": -400,
+  "2026-11-26": -400,
+  "2026-12-01": -250
+ },
+ "aggiustNota": {
+  "2026-11-25": "recupero dell'eccesso del 24 (1/2)",
+  "2026-11-26": "recupero dell'eccesso del 24 (2/2)",
+  "2026-12-01": "piccolo deficit, solo dai carboidrati"
+ }
+}

@@ -1,0 +1,792 @@
+{
+ "nota": "Schede della palestra e target di forza. Modificabile: l'app legge questo file. 'match' collega una seduta del calendario di Intervals.icu (per nome) alla scheda.",
+ "schede": {
+  "forzaA": {
+   "title": "Forza A · pesi liberi",
+   "sub": "Squat, bulgari, stacco rumeno, tirata verticale, spinta orizzontale · ~45 min · anche a casa",
+   "circuit": false,
+   "ex": [
+    {
+     "name": "Riscaldamento",
+     "unit": "check",
+     "rest": 0,
+     "tgt": "5 min",
+     "items": [
+      "5 minuti di bici o ellittica facile",
+      "Mobilità di anche e spalle, superman"
+     ]
+    },
+    {
+     "name": "Squat al bilanciere",
+     "sets": 3,
+     "tgt": "8 · 8 · 6",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "bil",
+     "kgPerSet": true,
+     "kgs": [
+      20,
+      40,
+      50
+     ],
+     "note": "In progressione, tecnica pulita. A casa: goblet squat 16 → 32 kg."
+    },
+    {
+     "name": "Bulgari (per gamba)",
+     "sets": 3,
+     "tgt": "8",
+     "rest": 120,
+     "unit": "kg",
+     "peso": "coppia",
+     "note": "Parti dalla sinistra. 2 ripetizioni in riserva."
+    },
+    {
+     "name": "Stacco rumeno con manubri",
+     "sets": 2,
+     "tgt": "8",
+     "rest": 120,
+     "unit": "kg",
+     "peso": "coppia",
+     "note": "2 ripetizioni in riserva, schiena neutra. Obiettivo vicino: 20 kg per mano."
+    },
+    {
+     "name": "Lat machine",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "macchina",
+     "ss": true,
+     "note": "In superserie con i knee raise. A casa: trazioni con elastico."
+    },
+    {
+     "name": "Knee raise",
+     "sets": 2,
+     "tgt": "10–12",
+     "rest": 90,
+     "unit": "reps",
+     "note": "Alla sbarra o alla sedia romana, senza dondolare."
+    },
+    {
+     "name": "Spinte con manubri su panca orizzontale",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "coppia",
+     "ss": true,
+     "note": "In superserie con il Pallof press."
+    },
+    {
+     "name": "Pallof press",
+     "sets": 2,
+     "tgt": "10 per lato, 2\" a braccia tese",
+     "rest": 90,
+     "unit": "reps",
+     "note": "Cavo o elastico all'altezza del petto: il busto non ruota."
+    }
+   ],
+   "match": "forza a"
+  },
+  "forzaB": {
+   "title": "Forza B · macchine",
+   "sub": "Pressa e hip thrust, ROW, spinta verticale · ~40 min · palestra",
+   "circuit": false,
+   "ex": [
+    {
+     "name": "Riscaldamento",
+     "unit": "check",
+     "rest": 0,
+     "tgt": "5 min",
+     "items": [
+      "5 minuti di bici o ellittica facile",
+      "Mobilità di anche e spalle, superman"
+     ]
+    },
+    {
+     "name": "Pressa",
+     "sets": 3,
+     "tgt": "8",
+     "rest": 120,
+     "unit": "kg",
+     "peso": "macchina",
+     "note": "Prima una serie di avvicinamento a metà carico (non si segna). 2 ripetizioni in riserva; quando le 8 della terza escono facili, +5 kg."
+    },
+    {
+     "name": "Hip thrust",
+     "sets": 3,
+     "tgt": "10",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "macchina",
+     "note": "1\" di tenuta in alto. Sali di un disco quando fai 10 pulite con 2 in riserva."
+    },
+    {
+     "name": "ROW",
+     "sets": 2,
+     "tgt": "10–12",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "macchina",
+     "ss": true,
+     "note": "In superserie con il dead bug. Petto alto, scapole indietro a fine tirata, 1\" di tenuta."
+    },
+    {
+     "name": "Dead bug",
+     "sets": 2,
+     "tgt": "8 per lato",
+     "rest": 90,
+     "unit": "reps",
+     "note": "Zona lombare a terra."
+    },
+    {
+     "name": "Lento avanti con manubri",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "coppia",
+     "ss": true,
+     "note": "In superserie con il side plank. Seduto con schienale, senza inarcare."
+    },
+    {
+     "name": "Side plank",
+     "sets": 2,
+     "tgt": "30–45\" per lato",
+     "rest": 90,
+     "unit": "sec",
+     "sec": 40,
+     "note": "Tocca ▶ per il conto alla rovescia."
+    }
+   ],
+   "match": "forza b"
+  },
+  "gambe": {
+   "title": "Gambe",
+   "sub": "Mercoledì in palestra · ~40 min",
+   "circuit": false,
+   "ex": [
+    {
+     "name": "Riscaldamento",
+     "unit": "check",
+     "rest": 0,
+     "tgt": "libero",
+     "items": [
+      "Superman e mobilità, come preferisci"
+     ]
+    },
+    {
+     "name": "Squat al bilanciere",
+     "sets": 2,
+     "tgt": "8",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "bil",
+     "kg": 40,
+     "note": "Leggero, solo tecnica: 40–50 kg totali, scendi controllato e risali fluido. Vale anche come avvicinamento per la pressa."
+    },
+    {
+     "name": "Pressa",
+     "sets": 2,
+     "tgt": "6–8",
+     "rest": 120,
+     "unit": "kg",
+     "peso": "macchina",
+     "note": "Esplosiva in spinta, 1–2 ripetizioni in riserva."
+    },
+    {
+     "name": "Bulgari (per gamba)",
+     "sets": 2,
+     "tgt": "6–8",
+     "rest": 120,
+     "unit": "kg",
+     "peso": "coppia",
+     "note": "Parti dalla sinistra, stesse ripetizioni a destra."
+    },
+    {
+     "name": "Stacco rumeno",
+     "sets": 2,
+     "tgt": "6–8",
+     "rest": 120,
+     "unit": "kg",
+     "peso": "bil",
+     "note": ""
+    },
+    {
+     "name": "Lat machine / pulley (alterna)",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "macchina",
+     "note": "Una settimana lat machine, quella dopo pulley al petto."
+    },
+    {
+     "name": "Isometria in panca romana",
+     "sets": 2,
+     "tgt": "30–45\"",
+     "rest": 60,
+     "unit": "sec",
+     "sec": 40,
+     "note": "Busto in linea con le gambe, glutei contratti. Tocca ▶ per il conto alla rovescia."
+    }
+   ],
+   "match": "gambe"
+  },
+  "upper": {
+   "title": "Upper + core",
+   "sub": "Lunedì mattina a casa · ~40 min",
+   "circuit": false,
+   "ex": [
+    {
+     "name": "Riscaldamento",
+     "unit": "check",
+     "rest": 0,
+     "tgt": "libero",
+     "items": [
+      "Mobilità di spalle e torace, 2–3 minuti"
+     ]
+    },
+    {
+     "name": "Trazioni alla sbarra",
+     "sets": 2,
+     "tgt": "6–10",
+     "rest": 120,
+     "unit": "kg",
+     "peso": "elastico",
+     "kg": "viola",
+     "note": "Quando fai 2 serie da 10 pulite, passa all'elastico più leggero."
+    },
+    {
+     "name": "Spinte con manubri su panca orizzontale",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "coppia",
+     "ss": true,
+     "note": "In superserie con il band pull-apart."
+    },
+    {
+     "name": "Band pull-apart",
+     "sets": 2,
+     "tgt": "15",
+     "rest": 90,
+     "unit": "reps",
+     "note": "Braccia tese, apri fino al petto, scapole indietro."
+    },
+    {
+     "name": "Rematore al TRX",
+     "sets": 2,
+     "tgt": "10–12",
+     "rest": 75,
+     "unit": "reps",
+     "note": "Più sei inclinato, più è duro. Scapole indietro a fine tirata."
+    },
+    {
+     "name": "Lento avanti con manubri",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "coppia",
+     "note": ""
+    },
+    {
+     "name": "Dead bug",
+     "sets": 2,
+     "tgt": "8 per lato",
+     "rest": 30,
+     "unit": "reps",
+     "note": "Zona lombare a terra."
+    },
+    {
+     "name": "Side plank",
+     "sets": 2,
+     "tgt": "30–40\" per lato",
+     "rest": 30,
+     "unit": "sec",
+     "sec": 35,
+     "note": ""
+    },
+    {
+     "name": "Bird dog",
+     "sets": 2,
+     "tgt": "8 per lato, 2\" di tenuta",
+     "rest": 30,
+     "unit": "reps",
+     "note": ""
+    },
+    {
+     "name": "Pallof press",
+     "sets": 2,
+     "tgt": "10 per lato, 2\" a braccia tese",
+     "rest": 30,
+     "unit": "reps",
+     "note": "Elastico all'altezza del petto: il busto non ruota."
+    },
+    {
+     "name": "Ponte gluteo su una gamba",
+     "sets": 2,
+     "tgt": "10 per lato",
+     "rest": 30,
+     "unit": "reps",
+     "note": ""
+    }
+   ],
+   "match": "upper"
+  },
+  "light": {
+   "title": "Full body light",
+   "sub": "Palestra · dopo lo sci, al rientro o nella settimana del test · ~35 min",
+   "circuit": false,
+   "ex": [
+    {
+     "name": "Riscaldamento",
+     "unit": "check",
+     "rest": 0,
+     "tgt": "libero",
+     "items": [
+      "Superman e mobilità, come preferisci"
+     ]
+    },
+    {
+     "name": "Pressa",
+     "sets": 2,
+     "tgt": "8",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "macchina",
+     "note": "Carico moderato: 3–4 ripetizioni in riserva."
+    },
+    {
+     "name": "Bulgari (per gamba)",
+     "sets": 2,
+     "tgt": "8",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "coppia",
+     "note": "Parti dalla sinistra. Leggeri, solo per tenere il gesto."
+    },
+    {
+     "name": "Lat machine",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 75,
+     "unit": "kg",
+     "peso": "macchina",
+     "note": ""
+    },
+    {
+     "name": "Spinte con manubri su panca orizzontale",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 75,
+     "unit": "kg",
+     "peso": "coppia",
+     "note": ""
+    },
+    {
+     "name": "Isometria in panca romana",
+     "sets": 2,
+     "tgt": "30\"",
+     "rest": 60,
+     "unit": "sec",
+     "sec": 30,
+     "note": ""
+    }
+   ],
+   "match": "light|leggera"
+  },
+  "casa": {
+   "title": "Full body casa",
+   "sub": "Manubri, kettlebell, panca, sbarra e TRX · ~55 min",
+   "circuit": false,
+   "ex": [
+    {
+     "name": "Riscaldamento",
+     "unit": "check",
+     "rest": 0,
+     "tgt": "libero",
+     "items": [
+      "10 swing con un kettlebell da 16",
+      "Mobilità di anche e spalle, superman"
+     ]
+    },
+    {
+     "name": "Squat frontale con 2 kettlebell",
+     "sets": 3,
+     "tgt": "8",
+     "rest": 120,
+     "unit": "kg",
+     "peso": "kb",
+     "kg": 32,
+     "note": "Kettlebell in posizione frontale. 3\" in discesa e 1\" di pausa in basso. Quando 3×8 escono pulite con 2 in riserva, sali a 10."
+    },
+    {
+     "name": "Bulgari con manubri (per gamba)",
+     "sets": 2,
+     "tgt": "6–8",
+     "rest": 120,
+     "unit": "kg",
+     "peso": "coppia",
+     "note": "Piede dietro sulla panca, parti dalla sinistra, stesse ripetizioni a destra. Con la coppia da 48 kg a 8 facili: 3\" in discesa e 1\" di pausa in basso."
+    },
+    {
+     "name": "Stacco rumeno con manubri",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "coppia",
+     "note": "Su due gambe, schiena neutra, 2 ripetizioni in riserva. Quando 10 con la coppia da 48 kg diventano facili, passa allo stacco su una gamba."
+    },
+    {
+     "name": "Trazioni alla sbarra",
+     "sets": 2,
+     "tgt": "6–10",
+     "rest": 120,
+     "unit": "kg",
+     "peso": "elastico",
+     "kg": "viola",
+     "note": "Quando fai 2 serie da 10 pulite, passa all'elastico più leggero."
+    },
+    {
+     "name": "Spinte con manubri su panca orizzontale",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "coppia",
+     "ss": true,
+     "note": "In superserie con il band pull-apart."
+    },
+    {
+     "name": "Band pull-apart",
+     "sets": 2,
+     "tgt": "15",
+     "rest": 90,
+     "unit": "reps",
+     "note": "Braccia tese, apri fino al petto, scapole indietro."
+    },
+    {
+     "name": "Rematore al TRX",
+     "sets": 2,
+     "tgt": "10–12",
+     "rest": 75,
+     "unit": "reps",
+     "ss": true,
+     "note": "In superserie con il leg curl al TRX. Più sei inclinato, più è duro."
+    },
+    {
+     "name": "Leg curl al TRX",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 75,
+     "unit": "reps",
+     "note": "Talloni nelle staffe, bacino alto."
+    },
+    {
+     "name": "Rematore con manubrio su panca (per braccio)",
+     "sets": 1,
+     "tgt": "10–12 per braccio",
+     "rest": 60,
+     "unit": "kg",
+     "peso": "braccio",
+     "kg": 16,
+     "note": "Una serie per braccio."
+    },
+    {
+     "name": "Lento avanti con manubri",
+     "sets": 2,
+     "tgt": "8–10",
+     "rest": 90,
+     "unit": "kg",
+     "peso": "coppia",
+     "note": ""
+    },
+    {
+     "name": "Plank",
+     "sets": 2,
+     "tgt": "40–60\"",
+     "rest": 30,
+     "unit": "sec",
+     "sec": 45,
+     "note": "Glutei e addome contratti, bacino in linea: niente schiena incavata."
+    },
+    {
+     "name": "Side plank",
+     "sets": 2,
+     "tgt": "30–40\" per lato",
+     "rest": 30,
+     "unit": "sec",
+     "sec": 35,
+     "note": ""
+    },
+    {
+     "name": "Pallof press",
+     "sets": 2,
+     "tgt": "10 per lato, 2\" a braccia tese",
+     "rest": 30,
+     "unit": "reps",
+     "note": "Elastico all'altezza del petto: il busto non ruota."
+    }
+   ],
+   "match": "casa"
+  },
+  "core": {
+   "title": "Core",
+   "sub": "Circuito da solo, quando serve · 3 giri · ~18 min",
+   "circuit": true,
+   "rounds": 3,
+   "restEx": 30,
+   "restRound": 60,
+   "ex": [
+    {
+     "name": "Dead bug",
+     "tgt": "8 per lato",
+     "unit": "reps"
+    },
+    {
+     "name": "Side plank",
+     "tgt": "30–40\" per lato",
+     "unit": "sec",
+     "sec": 35
+    },
+    {
+     "name": "Bird dog",
+     "tgt": "8 per lato, 2\" di tenuta",
+     "unit": "reps"
+    },
+    {
+     "name": "Plank con tocco alla spalla",
+     "tgt": "10 per lato",
+     "unit": "reps"
+    },
+    {
+     "name": "Pallof press",
+     "tgt": "10 per lato, 2\" a braccia tese",
+     "unit": "reps"
+    },
+    {
+     "name": "Ponte gluteo su una gamba",
+     "tgt": "10 per lato",
+     "unit": "reps"
+    }
+   ],
+   "match": "core"
+  },
+  "kb": {
+   "title": "Kettlebell",
+   "sub": "In montagna · 2 × 16 kg · ~30 min",
+   "circuit": false,
+   "ex": [
+    {
+     "name": "Goblet squat",
+     "sets": 3,
+     "tgt": "10",
+     "rest": 75,
+     "unit": "kg",
+     "peso": "kb",
+     "kgPerSet": true,
+     "kgs": [
+      16,
+      32,
+      32
+     ],
+     "note": "Prima serie con 1 kettlebell, poi con 2."
+    },
+    {
+     "name": "Bulgari con kettlebell (per gamba)",
+     "sets": 2,
+     "tgt": "8",
+     "rest": 75,
+     "unit": "kg",
+     "peso": "kb",
+     "kg": 32,
+     "note": "Parti dalla sinistra."
+    },
+    {
+     "name": "Stacco rumeno su una gamba",
+     "sets": 2,
+     "tgt": "8 per lato",
+     "rest": 75,
+     "unit": "kg",
+     "peso": "kb",
+     "kg": 16
+    },
+    {
+     "name": "Swing",
+     "sets": 3,
+     "tgt": "15",
+     "rest": 60,
+     "unit": "kg",
+     "peso": "kb",
+     "kg": 16
+    },
+    {
+     "name": "Rematore con kettlebell (per braccio)",
+     "sets": 2,
+     "tgt": "10 per lato",
+     "rest": 60,
+     "unit": "kg",
+     "peso": "braccio",
+     "kg": 16
+    }
+   ],
+   "match": "kettlebell"
+  }
+ },
+ "progressi": [
+  {
+   "nome": "Pressa",
+   "nomi": [
+    "Pressa"
+   ],
+   "rel": 3,
+   "why": "La forza di spinta che usi sul pedale in salita.",
+   "tgt": 120,
+   "lab": "kg macchina"
+  },
+  {
+   "nome": "Bulgari",
+   "nomi": [
+    "Bulgari (per gamba)",
+    "Bulgari con manubri (per gamba)",
+    "Bulgari con kettlebell (per gamba)"
+   ],
+   "rel": 3,
+   "why": "Una gamba alla volta, come in pedalata: forza e stabilità del bacino.",
+   "tgt": 40,
+   "lab": "kg coppia (20 per mano)"
+  },
+  {
+   "nome": "Stacco rumeno",
+   "nomi": [
+    "Stacco rumeno con manubri"
+   ],
+   "rel": 3,
+   "why": "Femorali e schiena: reggono la posizione dopo 7–9 ore di sterrato.",
+   "tgt": 50,
+   "lab": "kg coppia (25 per mano)"
+  },
+  {
+   "nome": "Hip thrust",
+   "nomi": [
+    "Hip thrust"
+   ],
+   "rel": 2,
+   "why": "Glutei, il motore delle rampe ripide da seduto.",
+   "tgt": 60,
+   "lab": "kg macchina, carrello compreso"
+  },
+  {
+   "nome": "Lat machine",
+   "nomi": [
+    "Lat machine",
+    "Lat machine / pulley (alterna)"
+   ],
+   "rel": 2,
+   "why": "Tirata e spalle stabili sul manubrio nelle discese sterrate (circa 0,7 volte il tuo peso).",
+   "tgt": 55,
+   "lab": "kg macchina"
+  },
+  {
+   "nome": "Trazioni",
+   "nomi": [
+    "Trazioni alla sbarra"
+   ],
+   "rel": 2,
+   "why": "Tirata a corpo libero: misura la forza relativa, che sale anche solo calando di peso.",
+   "txt": true,
+   "tgtTxt": "5 pulite senza elastico"
+  },
+  {
+   "nome": "Rematore",
+   "nomi": [
+    "Rematore con manubrio su panca (per braccio)",
+    "Rematore alla panca",
+    "Rematore con kettlebell (per braccio)"
+   ],
+   "rel": 2,
+   "why": "Dorsali e postura: contro la gobba da ore in bici.",
+   "tgt": 22,
+   "lab": "kg per braccio"
+  },
+  {
+   "nome": "Side plank",
+   "nomi": [
+    "Side plank"
+   ],
+   "rel": 2,
+   "why": "Core laterale: il bacino resta fermo quando la bici sobbalza.",
+   "tgt": 60,
+   "sec": true
+  },
+  {
+   "nome": "Isometria in panca romana",
+   "nomi": [
+    "Isometria in panca romana"
+   ],
+   "rel": 2,
+   "why": "Lombari: è la zona che cede per prima nei lunghi.",
+   "tgt": 60,
+   "sec": true
+  },
+  {
+   "nome": "Squat al bilanciere",
+   "nomi": [
+    "Squat al bilanciere"
+   ],
+   "rel": 1,
+   "why": "Avvicinamento e tecnica: non serve spingerlo.",
+   "tgt": 60,
+   "lab": "kg bilanciere"
+  },
+  {
+   "nome": "Squat con kettlebell",
+   "nomi": [
+    "Goblet squat",
+    "Squat frontale con 2 kettlebell"
+   ],
+   "rel": 1,
+   "why": "La versione di casa della pressa: con 32 kg si progredisce su ripetizioni e tempo, non sul peso.",
+   "tgt": 32,
+   "lab": "kg kettlebell"
+  },
+  {
+   "nome": "ROW",
+   "nomi": [
+    "ROW",
+    "Pulley basso (rematore seduto)"
+   ],
+   "rel": 2,
+   "why": "Tirata orizzontale: dorsali e scapole contro la postura incurvata da sella.",
+   "tgt": 55,
+   "lab": "kg macchina"
+  },
+  {
+   "nome": "Spinte su panca",
+   "nomi": [
+    "Spinte con manubri su panca orizzontale",
+    "Spinte con manubri su panca",
+    "Spinte orizzontali"
+   ],
+   "rel": 1,
+   "why": "Equilibrio della parte alta, ossa e postura.",
+   "tgt": 40,
+   "lab": "kg coppia"
+  },
+  {
+   "nome": "Lento avanti",
+   "nomi": [
+    "Lento avanti con manubri",
+    "Spinte verticali"
+   ],
+   "rel": 1,
+   "why": "Spalle sane: niente di più.",
+   "tgt": 24,
+   "lab": "kg coppia"
+  }
+ ]
+}
