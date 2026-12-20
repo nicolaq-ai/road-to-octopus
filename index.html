@@ -203,6 +203,11 @@ body.mese .wrap{max-width:1180px}
 .pl{font-size:11px;font-weight:600;color:var(--deep2);background:color-mix(in srgb,var(--deep2) 14%,transparent);border-radius:99px;padding:1px 7px;margin-left:4px}
 @media(prefers-reduced-motion:no-preference){.meter i{transition:width .5s}.tab{transition:background .2s,color .2s}}
 
+.pr{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.pr .st{display:inline-flex;align-items:center;gap:8px;font:700 20px var(--hd)}
+.pr .st i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.pr ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}.pr li{margin:3px 0}
+
 .zseg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
 .zb{display:grid;grid-template-columns:4.2em minmax(0,1fr) 7.2em;gap:8px;align-items:center;padding:5px 0;font-size:14px;font-variant-numeric:tabular-nums}
 .zb .t{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.zb .t i{display:block;height:100%;background:var(--zc2);border-radius:0 4px 4px 0}
@@ -244,6 +249,7 @@ body.mese .wrap{max-width:1180px}
     <div class="tg"><span>Malessere</span><div class="seg" role="group" aria-label="Malessere"><button type="button" id="inMal0" data-k="mal" data-v="0" aria-pressed="true">No</button><button type="button" id="inMal1" data-k="mal" data-v="1" aria-pressed="false">Sì</button></div></div>
     <div class="tg"><span>Malattia</span><div class="seg" role="group" aria-label="Malattia"><button type="button" id="inSick0" data-k="sick" data-v="0" aria-pressed="true">No</button><button type="button" id="inSick1" data-k="sick" data-v="1" aria-pressed="false">Sì</button></div></div>
     <div class="ctrl"><button class="btn pri" id="inSave" type="button">Salva su Intervals</button><span class="lab" id="inMsg"></span></div>
+    <div class="pr" id="pront" hidden></div>
   </div>
   <div class="row2">
     <div class="card"><h2>Mattino</h2>
@@ -426,7 +432,7 @@ function drawRoad() {
 /* ---------- parsing ---------- */
 const P = {
   eventi: (a) => {
-    const all = (Array.isArray(a) ? a : []).map((e) => ({ cat: e.category || '', data: String(e.start_date_local || '').slice(0, 10), tipo: e.type || '', nome: e.name || '', min: e.moving_time ? e.moving_time / 60 : null, tss: e.icu_training_load ?? null, descr: String(e.description || ''), tags: e.tags || [], fine: String(e.end_date_local || '').slice(0, 10) }));
+    const all = (Array.isArray(a) ? a : []).map((e) => ({ id: e.id ?? null, cat: e.category || '', data: String(e.start_date_local || '').slice(0, 10), tipo: e.type || '', nome: e.name || '', min: e.moving_time ? e.moving_time / 60 : null, tss: e.icu_training_load ?? null, descr: String(e.description || ''), tags: e.tags || [], fine: String(e.end_date_local || '').slice(0, 10) }));
     D.note = all.filter((e) => e.cat === 'NOTE'); D.sick = all.filter((e) => e.cat === 'SICK' || e.cat === 'INJURED');
     return all.filter((e) => e.cat === 'WORKOUT');
   },
@@ -844,7 +850,98 @@ function renderCarico() {
   $('lgSub').textContent = `ore consigliate · ${gg}`;
   $('lgTab').innerHTML = '<tr><td>Settimana</td><td>TSS</td><td>Ore bici</td></tr>' + l.chk.map((c) => `<tr><td>${dIt(c.L)} – ${dIt(c.F)}</td><td>${Math.round(c.tot)}</td><td>${c.ore ? hm(c.ore * 60) : '—'}</td></tr>`).join('');
 }
-function renderAll() { if (!RT) return; try { prefill(); } catch (e) { console.error(e); } try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } try { renderPiano(); } catch (e) { console.error(e); } try { renderZone(); } catch (e) { console.error(e); } }
+function renderAll() { if (!RT) return; try { prefill(); } catch (e) { console.error(e); } try { prOggi(); } catch (e) { console.error(e); } try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } try { renderPiano(); } catch (e) { console.error(e); } try { renderZone(); } catch (e) { console.error(e); } }
+
+async function evEdit(id, up) { const b = { name: up.name, description: up.description }; if (up.type === 'Note') { b.category = 'NOTE'; } await api('/events/' + id, null, { method: 'PUT', body: b }); }
+
+/* ---------- prontezza del mattino: semaforo (mattino + carico) e seduta di oggi alleggerita ---------- */
+const PR_COL = { via: 'var(--ok)', facile: 'var(--warn)', riposo: 'var(--bad)' };
+const PR_NOME = { via: 'Via libera', facile: 'Solo facile', riposo: 'Riposo' };
+const PR_RANK = { via: 0, facile: 1, riposo: 2 };
+const mediana = (v) => { const s = [...v].sort((a, b) => a - b), k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; };
+function prontezza(hrv, rhr, sick) {
+  const prev = (D.well || []).filter((x) => x.data < OGGI);
+  const hv = prev.filter((x) => x.hrv != null).slice(-7).map((x) => +x.hrv), rv = prev.filter((x) => x.rhr != null).slice(-7).map((x) => +x.rhr);
+  const nH = hv.length >= 3 ? mediana(hv) : null, nR = rv.length >= 3 ? mediana(rv) : 53;
+  let m = 'via'; const perche = [];
+  if (sick) { m = 'riposo'; perche.push('malattia'); }
+  if (rhr != null && rhr >= nR + 5) { m = 'riposo'; perche.push(`FC ${rhr} ≥ norma ${n1(nR)} + 5`); }
+  if (hrv != null && nH && hrv <= 0.75 * nH) { m = 'riposo'; perche.push(`HRV ${n1(hrv)} ≤ 75% della norma ${n1(nH)}`); }
+  if (m === 'via') {
+    if (rhr != null && rhr >= nR + 3) { m = 'facile'; perche.push(`FC ${rhr} ≥ norma ${n1(nR)} + 3`); }
+    if (hrv != null && nH && hrv <= 0.9 * nH) { m = 'facile'; perche.push(`HRV ${n1(hrv)} ≤ 90% della norma ${n1(nH)}`); }
+  }
+  const fit = (D.fit || []).filter((r) => r.data <= OGGI && r.ctl != null);
+  const oggi = fit[fit.length - 1];
+  const ctlA = (d) => { const r = fit.filter((x) => x.data <= d); return r.length ? r[r.length - 1].ctl : null; };
+  let c = 'verde', tsb = null, r7 = null, r28 = null; const percheC = [];
+  if (oggi) {
+    tsb = oggi.tsb ?? oggi.ctl - oggi.atl; const c7 = ctlA(add(oggi.data, -7)), c28 = ctlA(add(oggi.data, -28));
+    r7 = c7 != null ? oggi.ctl - c7 : null; r28 = c28 != null ? oggi.ctl - c28 : null;
+    if (tsb <= -30 || (r7 != null && r7 >= 7)) { c = 'rosso'; percheC.push(tsb <= -30 ? `TSB ${Math.round(tsb)}` : `rampa7 +${n1(r7)}`); }
+    else if (tsb <= -20 || (r7 != null && r7 >= 5) || (r28 != null && r28 >= 10)) { c = 'giallo'; percheC.push(tsb <= -20 ? `TSB ${Math.round(tsb)}` : r7 != null && r7 >= 5 ? `rampa7 +${n1(r7)}` : `rampa28 +${n1(r28)}`); }
+  }
+  const dalCarico = c === 'rosso' ? 'riposo' : c === 'giallo' ? 'facile' : 'via';
+  const fin = PR_RANK[dalCarico] > PR_RANK[m] ? dalCarico : m;
+  return { fin, m, c, nH, nR, tsb, r7, r28, perche, percheC, caricoDecide: PR_RANK[dalCarico] > PR_RANK[m], sick: !!sick };
+}
+const PR_Z2 = (min) => `Warmup\n- 5m 55% intensity=warmup\n\nMain Set 1x\n- ${min - 10}m ${min > 60 ? 63 : 64}% intensity=interval\n\nCooldown\n- 5m 50% intensity=cooldown`;
+const prPct = (d) => Math.max(0, ...String(d || '').split('\n').filter((l) => /intensity=interval/.test(l)).map((l) => +((l.match(/(\d+)(?:-\d+)?%/) || [])[1] || 0)));
+const prSteps = (d) => { const i = String(d || '').search(/^(Warmup|Main Set|Cooldown)/m); return i >= 0 ? String(d).slice(i) : ''; };
+function prPiano(R) {
+  const out = [];
+  const motivo = `Prontezza ${OGGI}: ${PR_NOME[R.fin].toLowerCase()} — ` + [...R.perche, ...(R.c !== 'verde' ? [`carico ${R.c} (${R.percheC.join(', ')})`] : [])].join('; ') + '.';
+  for (const e of (D.eventi || []).filter((x) => x.data === OGGI && x.id != null)) {
+    if (/^Prontezza \d{4}-/m.test(e.descr)) { out.push({ e, salta: 'già adattata' }); continue; }
+    if (/test ftp|ftp test/i.test(e.nome + ' ' + (e.tags || []).join(' '))) { out.push({ e, salta: 'test FTP: non lo tocco, spostalo al primo giorno con via libera' }); continue; }
+    const bici = /Ride/.test(e.tipo), forza = /forza\s*[ab]/i.test(e.nome), leggero = /upper|\bcore\b/i.test(e.nome) && !forza;
+    if (R.fin === 'riposo') {
+      if (leggero && !R.sick && !(R.caricoDecide && R.c === 'rosso')) continue;
+      if (bici || forza || (leggero)) out.push({ e, up: { name: 'Riposo (prontezza)', type: 'Note', description: `${motivo}\nEra: ${e.nome}.` }, cosa: `${e.nome} → riposo` });
+      continue;
+    }
+    if (R.fin !== 'facile') continue;
+    if (bici) {
+      const min = Math.round(e.min || 0), lungo = /lungo/i.test(e.nome) || min >= 150, qual = prPct(e.descr) >= 76;
+      if (lungo) { if (min > 120) out.push({ e, up: { name: "Lungo Z2 2h (prontezza)", description: `${motivo}\n\n${PR_Z2(120)}` }, cosa: `${e.nome} → lungo in Z2 bassa di 2h` }); }
+      else if (qual || min > 60) out.push({ e, up: { name: "Z2 60' (prontezza)", description: `${motivo}\n\n${PR_Z2(60)}` }, cosa: `${e.nome} → Z2 60' al 64%` });
+    } else if (forza && !/leggera/i.test(e.descr)) {
+      out.push({ e, up: { name: e.nome, description: `${motivo}\nVersione leggera: 2 serie per esercizio, carichi ridotti di circa il 30%, 3 ripetizioni in riserva, niente cedimento.` }, cosa: `${e.nome} → versione leggera` });
+    }
+  }
+  return out;
+}
+function prDisegna(R, fatte, msg) {
+  const el = $('pront'); if (!el) return;
+  if (!R) { el.hidden = true; return; }
+  const mat = (R.nH ? `HRV norma ${n1(R.nH)}` : 'HRV: norma non ancora disponibile') + ` · FC norma ${n1(R.nR)}`;
+  const car = R.tsb != null ? `TSB ${Math.round(R.tsb)}` + (R.r7 != null ? ` · rampa7 ${R.r7 >= 0 ? '+' : ''}${n1(R.r7)}` : '') + (R.r28 != null ? ` · rampa28 ${R.r28 >= 0 ? '+' : ''}${n1(R.r28)}` : '') : 'carico non disponibile';
+  let h = `<div class="st"><i style="background:${PR_COL[R.fin]}"></i>${PR_NOME[R.fin]}</div>`
+    + `<div class="lab">Mattino: ${PR_NOME[R.m].toLowerCase()}${R.perche.length ? ' (' + esc(R.perche.join('; ')) + ')' : ''} · ${mat}</div>`
+    + `<div class="lab">Carico: ${R.c} · ${car}</div>`;
+  if (fatte && fatte.length) h += `<ul>${fatte.map((x) => `<li>${esc(x.salta ? `${x.e.nome}: ${x.salta}` : x.ok ? x.cosa : `${x.cosa}: non riuscita (${x.err})`)}</li>`).join('')}</ul>`;
+  else if (R.fin !== 'via' && fatte) h += `<div class="lab">Niente da cambiare nella seduta di oggi.</div>`;
+  if (msg) h += `<div class="lab">${esc(msg)}</div>`;
+  el.innerHTML = h; el.hidden = false;
+}
+async function prApplica(R) {
+  const piano = prPiano(R);
+  for (const x of piano) {
+    if (!x.up) continue;
+    try {
+      await evEdit(x.e.id, x.up); x.ok = true;
+      if (x.up.type === 'Note') { D.eventi = D.eventi.filter((e) => e !== x.e); (D.note = D.note || []).push({ ...x.e, cat: 'NOTE', tipo: 'Note', nome: x.up.name, descr: x.up.description }); }
+      else { x.e.nome = x.up.name; x.e.descr = x.up.description; }
+    } catch (e) { x.err = e?.message || e?.code || 'errore'; }
+  }
+  return piano;
+}
+function prOggi() {
+  const r = (D.well || []).find((x) => x.data === OGGI && (x.hrv != null || x.rhr != null));
+  if (!r || !D.fit) { prDisegna(null); return; }
+  if ($('pront').dataset.fatto === OGGI) return;
+  prDisegna(prontezza(r.hrv, r.rhr, r.sick));
+}
 
 
 /* ---------- zone: distribuzione per zona e nel tempo, stagione = anno solare ---------- */
@@ -980,6 +1077,7 @@ $('inSave').addEventListener('click', async () => {
     D.well = rows.sort((a, b) => (a.data < b.data ? -1 : 1));
     IN.tocco = false; renderAll();
     msg.textContent = 'Salvata alle ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) + '.';
+    try { const R = prontezza(hv, rhr, !!IN.sick); const fatte = await prApplica(R); $('pront').dataset.fatto = OGGI; prDisegna(R, fatte); renderAll(); msg.textContent = 'Salvata alle ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) + '.'; } catch (e) { console.error(e); prDisegna(null); }
   } catch (e) { msg.textContent = 'Non salvata: ' + (e?.message || e?.code || 'errore') + '.'; }
   btn.disabled = false;
 });
