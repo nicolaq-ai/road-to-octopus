@@ -185,8 +185,8 @@ body.mese .wrap{max-width:1180px}
 .ch i{flex:1;min-width:0;border-radius:3px 3px 1px 1px;background:var(--deep2);position:relative}
 .ch i.ok{background:var(--ok)}.ch i.warn{background:var(--warn)}.ch i.bad{background:var(--bad)}.ch i.now{background:var(--acc)}
 .ch i.fut{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--deep2) 55%,transparent)}
-.ch i.race{box-shadow:inset 0 0 0 1.5px #8e44ad}
-.ch i .gr{position:absolute;left:0;right:0;bottom:0;background:#8e44ad;border-radius:inherit}
+.ch i.race{box-shadow:inset 0 0 0 1.5px #b48ae0}
+.ch i .gr{position:absolute;left:0;right:0;bottom:0;background:#b48ae0;border-radius:inherit}
 .ch i .tg{position:absolute;left:0;right:0;border-top:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
 .chx{display:flex;gap:2px;font-size:11.5px;color:var(--mut);margin-top:4px}.chx span{flex:1;min-width:0;overflow:visible;white-space:nowrap}
 .chl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mut);margin-top:10px}.chl span{display:inline-flex;align-items:center;gap:5px}.chl i{width:12px;height:10px;border-radius:2px;display:inline-block}
@@ -243,6 +243,23 @@ background:linear-gradient(180deg,#24506a 0%,#3f7590 26%,#2a5568 44%,#143140 70%
 .alp .pr{border-top-color:rgba(255,255,255,.16)}
 .gfoot{font-size:12px;color:#a9c6cf;margin:12px 2px 0}
 
+/* ---------- stile montagna su tutte le pagine ---------- */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#0c2430;--ink:#eef7f9;--mut:#b9d3dc;--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.08);--card:rgba(10,30,40,.42);
+--sh:0 12px 30px -18px rgba(0,0,0,.6);--sh2:0 0 0 1px rgba(255,255,255,.16)}
+html,body{background:#0c2430}
+main{position:relative;isolation:isolate;background:linear-gradient(180deg,#24506a 0,#3f7590 80px,#2a5568 140px,#143140 270px,#0c2430 430px,#0c2430 100%)}
+main>.scene{position:absolute;left:0;right:0;top:0;height:300px;z-index:-1;pointer-events:none}main>.scene svg{width:100%;height:100%;display:block}
+.card{border-radius:20px;backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15)}
+.card>h2,.card>.wk>h2{font:600 12.5px Barlow,sans-serif !important;letter-spacing:.09em;text-transform:uppercase;color:#c3dce4;margin-bottom:12px}
+.card>.wk>h2{font-size:14px !important}
+.alp{margin:0;padding:4px 0 0;background:none;overflow:visible;isolation:auto}
+@media(min-width:812px){.alp{border-radius:0}}
+.lamp:not(.alp .lamp){box-shadow:none}
+.tip{color:var(--mut)}
+nav.tabs{background:rgba(10,30,40,.62)}
+main{--deep2:#5aa9c2}
+
 .zseg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
 .zb{display:grid;grid-template-columns:4.2em minmax(0,1fr) 7.2em;gap:8px;align-items:center;padding:5px 0;font-size:14px;font-variant-numeric:tabular-nums}
 .zb .t{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.zb .t i{display:block;height:100%;background:var(--zc2);border-radius:0 4px 4px 0}
@@ -264,12 +281,12 @@ background:linear-gradient(180deg,#24506a 0%,#3f7590 26%,#2a5568 44%,#143140 70%
   </div></div>
 </header>
 
-<main><div class="wrap">
+<main><div class="scene" aria-hidden="true"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="glw" cx="78%" cy="8%" r="60%"><stop offset="0" stop-color="#ffb37a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/></radialGradient><linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3c4"/><stop offset="1" stop-color="#4d7489"/></linearGradient><linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6579"/><stop offset="1" stop-color="#22465a"/></linearGradient></defs><rect width="800" height="300" fill="url(#glw)"/><path d="M0 190 L70 150 L120 165 L190 98 L240 130 L300 72 L350 118 L410 86 L470 128 L540 60 L600 110 L660 92 L720 132 L800 104 L800 300 L0 300Z" fill="url(#far)" opacity=".75"/><path d="M190 98 L215 114 L228 108 L240 130 L222 122 L205 126Z M300 72 L322 96 L335 90 L350 118 L330 104 L312 108Z M540 60 L560 82 L574 76 L600 110 L578 96 L556 100Z M410 86 L428 102 L440 98 L452 110 L432 106Z" fill="#eef6f9" opacity=".8"/><path d="M0 230 L90 180 L150 205 L230 160 L300 200 L380 150 L460 196 L520 170 L600 210 L690 168 L800 200 L800 300 L0 300Z" fill="url(#mid)"/><path d="M0 270 L120 238 L230 262 L340 232 L470 264 L600 236 L720 260 L800 246 L800 300 L0 300Z" fill="#163545"/></svg></div><div class="wrap">
 <p class="msg" id="msg" hidden></p>
 
 <section class="view" id="v-oggi">
 <div class="alp">
-  <svg class="mt" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="glw" cx="78%" cy="8%" r="60%"><stop offset="0" stop-color="#ffb37a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/></radialGradient><linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3c4"/><stop offset="1" stop-color="#4d7489"/></linearGradient><linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6579"/><stop offset="1" stop-color="#22465a"/></linearGradient></defs><rect width="800" height="300" fill="url(#glw)"/><path d="M0 190 L70 150 L120 165 L190 98 L240 130 L300 72 L350 118 L410 86 L470 128 L540 60 L600 110 L660 92 L720 132 L800 104 L800 300 L0 300Z" fill="url(#far)" opacity=".75"/><path d="M190 98 L215 114 L228 108 L240 130 L222 122 L205 126Z M300 72 L322 96 L335 90 L350 118 L330 104 L312 108Z M540 60 L560 82 L574 76 L600 110 L578 96 L556 100Z M410 86 L428 102 L440 98 L452 110 L432 106Z" fill="#eef6f9" opacity=".8"/><path d="M0 230 L90 180 L150 205 L230 160 L300 200 L380 150 L460 196 L520 170 L600 210 L690 168 L800 200 L800 300 L0 300Z" fill="url(#mid)"/><path d="M0 270 L120 238 L230 262 L340 232 L470 264 L600 236 L720 260 L800 246 L800 300 L0 300Z" fill="#163545"/></svg>
+  
   <div class="gh"><div class="gd" id="gData">Oggi</div><h2 id="gTit">Carico i dati…</h2><div class="gs" id="gSub"></div></div>
   <div class="gg">
     <div class="gt" id="gPr"><div class="gk">Prontezza <span class="chip" id="gPrChip">—</span></div>
@@ -405,7 +422,7 @@ background:linear-gradient(180deg,#24506a 0%,#3f7590 26%,#2a5568 44%,#143140 70%
 <script>
 {
 let FASI = [], RT = null;
-const COL = ['#7fb7c9', '#4f9bb3', '#e8b84a', '#e58a3a', '#d9662f', '#c0392b', '#8e44ad', '#2e86ab', '#5c7f3a', '#ff5a1f'];
+const COL = ['#7fb7c9', '#4f9bb3', '#e8b84a', '#e58a3a', '#d9662f', '#c0392b', '#b48ae0', '#2e86ab', '#5c7f3a', '#ff5a1f'];
 const MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
 const GG = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
 const $ = (i) => document.getElementById(i);
@@ -814,7 +831,7 @@ function renderTss() {
   const lab = sett.map((L) => { const m = L.slice(0, 7); const sh = m !== prevM && pu(L).getUTCDate() <= 7; prevM = m; return `<span>${sh && (+m.slice(5) % 2 === 1) ? MESI[+m.slice(5) - 1] : ''}</span>`; }).join('');
   const ult = dati.filter((x) => !x.fut && !x.now).slice(-12), med = ult.length ? ult.reduce((s, x) => s + (x.f || 0), 0) / ult.length : 0;
   const ult52 = dati.filter((x) => !x.fut && !x.now), max52 = ult52.reduce((m, x) => ((x.f || 0) > (m.f || 0) ? x : m), {});
-  $('p-chart').innerHTML = `<h2>Settimane: storico e piano</h2><p class="lab" style="margin:0">Media ultime 12 settimane <b>${haAtt ? Math.round(med) : '—'} TSS</b>${max52.L ? ` · settimana più carica dell'ultimo anno <b>${Math.round(max52.f)}</b> (${dIt(max52.L)})` : ''}</p><div class="ch">${bars}</div><div class="chx">${lab}</div><div class="chl"><span><i style="background:var(--deep2)"></i>fatto</span><span><i style="background:var(--ok)"></i>obiettivo centrato</span><span><i style="background:var(--warn)"></i>70–90%</span><span><i style="background:var(--bad)"></i>sotto 70%</span><span><i style="background:var(--acc)"></i>in corso</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--deep2)"></i>piano</span><span><i style="background:#8e44ad"></i>gara</span></div>`;
+  $('p-chart').innerHTML = `<h2>Settimane: storico e piano</h2><p class="lab" style="margin:0">Media ultime 12 settimane <b>${haAtt ? Math.round(med) : '—'} TSS</b>${max52.L ? ` · settimana più carica dell'ultimo anno <b>${Math.round(max52.f)}</b> (${dIt(max52.L)})` : ''}</p><div class="ch">${bars}</div><div class="chx">${lab}</div><div class="chl"><span><i style="background:var(--deep2)"></i>fatto</span><span><i style="background:var(--ok)"></i>obiettivo centrato</span><span><i style="background:var(--warn)"></i>70–90%</span><span><i style="background:var(--bad)"></i>sotto 70%</span><span><i style="background:var(--acc)"></i>in corso</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--deep2)"></i>piano</span><span><i style="background:#b48ae0"></i>gara</span></div>`;
   /* storico per mese, espandibile per settimana */
   const mk = OGGI.slice(0, 7), mesi = [];
   for (let k = '2025-11'; k <= RT.fine.slice(0, 7);) { mesi.push(k); const d = pu(k + '-01'); d.setUTCMonth(d.getUTCMonth() + 1); k = d.toISOString().slice(0, 7); }
@@ -881,7 +898,7 @@ function renderCarico() {
   $('lgSub').textContent = `ore consigliate · ${gg}`;
   $('lgTab').innerHTML = '<tr><td>Settimana</td><td>TSS</td><td>Ore bici</td></tr>' + l.chk.map((c) => `<tr><td>${dIt(c.L)} – ${dIt(c.F)}</td><td>${Math.round(c.tot)}</td><td>${c.ore ? hm(c.ore * 60) : '—'}</td></tr>`).join('');
 }
-function renderAll() { if (!RT) return; try { prefill(); } catch (e) { console.error(e); } try { prOggi(); } catch (e) { console.error(e); } try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } try { renderPiano(); } catch (e) { console.error(e); } try { renderGlass(); } catch (e) { console.error(e); } }
+function renderAll() { if (!RT) return; try { prefill(); } catch (e) { console.error(e); } try { prOggi(); } catch (e) { console.error(e); } try { renderCarico(); } catch (e) { console.error(e); } try { renderOggi(); } catch (e) { console.error(e); } try { renderSett(); } catch (e) { console.error(e); } try { renderObiettivi(); } catch (e) { console.error(e); } try { renderPiano(); } catch (e) { console.error(e); } try { renderGlass(); } catch (e) { console.error(e); } try { renderZone(); } catch (e) { console.error(e); } }
 
 async function evEdit(id, up) { const b = { name: up.name, description: up.description }; if (up.type === 'Note') { b.category = 'NOTE'; } await api('/events/' + id, null, { method: 'PUT', body: b }); }
 
