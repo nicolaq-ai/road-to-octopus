@@ -404,16 +404,17 @@ body.insession .bkbar{display:none}
     </section>
     <section class="card">
       <h3>Claude</h3>
-      <p class="tip">Serve per scrivere a parole cosa hai mangiato e per valutare alimenti nuovi. Crea una chiave su console.anthropic.com (API keys): ogni messaggio costa una frazione di centesimo. La chiave resta solo in questo browser e viene mandata soltanto ad api.anthropic.com.</p>
+      <p class="tip">Serve per scrivere a parole cosa hai mangiato e per valutare alimenti nuovi. Crea una chiave su platform.claude.com, in Settings → API keys → Create key (scegli «Altrove»), e copiala subito: ogni messaggio costa una frazione di centesimo. La chiave resta solo in questo browser e viene mandata soltanto ad api.anthropic.com.</p>
       <form id="fCl">
         <label class="fld">API key di Claude<input id="sCl" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
         <div class="ctrl"><button class="btn pri" type="submit">Salva</button><button class="btn" type="button" id="bClClear">Cancella la chiave</button></div>
       </form>
       <p class="setst" id="clSt"></p>
     </section>
+    <section class="card" id="syncBox"></section>
     <section class="card">
       <h3>I tuoi dati</h3>
-      <p class="tip">Pasti segnati, chat, giorni senza dolci e lista della spesa stanno solo in questo browser. Esporta un backup ogni tanto, e usalo per passare i dati su un altro dispositivo.</p>
+      <p class="tip">Pasti segnati, chat, giorni senza dolci e lista della spesa stanno in questo browser e, se la colleghi, nella sincronizzazione qui sopra. Esporta un backup ogni tanto, e usalo per passare i dati su un altro dispositivo.</p>
       <div class="ctrl">
         <button class="btn" type="button" id="bExp">Esporta backup</button>
         <label class="btn" style="display:inline-flex;align-items:center">Importa backup<input type="file" id="fImp" accept="application/json,.json" hidden></label>
@@ -462,6 +463,7 @@ body.insession .bkbar{display:none}
   <button class="tab" data-v="spesa"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>Spesa</button>
   <button class="tab" data-v="andamento"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Andamento</button>
 </nav>
+<script src="sync.js"></script>
 <script>
 /* ---------- archivio locale: stessa forma del database delle app originali, ma nel browser ---------- */
 const LS = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
@@ -472,7 +474,7 @@ const LocalDB = (() => {
   const K = 'pp.db';
   let mem = null;
   const load = () => { if (!mem) { try { mem = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { mem = {}; } } return mem; };
-  const save = () => { try { localStorage.setItem(K, JSON.stringify(mem)); } catch (e) { throw e; } };
+  const save = () => { localStorage.setItem(K, JSON.stringify(mem)); if (typeof Sync !== 'undefined') Sync.changed(); };
   const clone = (v) => JSON.parse(JSON.stringify(v));
   const defaults = {};
   // il piano pasti viene da dieta.json, con gli alimenti nuovi che hai segnato come comprati
@@ -529,7 +531,8 @@ const LocalDB = (() => {
       .then((j) => { DIETA = j; defaults['config/candidati'] = { items: j.candidati || [] }; return api; });
     return readyP;
   }
-  const api = { doc, collection, ready, all: () => clone(load()), merge(o) { Object.assign(load(), clone(o)); save(); } };
+  const api = { doc, collection, ready, all: () => clone(load()), merge(o) { Object.assign(load(), clone(o)); save(); },
+    raw: () => clone(load()), replace(o) { mem = clone(o); localStorage.setItem(K, JSON.stringify(mem)); } };
   return api;
 })();
 
@@ -730,6 +733,17 @@ document.getElementById('fImp').addEventListener('change', async (e) => {
   } catch (err) { st.className = 'setst bad'; st.textContent = 'Questo file non è un backup di Pasti.'; }
   e.target.value = '';
 });
+
+/* ---------- sincronizzazione con l'altro dispositivo ---------- */
+{
+  let pending = false;
+  const busy = () => { const a = document.activeElement; return (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || (() => false)(); };
+  const reloadNow = () => { if (busy()) { pending = true; return; } location.reload(); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && pending) { pending = false; reloadNow(); } });
+  document.addEventListener('focusout', () => { if (pending) setTimeout(() => { if (pending && !busy()) location.reload(); }, 1500); });
+  Sync.attach({ file: 'pasti.json', get: () => LocalDB.raw(), set: (o) => LocalDB.replace(o), exclude: (p) => p.startsWith('gym/'), onRemote: reloadNow });
+  syncPanel('syncBox');
+}
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 

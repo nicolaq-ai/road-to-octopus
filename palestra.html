@@ -437,16 +437,17 @@ body.insession .bkbar{display:none}
     </section>
     <section class="card">
       <h3>Claude</h3>
-      <p class="tip">Serve per il Coach: analisi delle sedute e domande. Crea una chiave su console.anthropic.com (API keys): ogni analisi costa pochi centesimi. La chiave resta solo su questo dispositivo e viene mandata soltanto ad api.anthropic.com.</p>
+      <p class="tip">Serve per il Coach: analisi delle sedute e domande. Crea una chiave su platform.claude.com, in Settings → API keys → Create key (scegli «Altrove»), e copiala subito: ogni analisi costa pochi centesimi. La chiave resta solo su questo dispositivo e viene mandata soltanto ad api.anthropic.com.</p>
       <form id="fCl">
         <label class="fld">API key di Claude<input id="sCl" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
         <div class="ctrl"><button class="btn pri" type="submit">Salva</button><button class="btn" type="button" id="bClClear">Cancella la chiave</button></div>
       </form>
       <p class="setst" id="clSt"></p>
     </section>
+    <section class="card" id="syncBox"></section>
     <section class="card">
       <h3>I tuoi dati</h3>
-      <p class="tip">Le sedute stanno solo in questo browser. Esporta un backup ogni tanto, e usalo per passare i dati su un altro dispositivo. Puoi importare anche un backup della vecchia app Pasti e palestra: ne prendo solo le sedute.</p>
+      <p class="tip">Le sedute stanno in questo browser e, se la colleghi, nella sincronizzazione qui sopra. Esporta un backup ogni tanto, e usalo per passare i dati su un altro dispositivo. Puoi importare anche un backup della vecchia app Pasti e palestra: ne prendo solo le sedute.</p>
       <div class="ctrl">
         <button class="btn" type="button" id="bExp">Esporta backup</button>
         <label class="btn" style="display:inline-flex;align-items:center">Importa backup<input type="file" id="fImp" accept="application/json,.json" hidden></label>
@@ -470,6 +471,7 @@ body.insession .bkbar{display:none}
   <button class="tab" data-v="coach"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Coach</button>
 </nav>
 
+<script src="sync.js"></script>
 <script>
 "use strict";
 const LS = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
@@ -491,7 +493,7 @@ const LocalDB = (() => {
     }
     return mem;
   };
-  const save = () => { localStorage.setItem(K, JSON.stringify(mem)); };
+  const save = () => { localStorage.setItem(K, JSON.stringify(mem)); if (typeof Sync !== 'undefined') Sync.changed(); };
   const clone = (v) => JSON.parse(JSON.stringify(v));
   const snap = (id, data) => ({ id, exists: data != null, data: () => (data == null ? undefined : clone(data)) });
   function doc(path) {
@@ -518,7 +520,8 @@ const LocalDB = (() => {
     };
     return q;
   }
-  return { doc, collection, all: () => clone(load()), merge(o) { Object.assign(load(), clone(o)); save(); } };
+  return { doc, collection, all: () => clone(load()), merge(o) { Object.assign(load(), clone(o)); save(); },
+    raw: () => clone(load()), replace(o) { mem = clone(o); localStorage.setItem(K, JSON.stringify(mem)); } };
 })();
 
 /* ---------- Intervals.icu: per segnare una seduta non registrata con l'orologio ---------- */
@@ -625,6 +628,17 @@ document.getElementById('fImp').addEventListener('change', async (e) => {
   } catch (err) { st.className = 'setst bad'; st.textContent = 'Questo file non è un backup della palestra.'; }
   e.target.value = '';
 });
+
+/* ---------- sincronizzazione con l'altro dispositivo ---------- */
+{
+  let pending = false;
+  const busy = () => { const a = document.activeElement; return (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || (() => { try { return !!localStorage.getItem('gymlog-bozza'); } catch (e) { return false; } })(); };
+  const reloadNow = () => { if (busy()) { pending = true; return; } location.reload(); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && pending) { pending = false; reloadNow(); } });
+  document.addEventListener('focusout', () => { if (pending) setTimeout(() => { if (pending && !busy()) location.reload(); }, 1500); });
+  Sync.attach({ file: 'palestra.json', get: () => LocalDB.raw(), set: (o) => LocalDB.replace(o), exclude: (p) => p === 'gym/bozza', onRemote: reloadNow });
+  syncPanel('syncBox');
+}
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>

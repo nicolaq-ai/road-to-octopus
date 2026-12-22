@@ -37,3 +37,7 @@ Le sedute restano nel browser (backup dalle impostazioni; si può importare anch
 ## Backup
 
 Pasti e Palestra tengono i dati nel browser. Se l'ultimo backup ha più di 7 giorni, in alto compare una striscia rossa "Eseguire backup": toccandola si apre Condividi, e con "Salva in File" il backup va in iCloud Drive. Per ripristinarlo: ⚙ → Importa backup.
+
+### Sincronizzazione tra dispositivi
+
+Pasti e Palestra possono tenere i dati anche in un repository GitHub **privato** (per esempio `octopus-dati`), così iPhone e computer restano allineati. In ⚙ → Sincronizzazione si inseriscono il nome del repository e un token GitHub *fine-grained* limitato a quel repository (Contents: Read and write). Ogni app scrive il suo file (`pasti.json`, `palestra.json`); per ogni dato vince la modifica più recente. Il token resta nel browser. Il codice è in `sync.js`.
