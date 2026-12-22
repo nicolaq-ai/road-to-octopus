@@ -260,6 +260,40 @@ main>.scene{position:absolute;left:0;right:0;top:0;height:300px;z-index:-1;point
 nav.tabs{background:rgba(10,30,40,.62)}
 main{--deep2:#5aa9c2}
 
+/* ---------- stile Mac: vetro, trasparenza, lucido ---------- */
+:root{--hd:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',system-ui,sans-serif;--card:rgba(255,255,255,.07);--soft:rgba(255,255,255,.08);--line:rgba(255,255,255,.12)}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;font-size:15.5px;letter-spacing:-.005em}
+h1,h2,h3,.big,.gbig,.ring b,.cd b,.g3 b,.kv span:last-child,.ses b{letter-spacing:-.025em;font-weight:700}
+.scene{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90% 50% at 80% 8%,rgba(255,170,110,.38),transparent 60%),linear-gradient(180deg,#183f55 0%,#3a7391 34%,#2d5d74 52%,#112f3d 78%,#0a2230 100%)}
+.scene svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:64vh;display:block}
+main{background:none;isolation:auto}
+body{background:transparent}
+.hero{background:radial-gradient(120% 90% at 85% 0%,rgba(255,138,61,.28),transparent 55%),linear-gradient(180deg,rgba(7,30,40,.82) 0%,rgba(10,44,56,.45) 70%,rgba(10,44,56,0) 100%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card,.gt{background:linear-gradient(155deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.06) 38%,rgba(255,255,255,.03) 100%),rgba(9,30,42,.26);
+border:1px solid rgba(255,255,255,.2);border-radius:22px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.05),0 18px 40px -20px rgba(0,10,20,.65),0 2px 8px -4px rgba(0,10,20,.35);
+backdrop-filter:blur(28px) saturate(1.7);-webkit-backdrop-filter:blur(28px) saturate(1.7)}
+.gt .ses,.card .ses,.gv{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.card .ses,.gt .ses{border-left:3px solid var(--acc)}
+.cd div{background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
+.chip,.pill{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.btn{border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 3px rgba(0,0,0,.25);color:#fff}
+.btn.pri{background:linear-gradient(180deg,#ff8f5a 0%,#ff5a1f 55%,#f04a12 100%);border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px -6px rgba(255,90,31,.7)}
+.fm input,.cf textarea{background:rgba(255,255,255,.09) !important;border:1px solid rgba(255,255,255,.18) !important;box-shadow:inset 0 1px 2px rgba(0,0,0,.25);color:#fff}
+.fm input:focus,.cf textarea:focus{outline:none;border-color:rgba(120,190,255,.7) !important;box-shadow:0 0 0 3px rgba(90,170,255,.35)}
+.seg{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:2px}
+.seg button{border-radius:8px}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.18));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 3px rgba(0,0,0,.3)}
+.seg button[data-v="1"][aria-pressed=true]{background:linear-gradient(180deg,#ff8178,var(--bad))}
+nav.tabs{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08)),rgba(10,30,42,.35);border:1px solid rgba(255,255,255,.24);border-radius:26px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 40px -14px rgba(0,0,0,.6);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8)}
+.tab{color:rgba(238,247,249,.72);border-radius:18px}
+.tab[aria-current=page]{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.16));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px -4px rgba(0,0,0,.4)}
+.tab[aria-current=page] svg{stroke:var(--acc2)}
+.days li.today{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.hero h1{font-size:clamp(28px,7.4vw,46px)}
+.gh h2,.hero h1{text-shadow:0 2px 24px rgba(0,20,30,.5)}
+
 .zseg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
 .zb{display:grid;grid-template-columns:4.2em minmax(0,1fr) 7.2em;gap:8px;align-items:center;padding:5px 0;font-size:14px;font-variant-numeric:tabular-nums}
 .zb .t{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.zb .t i{display:block;height:100%;background:var(--zc2);border-radius:0 4px 4px 0}
@@ -270,6 +304,7 @@ main{--deep2:#5aa9c2}
 </style>
 </head>
 <body>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="glw" cx="78%" cy="8%" r="60%"><stop offset="0" stop-color="#ffb37a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/></radialGradient><linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3c4"/><stop offset="1" stop-color="#4d7489"/></linearGradient><linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6579"/><stop offset="1" stop-color="#22465a"/></linearGradient></defs><path d="M0 190 L70 150 L120 165 L190 98 L240 130 L300 72 L350 118 L410 86 L470 128 L540 60 L600 110 L660 92 L720 132 L800 104 L800 300 L0 300Z" fill="url(#far)" opacity=".75"/><path d="M190 98 L215 114 L228 108 L240 130 L222 122 L205 126Z M300 72 L322 96 L335 90 L350 118 L330 104 L312 108Z M540 60 L560 82 L574 76 L600 110 L578 96 L556 100Z M410 86 L428 102 L440 98 L452 110 L432 106Z" fill="#eef6f9" opacity=".8"/><path d="M0 230 L90 180 L150 205 L230 160 L300 200 L380 150 L460 196 L520 170 L600 210 L690 168 L800 200 L800 300 L0 300Z" fill="url(#mid)"/><path d="M0 270 L120 238 L230 262 L340 232 L470 264 L600 236 L720 260 L800 246 L800 300 L0 300Z" fill="#163545"/></svg></div>
 <header class="hero"><div class="wrap">
   <div class="top"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16L9.4 8.8 12.6 16ZM9.4 8.8h6.4L12.6 16M15.8 8.8l2.7 7.2M15.8 8.8L15 6h2.4M7.6 6.6h3.4"/></svg></div><div><h1>Road to Octopus</h1>
   <p id="faseRiga">Fase attuale: —</p></div><button class="gear" id="bSet" aria-label="Impostazioni">⚙</button></div>
@@ -281,7 +316,7 @@ main{--deep2:#5aa9c2}
   </div></div>
 </header>
 
-<main><div class="scene" aria-hidden="true"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="glw" cx="78%" cy="8%" r="60%"><stop offset="0" stop-color="#ffb37a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/></radialGradient><linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3c4"/><stop offset="1" stop-color="#4d7489"/></linearGradient><linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6579"/><stop offset="1" stop-color="#22465a"/></linearGradient></defs><rect width="800" height="300" fill="url(#glw)"/><path d="M0 190 L70 150 L120 165 L190 98 L240 130 L300 72 L350 118 L410 86 L470 128 L540 60 L600 110 L660 92 L720 132 L800 104 L800 300 L0 300Z" fill="url(#far)" opacity=".75"/><path d="M190 98 L215 114 L228 108 L240 130 L222 122 L205 126Z M300 72 L322 96 L335 90 L350 118 L330 104 L312 108Z M540 60 L560 82 L574 76 L600 110 L578 96 L556 100Z M410 86 L428 102 L440 98 L452 110 L432 106Z" fill="#eef6f9" opacity=".8"/><path d="M0 230 L90 180 L150 205 L230 160 L300 200 L380 150 L460 196 L520 170 L600 210 L690 168 L800 200 L800 300 L0 300Z" fill="url(#mid)"/><path d="M0 270 L120 238 L230 262 L340 232 L470 264 L600 236 L720 260 L800 246 L800 300 L0 300Z" fill="#163545"/></svg></div><div class="wrap">
+<main><div class="wrap">
 <p class="msg" id="msg" hidden></p>
 
 <section class="view" id="v-oggi">
@@ -945,7 +980,7 @@ function prPiano(R) {
     const bici = /Ride/.test(e.tipo), forza = /forza\s*[ab]/i.test(e.nome), leggero = /upper|\bcore\b/i.test(e.nome) && !forza;
     if (R.fin === 'riposo') {
       if (leggero && !R.sick && !(R.caricoDecide && R.c === 'rosso')) continue;
-      if (bici || forza || (leggero)) out.push({ e, up: { name: 'Riposo (prontezza)', type: 'Note', description: `${motivo}\nEra: ${e.nome}.` }, cosa: `${e.nome} → riposo` });
+      if (bici || forza || (leggero)) out.push({ e, up: { name: `${e.nome} · saltata per prontezza`, description: `${motivo}\nSeduta saltata oggi per prontezza: resta in calendario per traccia.` + (e.descr ? `\n\n${e.descr}` : '') }, cosa: `${e.nome} → saltata oggi, resta in calendario` });
       continue;
     }
     if (R.fin !== 'facile') continue;
