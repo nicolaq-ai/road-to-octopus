@@ -316,6 +316,8 @@ body.insession main{padding-top:0}
 #gym .tpls{display:grid;gap:12px;margin:18px 0 28px}
 #gym .tpl{display:grid;grid-template-columns:12px 1fr auto;gap:14px;align-items:center;text-align:left;padding:16px;min-height:76px;border-radius:16px}
 #gym .tpl .bar{height:100%;min-height:44px;border-radius:6px;background:var(--red)}
+#gym .tpl.coach{background:linear-gradient(135deg,color-mix(in srgb,#ff5a1f 16%,transparent),transparent 70%);outline:2px solid color-mix(in srgb,#ff5a1f 55%,transparent)}
+#gym .tpl.coach .bar{background:linear-gradient(180deg,#ff8f5a,#ff5a1f)}
 #gym .tpl:nth-child(2) .bar{background:light-dark(#e58e86,#8f3a34)}
 #gym .tpl:nth-child(3) .bar{background:#e0861f}
 #gym .tpl:nth-child(4) .bar{background:var(--blue)}
@@ -983,7 +985,7 @@ const tabOf = () => location.hash === '#progressi' ? 'progressi' : location.hash
 function setTabs() { document.querySelectorAll('nav.tabs .tab').forEach((b) => { if (b.dataset.v === tabOf() && location.hash !== '#impostazioni') b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
 addEventListener('hashchange', () => { if (view === 'preview' && tabOf() !== 'schede') view = 'home'; render(); });
 function renderHome() {
-  const tpls = Object.entries(TPL).map(([k, t]) => '<button type="button" class="tpl" data-a="start" data-k="' + k + '"><span class="bar"></span><span><strong>' + esc(t.title) + '</strong><span class="small mute">' + esc(t.sub) + '</span></span><span class="num" style="font-size:26px">›</span></button>').join('');
+  const tpls = Object.entries(TPL).map(([k, t]) => '<button type="button" class="tpl' + (t.coach ? ' coach' : '') + '" data-a="start" data-k="' + k + '"><span class="bar"></span><span><strong>' + esc(t.title) + '</strong><span class="small mute">' + esc(t.sub) + '</span></span><span class="num" style="font-size:26px">›</span></button>').join('');
   const draft = lsGet(LS_DRAFT);
   const resume = draft && draft.ex ? '<div class="notice">Hai una seduta "' + esc(draft.title) + '" lasciata a metà (' + esc(giorno(draft.start)) + '). <button type="button" data-a="resume" style="margin-left:6px">Riprendi</button></div>' : '';
   let hist = '';
@@ -1345,6 +1347,55 @@ window.GYM = {
   }
 };
 
+
+/* ---------- scheda del coach: arriva dalla seduta di palestra in calendario su Intervals.icu ---------- */
+const LS_COACHTPL = 'pp.coachTpl';
+const PESO_CORPO = /flession|push.?up|plank|trazion|crunch|dead ?bug|bird ?dog|pull.?apart|knee raise|ponte|glute bridge|superman|hollow|mountain climber|burpee/i;
+function schedaDa(ev) {
+  const d = String(ev.description || ''), i = d.search(/^Scheda del coach/m);
+  if (i < 0) return null;
+  const ex = [];
+  for (const l of d.slice(i).split('\n').slice(1)) {
+    const m = l.match(/^\s*-\s*(.+)$/);
+    if (!m) { if (ex.length) break; continue; }
+    const p = m[1].split(/\s+·\s+/), name = p[0].trim();
+    const sr = (p[1] || '').match(/^(\d+)\s*[×x]\s*(.+)$/);
+    const sets = sr ? +sr[1] : 1, tgt = (sr ? sr[2] : p[1] || '').trim();
+    const rr = (String(p[2] || '').match(/(\d+)\s*["”″s]/) || [])[1];
+    const e = { name, sets, tgt, rest: rr ? +rr : 90, note: p.slice(3).join(' · ') };
+    if (/["”″]|sec/i.test(tgt)) { e.unit = 'sec'; e.sec = +((tgt.match(/\d+/g) || [30]).slice(-1)[0]); }
+    else if (PESO_CORPO.test(name)) e.unit = 'reps';
+    else { e.unit = 'kg'; if (/manubri/i.test(name)) e.peso = 'coppia'; }
+    ex.push(e);
+  }
+  if (!ex.length) return null;
+  const data = String(ev.start_date_local || '').slice(0, 10), oggi = iso(new Date());
+  const quando = data === oggi ? 'per oggi' : 'per ' + new Date(data + 'T12:00:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'short' });
+  return { title: String(ev.name || 'Scheda del coach').replace(/\s*\(coach\)\s*$/i, ''), sub: 'Dal coach ' + quando + ' · ' + ex.length + ' esercizi · ' + ex.map((e) => e.name).join(', '), circuit: false, coach: true, data,
+    ex: [{ name: 'Riscaldamento', unit: 'check', rest: 0, tgt: '5 min', items: ['5 minuti di mobilità di anche e spalle', 'Una serie leggera del primo esercizio'] }].concat(ex) };
+}
+function coachTplMetti(t) {
+  const resto = Object.fromEntries(Object.entries(TPL).filter(([k]) => k !== 'coach'));
+  TPL = t ? Object.assign({ coach: t }, resto) : resto;
+}
+function coachTplLocale() {
+  const t = lsGet(LS_COACHTPL), d = lsGet(LS_DRAFT);
+  if (t && t.data < iso(new Date()) && !(d && d.tpl === 'coach')) { lsDel(LS_COACHTPL); return; }
+  if (t) coachTplMetti(t);
+}
+async function coachTplCarica() {
+  if (!ICU.has()) return false;
+  try {
+    const oggi = iso(new Date()), fino = iso(new Date(Date.now() + 2 * 86400000));
+    const evs = await ICU.call('/events?oldest=' + oggi + '&newest=' + fino);
+    const ev = (evs || []).filter((e) => e.category === 'WORKOUT' && /Weight/i.test(e.type || '') && /^Scheda del coach/m.test(e.description || ''))
+      .sort((a, b) => (a.start_date_local < b.start_date_local ? -1 : 1))[0];
+    const t = ev ? schedaDa(ev) : null;
+    if (!t) return false;
+    lsSet(LS_COACHTPL, t); coachTplMetti(t); return true;
+  } catch (e) { console.error(e); return false; }
+}
+
 /* ---------- avvio: schede da palestra.json, storico in questo browser ---------- */
 (async () => {
   coll = LocalDB.collection('gym');
@@ -1353,6 +1404,7 @@ window.GYM = {
     if (!r.ok) throw new Error('palestra');
     const j = await r.json();
     TPL = j.schede || {}; PROG = j.progressi || [];
+    coachTplLocale();
   } catch (e) { showNotice('Non riesco a leggere palestra.json: controlla la connessione e riapri l\'app.'); }
   try {
     const snap = await coll.orderBy('start', 'desc').limit(1000).get();
@@ -1370,6 +1422,7 @@ window.GYM = {
   const m = location.hash.match(/^#scheda=(.+)$/);
   if (m && !session && TPL[decodeURIComponent(m[1])]) { previewKey = decodeURIComponent(m[1]); view = 'preview'; try { window.history.replaceState(null, '', location.pathname); } catch (e) {} render(); }
   heroStats();
+  coachTplCarica().then((ok) => { if (ok && view === 'home' && !session) render(); });
 })();
 }
 </script>
