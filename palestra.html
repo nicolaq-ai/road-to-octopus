@@ -325,6 +325,12 @@ body.insession main{padding-top:0}
 #gym .liblist{display:grid;gap:6px}
 #gym .libex{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;min-height:56px}
 #gym .libex .ck{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;opacity:.6;font-weight:700}
+#gym .libpick{border:2px dashed color-mix(in srgb,var(--blue) 60%,transparent)}
+#gym .libex.fatto{opacity:.6}
+#gym .libpick .liblist{grid-template-columns:1fr 1fr}
+#gym .libpick .libex{grid-template-columns:22px 1fr;gap:8px;padding:8px 10px;min-height:48px;font-size:15px}
+#gym .libpick .libex .ck{width:22px;height:22px;font-size:13px}
+#gym .libpick .libex .small{display:none}
 #gym .libex.on{outline:2px solid var(--blue)}#gym .libex.on .ck{background:var(--blue);border-color:var(--blue);color:#fff;opacity:1}
 #gym .libex strong{display:block}
 #gym .tpl.coach{background:linear-gradient(135deg,color-mix(in srgb,#ff5a1f 16%,transparent),transparent 70%);outline:2px solid color-mix(in srgb,#ff5a1f 55%,transparent)}
@@ -988,13 +994,13 @@ function renderSession() {
   return '<div class="top"><div class="in"><div><div class="small mute">' + esc(s.title) + ' · ' + done + ' di ' + tot + ' serie</div><div class="clock"><span id="clock">' + fmt((Date.now() - s.start) / 1000) + '</span> <span class="perso">perso <span id="perso">' + fmt(persoLive() / 1000) + '</span></span></div></div>' +
     '<button type="button" class="primary" data-a="finish" id="finBtn">Fine seduta</button></div></div>' +
     '<div class="wrap">' + body +
-    (s.circuit ? '' : '<form class="add" id="addEx"><input id="addName" list="exList" placeholder="Aggiungi esercizio (es. curl con manubri)" aria-label="Nome esercizio" maxlength="60"><datalist id="exList">' + catalogo().map((e) => '<option value="' + esc(e.name) + '">').join('') + '</datalist><button type="submit">Aggiungi</button></form>') +
+    (s.tpl === 'libera' ? pickerLibera() : s.circuit ? '' : '<form class="add" id="addEx"><input id="addName" list="exList" placeholder="Aggiungi esercizio (es. curl con manubri)" aria-label="Nome esercizio" maxlength="60"><datalist id="exList">' + catalogo().map((e) => '<option value="' + esc(e.name) + '">').join('') + '</datalist><button type="submit">Aggiungi</button></form>') +
     '<div class="fin"><button type="button" class="primary" data-a="finish">Fine seduta e salva</button><button type="button" class="ghost" data-a="discard">Annulla seduta</button></div></div>';
 }
 
 const tabOf = () => location.hash === '#progressi' ? 'progressi' : location.hash === '#storico' ? 'storico' : location.hash === '#coach' ? 'coach' : 'schede';
 function setTabs() { document.querySelectorAll('nav.tabs .tab').forEach((b) => { if (b.dataset.v === tabOf() && location.hash !== '#impostazioni') b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
-addEventListener('hashchange', () => { if ((view === 'preview' || view === 'libera') && tabOf() !== 'schede') view = 'home'; render(); });
+addEventListener('hashchange', () => { if (view === 'preview' && tabOf() !== 'schede') view = 'home'; render(); });
 function renderHome() {
   const tpls = Object.entries(TPL).map(([k, t]) => '<button type="button" class="tpl' + (t.coach ? ' coach' : '') + '" data-a="start" data-k="' + k + '"><span class="bar"></span><span><strong>' + esc(t.title) + '</strong><span class="small mute">' + esc(t.sub) + '</span></span><span class="num" style="font-size:26px">›</span></button>').join('');
   const draft = lsGet(LS_DRAFT);
@@ -1015,7 +1021,7 @@ function renderHome() {
     '<p class="mute" style="margin:6px 0 14px">Carico massimo raggiunto in ogni esercizio rispetto al target per l\'Octopus (da raggiungere entro maggio, poi si mantiene). La tacca segna da dove sei partito.</p>' +
     (histState === 'loading' ? '<p class="mute">Carico lo storico…</p>' : renderProg()) + '</div>';
   return '<div class="wrap"><h1>Allenamenti</h1><p class="mute" style="margin:6px 0 0">Scegli la seduta: kg, ripetizioni e tempi si salvano mentre ti alleni, con il recupero che parte da solo.</p>' + nt + resume +
-    '<div class="tpls">' + tpls + '<button type="button" class="tpl libera" data-a="libera"><span class="bar"></span><span><strong>Seduta libera</strong><span class="small mute">Scegli tu gli esercizi di oggi: l\'app tiene traccia di serie, kg e tempi</span></span><span class="num" style="font-size:26px">›</span></button></div></div>';
+    '<div class="tpls">' + tpls + '<button type="button" class="tpl libera" data-a="libera"><span class="bar"></span><span><strong>Seduta libera</strong><span class="small mute">Scegli un esercizio alla volta mentre ti alleni: l\'app tiene traccia di serie, kg e tempi</span></span><span class="num" style="font-size:26px">›</span></button></div></div>';
 }
 
 /* ---------- progressi verso i target ---------- */
@@ -1077,7 +1083,7 @@ function renderPreview() {
 function render() {
   document.body.classList.toggle('insession', view === 'session' && !!session);
   heroStats(); setTabs();
-  app.innerHTML = view === 'session' && session ? renderSession() : view === 'preview' ? renderPreview() : view === 'libera' ? renderLibera() : renderHome();
+  app.innerHTML = view === 'session' && session ? renderSession() : view === 'preview' ? renderPreview() : renderHome();
   const cf = document.getElementById('coachForm');
   if (cf) {
     cf.addEventListener('submit', (ev) => { ev.preventDefault(); coachAsk(document.getElementById('coachQ').value); });
@@ -1093,9 +1099,7 @@ function render() {
     ev.preventDefault();
     const name = document.getElementById('addName').value.trim();
     if (!name) return;
-    const c = esLibero(name), l = lastFor(c.name), lk = c.unit === 'kg' ? ((l && l.sets[0] && l.sets[0].kg) || c.kg || '') : '';
-    session.ex.push({ name: c.name, tgt: c.tgt || '', rest: c.rest || 90, unit: c.unit, note: c.note || '', peso: c.peso || '', kg: lk, kgOk: false, started: false,
-      sets: Array.from({ length: c.sets || 2 }, () => ({ kg: lk, reps: '', sec: c.unit === 'sec' ? (c.sec || '') : '', done: false })) });
+    session.ex.push(esNuovo(name));
     saveDraft(); render();
   });
 }
@@ -1130,15 +1134,8 @@ app.addEventListener('click', async (ev) => {
     if (session) { view = 'session'; render(); return; }
     const dr = lsGet(LS_DRAFT);
     if (recente(dr) && dr.tpl === 'libera') { resumeDraft(dr); return; }
-    view = 'libera'; render(); window.scrollTo(0, 0);
-  } else if (a === 'libTog') {
-    const n = b.dataset.n, i = liberaSel.findIndex((x) => x.toLowerCase() === n.toLowerCase());
-    if (i >= 0) liberaSel.splice(i, 1); else liberaSel.push(n);
-    if (!catalogo().some((e) => e.name.toLowerCase() === n.toLowerCase())) liberaQ = '';
-    render();
-  } else if (a === 'libSu') { const i = +b.dataset.i; if (i > 0) { [liberaSel[i - 1], liberaSel[i]] = [liberaSel[i], liberaSel[i - 1]]; render(); } }
-  else if (a === 'libVia') { liberaSel.splice(+b.dataset.i, 1); render(); }
-  else if (a === 'libGo') { if (!liberaSel.length) return; beep(9999); cancelBeep(); startLibera(); }
+    beep(9999); cancelBeep(); startLibera();
+  } else if (a === 'libNext') { if (session) liberaProssimo(b.dataset.n); }
   else if (a === 'go') {
     beep(9999); cancelBeep(); // sblocca l'audio con il tocco
     start(previewKey);
@@ -1429,7 +1426,7 @@ async function coachTplCarica() {
 
 
 /* ---------- seduta libera: scegli tu gli esercizi, l'app tiene traccia come per le schede ---------- */
-let liberaSel = [], liberaQ = '';
+let liberaQ = '';
 function catalogo() {
   const out = new Map();
   for (const k in TPL) for (const e of TPL[k].ex || []) {
@@ -1450,27 +1447,35 @@ function esLibero(name) {
   const unit = /plank|tenuta|hold|wall sit|side/i.test(name) ? 'sec' : PESO_CORPO.test(name) ? 'reps' : 'kg';
   return { name, unit, tgt: unit === 'sec' ? '30"' : '10', sec: unit === 'sec' ? 30 : undefined, rest: unit === 'sec' ? 45 : 90, sets: 2 };
 }
-function renderLibera() {
-  const cat = catalogo(), q = liberaQ.trim().toLowerCase();
-  const scelti = liberaSel.map((n, i) => { const e = esLibero(n); return '<li><span class="num">' + (i + 1) + '</span><span><strong>' + esc(e.name) + '</strong><span class="small mute"> · ' + esc(e.sets + ' × ' + (e.tgt || '–')) + '</span></span>' +
-    '<span class="ord"><button type="button" class="ghost small" data-a="libSu" data-i="' + i + '" aria-label="Sposta su"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="ghost small" data-a="libVia" data-i="' + i + '" aria-label="Togli">✕</button></span></li>'; }).join('');
-  const lista = cat.filter((e) => !q || e.name.toLowerCase().includes(q)).map((e) => {
-    const on = liberaSel.some((n) => n.toLowerCase() === e.name.toLowerCase());
-    return '<button type="button" class="libex' + (on ? ' on' : '') + '" data-a="libTog" data-n="' + esc(e.name) + '" aria-pressed="' + on + '"><span class="ck">' + (on ? '✓' : '+') + '</span><span><strong>' + esc(e.name) + '</strong><span class="small mute">' + esc(e.sets + ' × ' + (e.tgt || '–') + ' · da ' + e.da) + '</span></span></button>';
-  }).join('');
-  const nuovo = q && !cat.some((e) => e.name.toLowerCase() === q) ? '<button type="button" class="libex" data-a="libTog" data-n="' + esc(liberaQ.trim()) + '"><span class="ck">+</span><span><strong>Aggiungi "' + esc(liberaQ.trim()) + '"</strong><span class="small mute">esercizio nuovo</span></span></button>' : '';
-  return '<div class="top"><div class="in"><button type="button" class="ghost" data-a="back">‹ Schede</button>' +
-    '<button type="button" class="primary" data-a="libGo"' + (liberaSel.length ? '' : ' disabled') + '>Inizia (' + liberaSel.length + ')</button></div></div>' +
-    '<div class="wrap"><h1>Seduta libera</h1><p class="mute" style="margin:6px 0 12px">Tocca gli esercizi che hai voglia di fare, nell\'ordine in cui li fai. Serie, kg e tempi si salvano come nelle schede e finiscono in Storico e Progressi. In seduta puoi aggiungerne altri.</p>' +
-    (scelti ? '<h2 class="libh">Scelti</h2><ol class="libsel">' + scelti + '</ol>' : '') +
-    '<h2 class="libh">Esercizi</h2><input id="libQ" class="libq" type="search" placeholder="Cerca o scrivi un esercizio nuovo" value="' + esc(liberaQ) + '" aria-label="Cerca esercizio" maxlength="60">' +
-    '<div class="liblist">' + nuovo + lista + '</div>' +
-    '<div class="fin"><button type="button" class="primary" data-a="libGo"' + (liberaSel.length ? '' : ' disabled') + '>Inizia con ' + liberaSel.length + ' esercizi</button></div></div>';
-}
 function startLibera() {
-  const ex = [{ name: 'Riscaldamento', unit: 'check', rest: 0, tgt: '5 min', items: ['5 minuti di mobilità di anche e spalle', 'Una serie leggera del primo esercizio'] }].concat(liberaSel.map((n) => { const e = esLibero(n); return { ...e, ss: false }; }));
-  liberaSel = []; liberaQ = '';
-  start('libera', { title: 'Seduta libera', circuit: false, ex });
+  liberaQ = '';
+  start('libera', { title: 'Seduta libera', circuit: false, ex: [{ name: 'Riscaldamento', unit: 'check', rest: 0, tgt: '5 min', items: ['5 minuti di mobilità di anche e spalle', 'Una serie leggera del primo esercizio'] }] });
+}
+/* in seduta libera: scegli il prossimo esercizio quando sei pronto a farlo */
+function esNuovo(name) {
+  const c = esLibero(name), l = lastFor(c.name), lk = c.unit === 'kg' ? ((l && l.sets[0] && l.sets[0].kg) || c.kg || '') : '';
+  return { name: c.name, tgt: c.tgt || '', rest: c.rest || 90, unit: c.unit, note: c.note || '', peso: c.peso || '', kgPerSet: false, ss: false, kg: lk, kgOk: false, started: false, startTs: null, endTs: null,
+    sets: Array.from({ length: c.sets || 2 }, () => ({ kg: lk, reps: '', sec: c.unit === 'sec' ? (c.sec || '') : '', done: false })) };
+}
+function liberaProssimo(name) {
+  const e = esNuovo(name);
+  stopRest(); checkpoint(FIRST_SET_ALLOW);
+  e.started = true; e.startTs = Date.now();
+  session.ex.push(e); liberaQ = '';
+  saveDraft(); render();
+  const all = document.querySelectorAll('section.ex:not(.libpick)'); const last = all[all.length - 1];
+  if (last) last.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+function pickerLibera() {
+  const fatti = new Set(session.ex.map((e) => e.name.toLowerCase())), q = liberaQ.trim().toLowerCase();
+  const aperto = session.ex.some((e) => e.unit !== 'check' && e.started && !e.endTs && e.sets.some((x) => !x.done));
+  const cat = catalogo().filter((e) => !q || e.name.toLowerCase().includes(q));
+  const nuovo = q && !catalogo().some((e) => e.name.toLowerCase() === q) ? '<button type="button" class="libex" data-a="libNext" data-n="' + esc(liberaQ.trim()) + '"><span class="ck">+</span><span><strong>Aggiungi "' + esc(liberaQ.trim()) + '"</strong><span class="small mute">esercizio nuovo</span></span></button>' : '';
+  const lista = cat.map((e) => '<button type="button" class="libex' + (fatti.has(e.name.toLowerCase()) ? ' fatto' : '') + '" data-a="libNext" data-n="' + esc(e.name) + '"><span class="ck">' + (fatti.has(e.name.toLowerCase()) ? '✓' : '+') + '</span><span><strong>' + esc(e.name) + '</strong><span class="small mute">' + esc(e.sets + ' × ' + (e.tgt || '–') + ' · ' + lastText(e)) + '</span></span></button>').join('');
+  return '<section class="ex libpick"><header><h3>' + (session.ex.length > 1 ? 'Prossimo esercizio' : 'Primo esercizio') + '</h3></header>' +
+    (aperto ? '<p class="note" style="margin:0 0 8px">Finisci prima le serie qui sopra, oppure scegli già il prossimo.</p>' : '<p class="note" style="margin:0 0 8px">Toccalo quando sei pronto: parte subito.</p>') +
+    '<input id="libQ" class="libq" type="search" placeholder="Cerca o scrivi un esercizio nuovo" value="' + esc(liberaQ) + '" aria-label="Cerca esercizio" maxlength="60">' +
+    '<div class="liblist">' + lista + nuovo + '</div></section>';
 }
 
 /* ---------- avvio: schede da palestra.json, storico in questo browser ---------- */
